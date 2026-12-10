@@ -655,7 +655,7 @@ transition: background-color var(--q-dur-hover) ease, color var(--q-dur-hover) e
 pointer-events: none; mix-blend-mode: multiply; visibility: hidden; }
 .boxtry__plane.is-set { visibility: visible; }
 .boxtry__name { display: block; margin-block-end: 9%; padding: .45em .25em; white-space: nowrap; direction: rtl; font: 400 var(--fs, 112px) / 1.2 var(--q-font-body);
-color: #A1A1A1; -webkit-text-stroke: .016em #F4EFE6; paint-order: fill stroke; transition: opacity 180ms ease; }
+color: #A1A1A1; filter: url(#lidThin); transition: opacity 180ms ease; }
 .boxtry__name.is-sample { opacity: .55; }
 .boxtry__quick { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: .25rem; }
 .boxtry__chip { min-block-size: 2.5rem; padding: .35rem 1rem; border: 1px solid rgba(233, 207, 159, .55); border-radius: 999px; background: transparent;

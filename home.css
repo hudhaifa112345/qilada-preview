@@ -176,11 +176,12 @@ html.q-motion .hero.is-woven .hero__weave { animation: q-weave calc(1400ms * var
   pointer-events: none; mix-blend-mode: multiply; visibility: hidden; }   /* printed on leather: the grain shows through */
 .boxtry__plane.is-set { visibility: visible; }
 /* matte silver print, as on the real box: flat grey, no shine, no shadow, thin strokes.
-   The thin stroke is a cream outline drawn over the letters: it eats a hair off every edge and vanishes into the cream lid.
+   Thinner strokes come from an SVG erode filter (home.html, #lidThin) run on the whole word at once, so the joins between
+   letters stay whole (a text-stroke outlines each letter apart and cut every join).
    One size for every name (home.js sets --fs only when a long name would run off the lid).
    Room on every side, so the dots under ي, the tail of ى and the tops of ل and ا are never cut. */
 .boxtry__name { display: block; margin-block-end: 9%; padding: .45em .25em; white-space: nowrap; direction: rtl; font: 400 var(--fs, 112px) / 1.2 var(--q-font-body);
-  color: #A1A1A1; -webkit-text-stroke: .016em #F4EFE6; paint-order: fill stroke; transition: opacity 180ms ease; }
+  color: #A1A1A1; filter: url(#lidThin); transition: opacity 180ms ease; }
 .boxtry__name.is-sample { opacity: .55; }
 /* names to try in one tap */
 .boxtry__quick { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: .25rem; }
