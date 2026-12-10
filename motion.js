@@ -21,7 +21,7 @@
   root.classList.add("q-motion");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const E = { expo: "cubic-bezier(0.16, 1, 0.3, 1)", out: "cubic-bezier(0.23, 1, 0.32, 1)", inout: "cubic-bezier(0.77, 0, 0.175, 1)" };
-  const D = { reveal: 900, line: 1000, open: 1400, item: 80, lineStep: 110 };
+  const D = { reveal: 800, line: 900, open: 1100, item: 70, lineStep: 100 };
   let tempo = 1;
   const t = (ms) => ms * tempo;
   const rise = () => (reduce.matches ? 0 : 28);
@@ -65,9 +65,18 @@
     },
     curtain(el, d) {
       if (reduce.matches) return recipes.fade(el, d);
-      go(el, el, [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)" }], { duration: t(D.open), delay: t(d), easing: E.inout });
       const img = el.querySelector("img, video");
-      if (img) go(el, img, [{ transform: "scale(1.18)" }, { transform: "scale(1)" }], { duration: t(D.open + 500), delay: t(d), easing: E.expo });
+      // the curtain never opens on an empty frame: it waits for the picture (at most 1.2 s), and stays closed meanwhile
+      const open = () => {
+        go(el, el, [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)" }], { duration: t(D.open), delay: t(d), easing: E.inout });
+        if (img) go(el, img, [{ transform: "scale(1.12)" }, { transform: "scale(1)" }], { duration: t(D.open + 400), delay: t(d), easing: E.expo });
+      };
+      if (!img || img.tagName !== "IMG" || img.complete) return open();
+      el.style.clipPath = "inset(0 0 100% 0)"; el.style.opacity = "1";
+      const go2 = () => { if (go2.done) return; go2.done = true; el.style.clipPath = ""; el.style.opacity = ""; open(); };
+      img.loading = "eager";
+      (img.decode ? img.decode() : Promise.reject()).then(go2, () => img.addEventListener("load", go2, { once: true }));
+      setTimeout(go2, 1200);
     },
     draw(el, d) {
       if (reduce.matches) return recipes.fade(el, d);
@@ -106,9 +115,15 @@
     document.dispatchEvent(new CustomEvent("qilada:tempo", { detail: { tempo: n } }));
   }
 
+  // an element starts as soon as it shows at the bottom edge: nothing waits half-hidden for an extra scroll
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); reveal(e.target); } }),
-    { rootMargin: "0px 0px -10% 0px" });
-  function watch(scope = document) { scope.querySelectorAll("[data-reveal]:not(.q-in)").forEach((n) => io.observe(n)); }
+    { rootMargin: "0px 0px 0px 0px", threshold: 0 });
+  function watch(scope = document) {
+    scope.querySelectorAll("[data-reveal]:not(.q-in)").forEach((n) => {
+      if (n.hasAttribute("data-hero")) reveal(n);   // the first screen is played whole at once, wherever its parts fall
+      else io.observe(n);
+    });
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => watch()); else watch();
 
   window.QiladaMotion = { reveal, replay, replayAll, setTempo, watch, get tempo() { return tempo; } };

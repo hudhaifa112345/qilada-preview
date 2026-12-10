@@ -5,6 +5,8 @@
      QiladaSeasons.set("winter" | "autumn" | "spring" | "summer" | "off")
    Options on the page:
      data-season-ceiling on the top bar → the snow starts under it and never covers it
+     data-season-host on a section      → the snow lives inside that section only, behind its content
+       (the section's content needs z-index ≥ 1); it sleeps while the section is off screen
      data-season-toggle on a button     → an on/off button; the visitor's choice is remembered
        (a child with data-season-label gets the text; data-on-text / data-off-text override it)
    A season is a factory registered with QiladaSeasons.register(name, factory):
@@ -15,7 +17,8 @@
 (function () {
   const KEY = "q-season-off";
   const registry = new Map(), toggles = new Set();
-  let canvas, ctx, season = null, name = "off", raf = 0, last = 0, ceiling = null;
+  let canvas, ctx, season = null, name = "off", raf = 0, last = 0, ceiling = null, host = null, hostOn = true;
+  const local = { x: 0, y: 0, active: false, touch: false, vx: 0, vy: 0, turn: 0 };   // the pointer, in the host's own coordinates
   const wanted = document.documentElement.dataset.season || "off";   // what the site asked for
   const pointer = { x: -9999, y: -9999, active: false, touch: false, vx: 0, vy: 0, turn: 0 };   // turn: -1..1, which way the hand is circling
   const env = { width: 0, height: 0, dpr: 1, small: false, top: 0 };
@@ -27,12 +30,17 @@
     canvas = document.createElement("canvas");
     canvas.className = "q-season";
     canvas.setAttribute("aria-hidden", "true");
-    Object.assign(canvas.style, { position: "fixed", inset: "0", width: "100%", height: "100%", pointerEvents: "none", zIndex: "900" , opacity: "0", transition: "opacity 2.4s ease" });
+    host = document.querySelector("[data-season-host]");
+    Object.assign(canvas.style, { position: host ? "absolute" : "fixed", inset: "0", width: "100%", height: "100%", pointerEvents: "none", zIndex: host ? "0" : "900", opacity: "0", transition: "opacity 2.4s ease" });
     requestAnimationFrame(() => requestAnimationFrame(() => { canvas.style.opacity = "1"; }));   // the snow fades in, it never pops in
-    document.body.appendChild(canvas);
-    ctx = canvas.getContext("2d");
+    (host || document.body).appendChild(canvas);
+    ctx = canvas.getContext("2d", { alpha: true });
     ceiling = document.querySelector("[data-season-ceiling]");
     addEventListener("resize", resize, { passive: true });
+    if (host) {
+      new ResizeObserver(() => resize()).observe(host);
+      new IntersectionObserver(([e]) => { hostOn = e.isIntersecting; hostOn ? startLoop() : stopLoop(); }).observe(host);
+    }
     addEventListener("pointermove", onPointer, { passive: true });
     addEventListener("pointerdown", onPointer, { passive: true });
     addEventListener("pointerup", onUp, { passive: true });
@@ -44,7 +52,7 @@
   }
   function resize() {
     env.dpr = Math.min(devicePixelRatio || 1, 2);
-    env.width = innerWidth; env.height = innerHeight; env.small = innerWidth < 768;
+    env.width = host ? host.clientWidth : innerWidth; env.height = host ? host.clientHeight : innerHeight; env.small = innerWidth < 768;
     canvas.width = Math.round(env.width * env.dpr); canvas.height = Math.round(env.height * env.dpr);
     ctx.setTransform(env.dpr, 0, 0, env.dpr, 0, 0);
     season?.resize(env.width, env.height);
@@ -77,13 +85,18 @@
 
   function frame(t) {
     const dt = Math.min((t - last) / 1000, 1 / 20); last = t;   // clamp: no jumps after a stall
-    if (ceiling) { const r = ceiling.getBoundingClientRect(); env.top = Math.max(0, Math.min(r.bottom, env.height * 0.4)); }   // read before drawing
+    let p = pointer;
+    if (host) {   // inside a section: the snow starts under the bar while the section is at the top, and the hand is read in the section's coordinates
+      const h = host.getBoundingClientRect(), c = ceiling ? ceiling.getBoundingClientRect().bottom : 0;
+      env.top = Math.max(0, Math.min(c - h.top, env.height * 0.4));
+      Object.assign(local, pointer); local.x = pointer.x - h.left; local.y = pointer.y - h.top; p = local;
+    } else if (ceiling) { const r = ceiling.getBoundingClientRect(); env.top = Math.max(0, Math.min(r.bottom, env.height * 0.4)); }   // read before drawing
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.setTransform(env.dpr, 0, 0, env.dpr, 0, 0);
-    season.step(dt, pointer); season.draw(ctx);
+    season.step(dt, p); season.draw(ctx);
     const decay = Math.exp(-dt * 7); pointer.vx *= decay; pointer.vy *= decay;   // a still cursor calms down
     raf = requestAnimationFrame(frame);
   }
-  function startLoop() { if (!season || raf || document.hidden) return; last = performance.now(); raf = requestAnimationFrame(frame); }
+  function startLoop() { if (!season || raf || document.hidden || !hostOn) return; last = performance.now(); raf = requestAnimationFrame(frame); }
   function stopLoop() { cancelAnimationFrame(raf); raf = 0; }
 
   function paint() {   // keep every bound button in step with the layer

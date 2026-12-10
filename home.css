@@ -34,6 +34,8 @@ html.lenis, html.lenis body { height: auto; }
 .q-header.is-on-dark { --q-bg: transparent; --q-accent: var(--q-cream-light); --q-text: var(--q-cream-light); --q-on-accent: var(--q-red); --q-line: rgba(246, 231, 202, .45);
   --q-focus: var(--q-cream-light); background: transparent; color: var(--q-cream-light); border-color: transparent !important; }
 .q-header.is-on-dark .logo-light { display: block; }
+/* once the page moves, the bar gets its own deep-red ground: its links never sit on the hero's words or photo */
+.q-header.is-on-dark.is-scrolled { background: rgba(70, 0, 3, .96); box-shadow: 0 1px 0 rgba(233, 207, 159, .18), 0 10px 30px -18px rgba(0, 0, 0, .6); }
 .q-header.is-on-dark .logo-dark { display: none; }
 .q-header.is-on-dark .q-lang button[aria-pressed="false"] { color: var(--q-cream-light); }
 .q-header nav a { white-space: nowrap; }
@@ -60,13 +62,15 @@ html.lenis, html.lenis body { height: auto; }
 .hero__weave { position: absolute; inset: -40px; background: url("patterns/rug.svg") center top / 132px 132px repeat; opacity: .32; }
 .hero__rug::after { content: ""; position: absolute; inset: 0; background: radial-gradient(130% 80% at 50% 30%, rgba(94, 1, 5, .35) 20%, rgba(46, 0, 2, .7) 100%); }
 .hero__lamp { position: absolute; inset-block-start: 50%; inset-inline-start: 50%; inline-size: 80vmax; block-size: 80vmax; margin: -40vmax 0 0 -40vmax;
-  background: radial-gradient(circle, rgba(233, 207, 159, .18) 0, rgba(233, 207, 159, .05) 32%, transparent 58%); mix-blend-mode: screen; }
+  background: radial-gradient(circle, rgba(233, 207, 159, .14) 0, rgba(233, 207, 159, .04) 32%, transparent 58%); will-change: translate; }
+.hero__weave { will-change: translate; }
+.hero .q-season { z-index: 0; }
 [dir="rtl"] .hero__lamp { margin: -40vmax -40vmax 0 0; }
 html.q-motion .hero__weave { clip-path: inset(0 0 100% 0); }
 html.q-motion .hero.is-woven .hero__weave { animation: q-weave calc(2400ms * var(--q-tempo)) steps(20, end) forwards; }
 @keyframes q-weave { to { clip-path: inset(0 0 0 0); } }
 @media (prefers-reduced-motion: reduce) { html.q-motion .hero__weave { clip-path: none; animation: none !important; } } 
-.hero__inner { position: relative; display: grid; max-inline-size: 72rem; margin-inline: auto; }
+.hero__inner { position: relative; z-index: 1; display: grid; max-inline-size: 72rem; margin-inline: auto; }
 .hero__text { display: grid; justify-items: center; text-align: center; }
 .hero__kicker { margin: 0; font: .875rem/1.6 var(--q-font-ui); color: var(--gold-soft); letter-spacing: .02em; }
 [lang="en"] .hero__kicker { font-family: var(--q-font-display-en); font-size: .75rem; letter-spacing: .28em; text-transform: uppercase; }
@@ -121,13 +125,22 @@ html.q-motion .hero.is-woven .hero__weave { animation: q-weave calc(2400ms * var
 
 /* ================= 3. THE BOX: the real box, the typed name on its lid ================= */
 .boxtry { display: grid; gap: 1.5rem; max-inline-size: 30rem; margin-inline: auto; }
-.boxtry__photo { position: relative; overflow: hidden; aspect-ratio: 4 / 5; container-type: inline-size; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .55); }
+.boxtry__side { display: contents; }   /* phone: field, then the box, then the action under it */
+.boxtry__field { order: 1; } .boxtry__photo { order: 2; } .boxtry__cta { order: 3; } .boxtry__note { order: 4; margin-block-start: -.5rem !important; }
+.boxtry__photo { position: relative; overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .55); }
 .boxtry__photo img { inline-size: 100%; block-size: 100%; object-fit: cover; }
-/* placed on the lid of this one photograph: centre of the old name, the lid's slight turn, its grey print */
-.boxtry__name { position: absolute; top: 25.3%; left: 56.3%; translate: -50% -50%; white-space: nowrap; pointer-events: none;   /* physical: the photo never mirrors */
-  font: 400 min(23.5cqi, calc(94cqi / var(--len, 4))) / 1 var(--q-font-body); color: #A4A4A4; -webkit-text-stroke: .005em #A4A4A4;
-  mix-blend-mode: multiply; }   /* printed grey on leather, like the original lid: the grain shows through */
-.boxtry__name:lang(en) { font-family: var(--q-font-display-en); font-weight: 400; letter-spacing: .02em; }
+/* the lid's top face as a flat plane (400 × 400), bent onto the photo by home.js: the name follows the lid's turn and its depth */
+.boxtry__plane { position: absolute; left: 0; top: 0; inline-size: 400px; block-size: 400px; transform-origin: 0 0; display: grid; place-items: center;
+  pointer-events: none; mix-blend-mode: multiply; visibility: hidden; }   /* printed grey on leather: the grain shows through */
+.boxtry__plane.is-set { visibility: visible; }
+.boxtry__name { display: block; margin-block-end: 9%; white-space: nowrap; direction: rtl; font: 400 var(--fs, 150px) / 1 var(--q-font-body); color: #9E9E9E; -webkit-text-stroke: .006em #9E9E9E;
+  transition: opacity 180ms ease; }
+.boxtry__name:lang(en) { direction: ltr; font-family: var(--q-font-display-en); font-weight: 400; letter-spacing: .02em; }
+.boxtry__cta { inline-size: 100%; word-spacing: .18em; }
+[lang="en"] .boxtry__cta { word-spacing: normal; }
+.boxtry__cta .q-ico { transition: transform calc(400ms * var(--q-tempo)) var(--q-ease-expo); }
+@media (hover: hover) and (pointer: fine) { .boxtry__cta:hover .q-ico { transform: translateX(-4px); } [dir="ltr"] .boxtry__cta:hover .q-ico { transform: translateX(4px) scaleX(-1); } }
+.boxtry__note { margin: 0; font-size: .9375rem; line-height: 1.75; color: rgba(246, 231, 202, .82); text-align: center; }
 .boxtry__field { display: grid; gap: .5rem; }
 .boxtry__field label { display: flex; justify-content: space-between; align-items: baseline; font: var(--q-text-ui)/1.5 var(--q-font-ui); color: var(--q-cream-light); }
 .boxtry__field small { font: .8125rem/1 var(--q-font-display-en); color: var(--gold-soft); direction: ltr; }
@@ -147,7 +160,7 @@ html.q-motion .hero.is-woven .hero__weave { animation: q-weave calc(2400ms * var
 .pieces .q-card__meta { font-size: .75rem; }
 .pieces .q-card .q-price { margin: .2rem 0 0; }
 /* "add to bag": a whole, clear button (the partial underline read as broken) */
-.pieces .q-card__add { justify-self: stretch; margin-block-start: .6rem; min-block-size: 2.5rem; padding: 0 .5rem; border: 1px solid var(--red); color: var(--red); background: transparent;
+.pieces .q-card__add { display: flex; justify-content: center; text-align: center; justify-self: stretch; margin-block-start: .6rem; min-block-size: 2.5rem; padding: 0 .5rem; border: 1px solid var(--red); color: var(--red); background: transparent;
   font: .875rem/1 var(--q-font-ui); text-decoration: none; transition: background-color var(--q-dur-hover) ease, color var(--q-dur-hover) ease, transform var(--q-dur-press) var(--q-ease-out); }
 .pieces .q-card__add::before, .pieces .q-card__add::after { content: none !important; display: none !important; }
 .pieces .q-card__add:active, .pieces .q-card__add.is-pressed { transform: scale(.97); background: var(--red); color: var(--q-cream-light); }
@@ -200,7 +213,11 @@ html.q-motion .hero.is-woven .hero__weave { animation: q-weave calc(2400ms * var
   .hero__actions { grid-auto-flow: column; justify-content: start; align-items: center; gap: 2rem; }
   .hero__actions .q-btn { inline-size: auto; }
   .hero__photo { grid-area: photo; inline-size: 100%; margin: 0; }
-  .boxtry { max-inline-size: 60rem; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 3.5rem; }
+  .boxtry { max-inline-size: 60rem; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 3.5rem; }
+  .boxtry__side { display: grid; gap: 1.25rem; align-content: center; grid-column: 1; grid-row: 1; }
+  .boxtry__note { margin-block-start: 0 !important; }
+  .boxtry__photo { grid-column: 2; grid-row: 1; }
+  .boxtry__note { text-align: start; }
   .steps { grid-template-columns: repeat(4, 1fr); border-block: 1px solid rgba(246, 231, 202, .3); }
   .steps li { grid-template-columns: 1fr; row-gap: .9rem; padding: 1.75rem 1.5rem; border-block-end: 0; }
   .steps li + li { border-inline-start: 1px solid rgba(246, 231, 202, .3); }

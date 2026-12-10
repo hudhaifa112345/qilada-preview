@@ -58,10 +58,11 @@
   }
 
   // ---------- depth profiles (CSS px, px/s) ----------
+  // smaller and sparser than before: the snow is a quiet layer behind the hero's words, never a curtain over buttons
   const DEPTH = {
-    far:  { size: [6, 9],   fall: [62, 94],  sway: [6, 14],  alpha: [0.55, 0.8], spin: [-0.6, 0.6], blur: 0,   weight: 0.7, count: [120, 60] },
-    mid:  { size: [11, 17], fall: [112, 162],  sway: [12, 28], alpha: [0.8, 0.95], spin: [-0.8, 0.8], blur: 0,   weight: 1,   count: [52, 26] },
-    near: { size: [26, 38], fall: [210, 285],sway: [22, 40], alpha: [0.4, 0.58], spin: [-0.5, 0.5], blur: 2.2, weight: 0.85, count: [9, 4] },
+    far:  { size: [4, 6.5], fall: [52, 80],  sway: [5, 12],  alpha: [0.45, 0.7], spin: [-0.6, 0.6], blur: 0,   weight: 0.7, count: [70, 34] },
+    mid:  { size: [7, 11],  fall: [90, 130], sway: [10, 22], alpha: [0.7, 0.9],  spin: [-0.8, 0.8], blur: 0,   weight: 1,   count: [30, 16] },
+    near: { size: [13, 18], fall: [150, 200],sway: [16, 30], alpha: [0.35, 0.5], spin: [-0.5, 0.5], blur: 1.4, weight: 0.85, count: [4, 2] },
   };
 
   QiladaSeasons.register("winter", (env) => {
@@ -85,7 +86,7 @@
       // the first time, every flake starts above the screen at its own height: the snow begins a few flakes at a time and thickens
       const start = flakes.length === 0;
       for (const kind of ["far", "mid", "near"]) {
-        const want = Math.max(kind === "near" ? 2 : 6, Math.round(DEPTH[kind].count[i] * (kind === "near" ? Math.min(area, 1.3) : area)));
+        const want = Math.max(kind === "near" ? 1 : 4, Math.round(DEPTH[kind].count[i] * (kind === "near" ? Math.min(area, 1.3) : area)));
         const have = flakes.filter((f) => f.kind === kind);
         for (let n = have.length; n < want; n++) flakes.push(make(kind, start ? env.top - rnd(10, H * 1.25) : undefined));
         if (have.length > want) { const drop = new Set(have.slice(want)); flakes = flakes.filter((f) => !drop.has(f)); }

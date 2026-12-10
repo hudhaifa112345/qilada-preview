@@ -22,27 +22,22 @@ window.qiladaPage = (Q) => {
 
   const layers = $$("[data-depth]", hero).map((n) => ({ n, d: parseFloat(n.dataset.depth) }));
   const lamp = $(".hero__lamp", hero);
-  let tx = 0, ty = 0, x = 0, y = 0, lx = 0, ly = 0, tlx = 0, tly = 0, active = false, idle = 0, raf = 0, last = 0, heroVisible = true;
-  function frame(t) {
+  // the depth follows the hand, then the loop stops: no frame is drawn while nothing moves
+  let tx = 0, ty = 0, x = 0, y = 0, lx = 0, ly = 0, tlx = 0, tly = 0, raf = 0, hw = 1, hh = 1;
+  function frame() {
     raf = 0;
-    const dt = Math.min(64, t - (last || t)); last = t;
-    if (!active) { idle += dt / 1000; tx = Math.sin(idle * 0.4) * 0.3; ty = Math.cos(idle * 0.3) * 0.2; }
-    x += (tx - x) * 0.06; y += (ty - y) * 0.06; lx += (tlx - lx) * 0.1; ly += (tly - ly) * 0.1;
-    const w = hero.clientWidth, h = hero.clientHeight;
-    layers.forEach(({ n, d }) => { n.style.translate = `${(x * d * w).toFixed(1)}px ${(y * d * h).toFixed(1)}px`; });
+    x += (tx - x) * 0.08; y += (ty - y) * 0.08; lx += (tlx - lx) * 0.12; ly += (tly - ly) * 0.12;
+    layers.forEach(({ n, d }) => { n.style.translate = `${(x * d * hw).toFixed(1)}px ${(y * d * hh).toFixed(1)}px`; });
     lamp.style.translate = `${lx.toFixed(1)}% ${ly.toFixed(1)}%`;
-    if (heroVisible) raf = requestAnimationFrame(frame);
+    if (Math.abs(tx - x) + Math.abs(ty - y) + (Math.abs(tlx - lx) + Math.abs(tly - ly)) * 0.01 > 0.002) raf = requestAnimationFrame(frame);
   }
-  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; if (heroVisible && !raf && !reduce.matches) raf = requestAnimationFrame(frame); }).observe(hero);
-  function aim(cx, cy) {
-    const r = hero.getBoundingClientRect();
-    tx = ((cx - r.left) / r.width - 0.5) * 2; ty = ((cy - r.top) / r.height - 0.5) * 2;
-    tlx = ((cx - r.left) / r.width) * 100 - 50; tly = ((cy - r.top) / r.height) * 100 - 50;
-    active = true; clearTimeout(aim.t); aim.t = setTimeout(() => { active = false; }, 2400);
-  }
-  if (!reduce.matches) {
-    hero.addEventListener("pointermove", (e) => aim(e.clientX, e.clientY), { passive: true });
-    raf = requestAnimationFrame(frame);
+  if (!reduce.matches && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    hero.addEventListener("pointermove", (e) => {
+      const r = hero.getBoundingClientRect(); hw = r.width; hh = r.height;
+      tx = ((e.clientX - r.left) / r.width - 0.5) * 2; ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      tlx = tx * 50; tly = ty * 50;
+      if (!raf) raf = requestAnimationFrame(frame);
+    }, { passive: true });
   }
 
   /* ================= 2. COLLECTIONS STRIP ================= */
@@ -82,28 +77,56 @@ window.qiladaPage = (Q) => {
   addEventListener("pointerup", () => { if (!drag) return; const moved = drag.moved; drag = null; slider.classList.remove("is-dragging");
     if (moved) slider.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); }, { capture: true, once: true }); });
 
-  /* ================= 3. THE BOX: the typed name, on the real lid ================= */
-  const lidName = $("#lidName"), input = $("#boxName"), count = $("#boxCount");
+  /* ================= 3. THE BOX: the typed name, printed on the real lid, in its perspective ================= */
+  const lidName = $("#lidName"), plane = $("#lidPlane"), input = $("#boxName"), count = $("#boxCount"), photo = $(".boxtry__photo");
   const SAMPLE = "زينب";
   const MAX = 12;
+  // the lid's top face in box.webp (1100 x 1375 px), corner by corner: far-left, far-right, near-right, near-left
+  const LID = [395, 128, 985, 268, 830, 700, 212, 528];
+  const P = 400;   // the plane is 400 x 400 css px before it is bent
+  // square -> quad (a projective map), written as a CSS matrix3d
+  function bend() {
+    const k = photo.clientWidth / 1100; if (!k) return;
+    const [x0, y0, x1, y1, x2, y2, x3, y3] = LID.map((v) => v * k);
+    const dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2, sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3, den = dx1 * dy2 - dx2 * dy1;
+    const g = (sx * dy2 - dx2 * sy) / den, h = (dx1 * sy - sx * dy1) / den;
+    const m = [(x1 - x0 + g * x1) / P, (y1 - y0 + g * y1) / P, 0, g / P, (x3 - x0 + h * x3) / P, (y3 - y0 + h * y3) / P, 0, h / P, 0, 0, 1, 0, x0, y0, 0, 1];
+    plane.style.transform = `matrix3d(${m.map((v) => +v.toFixed(8)).join(",")})`;
+    plane.classList.add("is-set");
+  }
+  new ResizeObserver(bend).observe(photo);
   // one name, one word: letters only, no spaces, no digits or symbols
   const clean = (s) => s.replace(/[^\p{L}\p{M}ـ]/gu, "").slice(0, MAX);
+  function fit() {   // as large as the original print, never wider than 70% of the lid
+    lidName.style.setProperty("--fs", "150px");
+    const w = lidName.scrollWidth; if (w > P * 0.7) lidName.style.setProperty("--fs", `${Math.floor(150 * (P * 0.7) / w)}px`);
+  }
   function paint() {
     const v = clean(input.value), shown = v || SAMPLE;
     if (input.value !== v) { const end = input.selectionEnd; input.value = v; try { input.setSelectionRange(Math.min(end, v.length), Math.min(end, v.length)); } catch {} }
     lidName.textContent = shown;
     lidName.lang = /[؀-ۿ]/.test(shown) ? "ar" : "en";
-    lidName.style.setProperty("--len", String(Math.max(4, [...shown].length)));
+    fit();
     count.textContent = `${v.length}/${MAX}`;
   }
+  document.fonts.ready.then(fit);
   let saveT;
-  input.addEventListener("input", () => { paint(); clearTimeout(saveT); saveT = setTimeout(() => Q.store.set("q-engrave", clean(input.value)), 300); });   // the order form picks it up later
+  const save = () => Q.store.set("q-engrave", clean(input.value));
+  input.addEventListener("input", () => { paint(); clearTimeout(saveT); saveT = setTimeout(save, 300); });   // the order form picks it up later
   input.addEventListener("keydown", (e) => { if (e.key === " ") e.preventDefault(); if (e.key === "Enter") { e.preventDefault(); input.blur(); } });
   // when the keyboard opens, lift the page so the field sits under the header and the lid shows below it: the name is seen as it is typed
   input.addEventListener("focus", () => {
+    if (!matchMedia("(max-width: 999px)").matches) return;
     const lift = () => { const y = input.closest(".boxtry__field").getBoundingClientRect().top + scrollY - (hdr.offsetHeight + 12);
       window.qiladaLenis ? window.qiladaLenis.scrollTo(y, { duration: .6 }) : scrollTo({ top: y, behavior: reduce.matches ? "auto" : "smooth" }); };
     setTimeout(lift, 280); setTimeout(lift, 650);   // twice: some phones resize the view after the keyboard finishes opening
+  });
+  // the action: keep the name, then go and choose the piece
+  $("#boxGo").addEventListener("click", (e) => {
+    const v = clean(input.value);
+    if (!v) { e.preventDefault(); input.focus(); Q.say(Q.T("اكتب الاسم أول", "Write the name first")); return; }
+    clearTimeout(saveT); save();
+    Q.say(Q.T(`انحفظ الاسم: ${v}`, `Name kept: ${v}`));
   });
   const saved = Q.store.get("q-engrave");
   if (typeof saved === "string" && saved) input.value = clean(saved);

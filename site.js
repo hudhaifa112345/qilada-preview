@@ -257,7 +257,7 @@
   // Lenis is loaded only after the page is up (and never on touch screens, where it does nothing): the first paint waits for no one
   function startLenis() {
     if (!window.Lenis || reduce.matches || window.qiladaLenis) return;
-    window.qiladaLenis = new Lenis({ autoRaf: true, lerp: 0.085, wheelMultiplier: 0.9, anchors: { offset: -80 }, stopInertiaOnNavigate: true });
+    window.qiladaLenis = new Lenis({ autoRaf: true, lerp: 0.1, wheelMultiplier: 1, anchors: { offset: -80 }, stopInertiaOnNavigate: true });
   }
   const later = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 600));
   const loadScript = (src) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.async = true; s.onload = ok; s.onerror = no; document.head.append(s); });
