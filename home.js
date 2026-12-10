@@ -106,8 +106,7 @@ window.qiladaPage = (Q) => {
   // one name, one word: letters only, no spaces, no digits or symbols
   const clean = (s) => s.replace(/[^\p{L}\p{M}ـ]/gu, "").slice(0, MAX);
   // one print size for every name, like the printer's stamp; only a name too long for the lid is set smaller
-  // Thuluth draws small inside its em, so Arabic is set larger than English to print at the same visual size
-  const SIZE = { ar: 170, en: 104 }, ROOM = P * 0.86;
+  const SIZE = { ar: 112, en: 104 }, ROOM = P * 0.86;
   function fit() {
     const size = SIZE[lidName.lang] || SIZE.ar;
     lidName.style.setProperty("--fs", `${size}px`);

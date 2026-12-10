@@ -22,12 +22,6 @@
   unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+25CC;
 }
 @font-face {
-  font-family: "Qilada Thuluth";              /* the name printed on the box lid (DecoType Thuluth, from Huthaifa's files): closest to the real box print */
-  src: url("thuluth-arabic.woff2") format("woff2");
-  font-weight: 400; font-style: normal; font-display: swap;
-  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+25CC;
-}
-@font-face {
   font-family: "Qilada Jost";                 /* Latin display, UI, all digits */
   src: url("jost-latin-var.woff2") format("woff2");
   font-weight: 100 900; font-style: normal; font-display: swap;
