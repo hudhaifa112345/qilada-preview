@@ -43,13 +43,13 @@ window.qiladaPage = (Q) => {
   /* ================= 2. COLLECTIONS STRIP ================= */
   const CATS = [
     { img: "cat-necklaces", ar: "قلادات", en: "Necklaces", nAr: "8 قطع", nEn: "8 pieces", lAr: "أسماء، قلوب، أجنحة وشموس صغيرة.", lEn: "Names, hearts, wings and small suns." },
-    { img: "cat-rings", ar: "خواتم", en: "Rings", nAr: "4 قطع", nEn: "4 pieces", lAr: "للخطوبة والزفاف، وللوعد.", lEn: "For the engagement, the wedding and the promise." },
+    { img: "cat-rings", ar: "خواتم", en: "Rings", nAr: "4 قطع", nEn: "4 pieces", lAr: "للخطوبة والزفاف، وللوعد.", lEn: "For the engagement and the promise." },
     { img: "cat-earrings", ar: "أقراط", en: "Earrings", nAr: "قطعتين", nEn: "2 pieces", lAr: "قطع صغيرة تلمع ويا الضحكة.", lEn: "Small pieces that catch a smile." },
     { img: "cat-bracelets", ar: "أساور", en: "Bracelets", nAr: "3 قطع", nEn: "3 pieces", lAr: "لليد اللي تمسك يدك.", lEn: "For the hand that holds yours." },
-    { img: "cat-gifts", ar: "هدايا جاهزة", en: "Gift sets", nAr: "3 أطقم", nEn: "3 sets", lAr: "قطعة وعلبة وكارت، جاهزة تنهدى.", lEn: "A piece, a box and a card, ready to give." },
+    { img: "cat-gifts", ar: "هدايا جاهزة", en: "Gift sets", nAr: "3 أطقم", nEn: "3 sets", lAr: "قطعة وعلبة وكارت، جاهزة تنهدى.", lEn: "A piece, its box and a card." },
   ];
   const slider = $("#catSlider"), track = $("#catTrack"), bar = $("#catBar");
-  track.append(...CATS.map((c) => el("a", { class: "cat", href: "#pieces", draggable: "false" }, [
+  track.append(...CATS.map((c) => el("a", { class: "cat", href: "#pieces", "data-cat": c.img.replace("cat-", ""), draggable: "false" }, [
     el("div", { class: "cat__media" }, [el("img", { src: `img/home/${c.img}.webp`, alt: "", width: "800", height: "1000", loading: "lazy", draggable: "false" })]),
     el("div", { class: "cat__row" }, [el("h3", { "data-en": c.en }, [c.ar]), el("span", { class: "cat__n", "data-en": c.nEn }, [c.nAr])]),
     el("p", { "data-en": c.lEn }, [c.lAr]),
@@ -63,7 +63,9 @@ window.qiladaPage = (Q) => {
   const go = (dir) => slider.scrollBy({ left: dir * (rtl() ? -1 : 1) * stepW(), behavior: reduce.matches ? "auto" : "smooth" });
   $$("[data-slide]").forEach((b) => b.addEventListener("click", () => go(+b.dataset.slide)));
   slider.addEventListener("scroll", sync, { passive: true });
-  addEventListener("resize", sync); document.addEventListener("qilada:lang", () => requestAnimationFrame(sync)); requestAnimationFrame(sync);
+  // a new language turns the strip around: it starts again from its first card, so "previous" is the one at rest, never the other way round
+  addEventListener("resize", sync); requestAnimationFrame(sync);
+  document.addEventListener("qilada:lang", () => { slider.scrollLeft = 0; requestAnimationFrame(() => { slider.scrollLeft = 0; sync(); }); });
   slider.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); go((e.key === "ArrowLeft") === rtl() ? 1 : -1); } });
   // trackpad: only a sideways swipe moves the strip; up and down keeps scrolling the page over the pictures
   slider.addEventListener("wheel", (e) => {
@@ -79,8 +81,12 @@ window.qiladaPage = (Q) => {
 
   /* ================= 3. THE BOX: the typed name, printed on the real lid, in its perspective ================= */
   const lidName = $("#lidName"), plane = $("#lidPlane"), input = $("#boxName"), count = $("#boxCount"), photo = $(".boxtry__photo");
-  const SAMPLE = "زينب";
   const MAX = 12;
+  // names to try in one tap, each with its English twin: switching the language swaps a chosen name for its twin
+  const QUICK = [["فاطمة", "Fatima"], ["زينب", "Zainab"], ["شمس", "Shams"], ["غزالتي", "Layla"]];
+  const sample = () => (Q.isEn() ? "Layla" : "زينب");   // the faint name on an empty lid, in the page's language
+  const quick = $("#boxQuick");
+  quick.append(...QUICK.map(([ar, en]) => el("button", { type: "button", class: "boxtry__chip", "data-ar-name": ar, "data-en-name": en, "aria-pressed": "false" }, [el("span", { "data-en": en }, [ar])])));
   // the lid's top face in box.webp (1100 x 1375 px), corner by corner: far-left, far-right, near-right, near-left
   const LID = [395, 128, 985, 268, 830, 700, 212, 528];
   const P = 400;   // the plane is 400 x 400 css px before it is bent
@@ -102,13 +108,26 @@ window.qiladaPage = (Q) => {
     const w = lidName.scrollWidth; if (w > P * 0.7) lidName.style.setProperty("--fs", `${Math.floor(150 * (P * 0.7) / w)}px`);
   }
   function paint() {
-    const v = clean(input.value), shown = v || SAMPLE;
+    const v = clean(input.value), shown = v || sample();
     if (input.value !== v) { const end = input.selectionEnd; input.value = v; try { input.setSelectionRange(Math.min(end, v.length), Math.min(end, v.length)); } catch {} }
     lidName.textContent = shown;
     lidName.lang = /[؀-ۿ]/.test(shown) ? "ar" : "en";
     fit();
     count.textContent = `${v.length}/${MAX}`;
+    lidName.classList.toggle("is-sample", !v);
+    $$(".boxtry__chip", quick).forEach((b) => b.setAttribute("aria-pressed", String(!!v && (v === b.dataset.arName || v === b.dataset.enName))));
   }
+  function pick(name) {
+    input.value = name; paint(); clearTimeout(saveT); save();
+    lidName.classList.remove("is-new"); void lidName.offsetWidth; lidName.classList.add("is-new");   // the foil catches the light once
+  }
+  quick.addEventListener("click", (e) => { const b = e.target.closest(".boxtry__chip"); if (b) pick(Q.isEn() ? b.dataset.enName : b.dataset.arName); });
+  // a ready name follows the language; a name the customer typed stays as typed
+  document.addEventListener("qilada:lang", () => {
+    const v = clean(input.value), twin = QUICK.find((q) => q.includes(v));
+    if (v && twin) { input.value = twin[Q.isEn() ? 1 : 0]; save(); }
+    paint();
+  });
   document.fonts.ready.then(fit);
   let saveT;
   const save = () => Q.store.set("q-engrave", clean(input.value));
@@ -133,7 +152,36 @@ window.qiladaPage = (Q) => {
   paint();
 
   /* ================= 4. PIECES ================= */
-  $("#pieceGrid").append(...["deer", "sun", "infinity", "ring", "bird", "butterfly"].map((k) => Q.card(Q.PRODUCTS.find((p) => p.k === k))));
+  // the grid opens on the most gifted; a collection card (or a chip, or a menu/footer link) narrows it to that collection
+  const grid = $("#pieceGrid"), filt = $("#pieceFilter"), empty = $("#pieceEmpty");
+  const GIFTED = ["deer", "sun", "infinity", "ring", "bird", "butterfly"];
+  const cards = Object.fromEntries(Q.PRODUCTS.map((p) => [p.k, Q.card(p)]));
+  const chip = (k, ar, en) => el("button", { type: "button", class: "pfilter__chip", "data-filter": k, "aria-pressed": "false" }, [el("span", { "data-en": en }, [ar])]);
+  filt.append(chip("all", "الأكثر إهداءً", "Most gifted"), ...CATS.map((c) => chip(c.img.replace("cat-", ""), c.ar, c.en)));
+  const pTitle = $("#t-pieces"), pSub = $("#pieces .sec__sub");
+  const TITLE = { ar: pTitle.textContent, en: pTitle.dataset.en }, SUB = { ar: pSub.textContent, en: pSub.dataset.en };
+  let current = "";
+  function showCat(k, animate = true) {
+    if (k === current) return; current = k;
+    const list = k === "all" ? GIFTED.map((g) => cards[g]) : Q.PRODUCTS.filter((p) => p.cat === k).map((p) => cards[p.k]);
+    grid.replaceChildren(...list);
+    grid.hidden = !list.length; empty.hidden = !!list.length;
+    $$("[data-filter]", filt).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === k)));
+    const on = $(`[data-filter="${k}"]`, filt);   // on a phone the row scrolls: bring the chosen word into view, without moving the page
+    if (on && filt.scrollWidth > filt.clientWidth) { const a = on.getBoundingClientRect(), b = filt.getBoundingClientRect();
+      filt.scrollBy({ left: a.left + a.width / 2 - (b.left + b.width / 2), behavior: animate && !reduce.matches ? "smooth" : "auto" }); }
+    Q.syncHearts?.();   // a card that was off the page while its heart changed elsewhere
+    // the heading speaks of what is shown: the most gifted, or the chosen collection and its line
+    const c = CATS.find((x) => x.img === "cat-" + k);
+    [[pTitle, c ? c.ar : TITLE.ar, c ? c.en : TITLE.en], [pSub, c ? c.lAr : SUB.ar, c ? c.lEn : SUB.en]].forEach(([n, ar, en]) => {
+      n.dataset.ar = ar; n.dataset.en = en; n.textContent = Q.T(ar, en); });
+    if (animate && !reduce.matches) (list.length ? list : [empty]).forEach((n, i) => n.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }],
+      { duration: 650, delay: 60 * i, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "backwards" }));
+  }
+  showCat("all", false);
+  filt.addEventListener("click", (e) => { const b = e.target.closest("[data-filter]"); if (b) showCat(b.dataset.filter); });
+  // a link with data-cat filters the grid while site.js scrolls to #pieces; a drag on the strip stops its click before it gets here
+  document.addEventListener("click", (e) => { const a = e.target.closest?.("a[data-cat]"); if (a) showCat(a.dataset.cat); });
 
   /* the winter snow: loaded last, once the page is up and the phone is idle, so it never slows the first view */
   const bootSnow = () => { const L = window.qiladaLater; if (!L || reduce.matches) return;

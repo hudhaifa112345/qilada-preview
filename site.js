@@ -20,7 +20,9 @@
     const a = e.target.closest?.('a[href^="#"]'); if (!a || e.defaultPrevented || a.getAttribute("href").length < 2) return;
     const t = document.querySelector(a.getAttribute("href")); if (!t) return;
     e.preventDefault();
-    const go = () => { if (window.qiladaLenis) window.qiladaLenis.scrollTo(t, { offset: -80 }); else t.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth" }); };
+    // the fixed header's real height (it changes with the screen), so it never covers a section's title
+    const go = () => { const off = -((document.querySelector("#hdr")?.offsetHeight || 80) + 8);
+      if (window.qiladaLenis) window.qiladaLenis.scrollTo(t, { offset: off }); else t.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth" }); };
     a.closest("dialog") ? setTimeout(go, 450) : go();   // from the menu: once the drawer has closed and the page can scroll again
   });
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];

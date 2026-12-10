@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>قلادة — حبّ، ذكريات، تفاصيل</title>
-<link rel="stylesheet" href="site.963e4c8d.css">
+<link rel="stylesheet" href="site.1c381fc5.css">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="قلادة دار مجوهرات عراقية: قطع من الفضة تُنقش بالاسم، وتوصل بعلبة هدية لكل محافظات العراق.">
 <meta name="theme-color" content="#5E0105">
@@ -252,6 +252,7 @@
         <div class="boxtry__field" data-reveal="rise" data-reveal-delay="150">
           <label for="boxName"><span data-en="The name on the box (one word)">الاسم على العلبة (كلمة وحدة)</span><small id="boxCount" aria-live="polite">0/12</small></label>
           <input id="boxName" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="اكتب الاسم" data-en-placeholder="Write the name">
+          <div class="boxtry__quick" role="group" aria-label="أسماء جاهزة للتجربة" data-en-label="Names to try" id="boxQuick"></div>
         </div>
         <a class="q-btn q-btn--on-band boxtry__cta" id="boxGo" href="#pieces" data-reveal="rise" data-reveal-delay="250"><span data-en="Keep this name, choose your piece">اعتمد الاسم واختر قطعتك</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-arrow"/></svg></a>
         <p class="boxtry__note" data-reveal="fade" data-reveal-delay="300" data-en="We keep the name for your order: it is printed on the lid of the box your piece comes in.">نحفظ الاسم لطلبك، وينطبع على غطا العلبة اللي توصلك بيها القطعة.</p>
@@ -269,7 +270,9 @@
       <h2 class="sec__t" id="t-pieces" data-reveal="lines" data-en="Most gifted">الأكثر إهداءً</h2>
       <p class="sec__sub" data-reveal="rise" data-reveal-delay="150" data-en="The pieces our customers chose most as gifts this month.">القطع اللي اختارها زبائننا هدية أكثر من غيرها هذا الشهر.</p>
     </header>
-    <div class="pieces" id="pieceGrid" data-reveal="stagger"></div>
+    <div class="pfilter" id="pieceFilter" role="group" aria-label="اعرض حسب المجموعة" data-en-label="Show by collection" data-reveal="fade" data-reveal-delay="200"></div>
+    <div class="pieces" id="pieceGrid" data-reveal="stagger" aria-live="polite"></div>
+    <p class="pieces__empty" id="pieceEmpty" hidden><span data-en="The pieces of this collection arrive with the full site. Ask us about them on WhatsApp, and we will send you their pictures.">قطع هاي المجموعة تنضاف ويا الموقع الكامل. اسألنا عنها بالواتساب ونرسلك صورها.</span> <a href="https://wa.me/9647749900735" target="_blank" rel="noopener noreferrer" data-en="Ask on WhatsApp">اسأل بالواتساب</a></p>
     <div class="sec__more"><a class="q-btn" href="#collections"><span data-en="See every piece">شوف كل القطع</span></a></div>
   </section>
 
@@ -320,7 +323,7 @@
   <div class="q-footer__grid">
     <div><p class="q-footer__promise" data-en="Love, memories, details.">حبّ، ذكريات، تفاصيل.</p>
       <a class="q-btn q-btn--on-band" href="https://wa.me/9647749900735" target="_blank" rel="noopener noreferrer"><svg class="q-ico q-ico--s"><use href="#i-whatsapp"/></svg><span data-en="Chat on WhatsApp">تواصل بالواتساب</span></a></div>
-    <div><h2 data-en="Collections">المجموعات</h2><ul><li><a href="#collections" data-en="Necklaces">قلادات</a></li><li><a href="#collections" data-en="Rings">خواتم</a></li><li><a href="#collections" data-en="Earrings">أقراط</a></li><li><a href="#collections" data-en="Bracelets">أساور</a></li></ul></div>
+    <div><h2 data-en="Collections">المجموعات</h2><ul><li><a href="#pieces" data-cat="necklaces" data-en="Necklaces">قلادات</a></li><li><a href="#pieces" data-cat="rings" data-en="Rings">خواتم</a></li><li><a href="#pieces" data-cat="earrings" data-en="Earrings">أقراط</a></li><li><a href="#pieces" data-cat="bracelets" data-en="Bracelets">أساور</a></li></ul></div>
     <div><h2 data-en="Service">الخدمة</h2><ul><li><a href="#order" data-en="Delivery and deposit">التوصيل والعربون</a></li><li><a href="#box" data-en="Their name on the box">اسم من تحب على العلبة</a></li><li><a href="https://wa.me/9647749900735" target="_blank" rel="noopener noreferrer" data-en="Contact us">تواصل ويانا</a></li></ul></div>
     <div><h2 data-en="The house">الدار</h2><ul><li><a href="#story" data-en="Our story">قصتنا</a></li><li><a href="https://www.instagram.com/qilada.iq" target="_blank" rel="noopener noreferrer" data-en="Instagram">إنستغرام</a></li><li><a href="board/" data-board-link data-en="Design system">نظام التصميم</a></li></ul></div>
   </div>
@@ -333,10 +336,10 @@
   <div class="q-drawer__panel">
     <div class="q-drawer__head"><h2 id="menu-t" data-en="Menu">القائمة</h2><button class="q-icon-btn" type="button" aria-label="سد" data-en-label="Close" data-close><svg class="q-ico"><use href="#i-close"/></svg></button></div>
     <div class="q-drawer__body"><button class="q-menu-search" type="button" data-menu-go="search"><svg class="q-ico"><use href="#i-search"/></svg><span data-en="Search for a piece or a metal">ابحث عن قطعة أو خامة</span><kbd>/</kbd></button><ul class="q-menu-list">
-      <li style="--i:0"><a href="#collections" data-close-link><span data-en="Necklaces">قلادات</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
-      <li style="--i:1"><a href="#collections" data-close-link><span data-en="Rings">خواتم</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
-      <li style="--i:2"><a href="#collections" data-close-link><span data-en="Earrings">أقراط</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
-      <li style="--i:3"><a href="#collections" data-close-link><span data-en="Bracelets">أساور</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:0"><a href="#pieces" data-cat="necklaces" data-close-link><span data-en="Necklaces">قلادات</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:1"><a href="#pieces" data-cat="rings" data-close-link><span data-en="Rings">خواتم</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:2"><a href="#pieces" data-cat="earrings" data-close-link><span data-en="Earrings">أقراط</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:3"><a href="#pieces" data-cat="bracelets" data-close-link><span data-en="Bracelets">أساور</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
       <li style="--i:4"><a href="#box" data-close-link><span data-en="Their name on the box">اسم من تحب على العلبة</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
       <li style="--i:5"><a href="#story" data-close-link><span data-en="Our story">قصتنا</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
       <li style="--i:6"><button type="button" data-menu-go="wishD"><span data-en="Wishlist">المفضلة</span><span class="q-menu-n" id="wishMenuN"></span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></button></li>
@@ -377,7 +380,7 @@
 </dialog>
 <div class="q-toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="home.js?v=dd9d4d2e"></script>
-<script src="site.js?v=ef285466"></script>
+<script src="home.js?v=fdf5e98e"></script>
+<script src="site.js?v=e00f274e"></script>
 </body>
 </html>
