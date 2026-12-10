@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="132" viewBox="0 0 132 132">
+  <!-- Iraqi rug (زولية) field: a stepped "gul" medallion, latch hooks and corner stars. Drawn for Qilada. Ground comes from the section (#5E0105). -->
+  <path d="M66 10 74 18 82 18 82 26 90 34 98 34 98 42 106 50 114 58 122 66 114 74 106 82 98 90 98 98 90 98 82 106 82 114 74 114 66 122 58 114 50 114 50 106 42 98 34 98 34 90 26 82 18 74 10 66 18 58 26 50 34 42 34 34 42 34 50 26 50 18 58 18Z" fill="#7A0306" stroke="#B48A45" stroke-width="1.4"/>
+  <path d="M66 30 102 66 66 102 30 66Z" fill="none" stroke="#E9CF9F" stroke-width="1.2"/>
+  <path d="M66 40 92 66 66 92 40 66Z" fill="#6E2639"/>
+  <path d="M66 48 84 66 66 84 48 66Z" fill="none" stroke="#B48A45" stroke-width="1.2"/>
+  <path d="M66 58 74 66 66 74 58 66Z" fill="#E9CF9F"/>
+  <g stroke="#B48A45" stroke-width="2" stroke-linecap="square" fill="none">
+    <path d="M66 30v-8h6M66 102v8h-6M30 66h-8v-6M102 66h8v6"/>
+  </g>
+  <g fill="#B48A45">
+    <path d="M0 -9 3 -3 9 0 3 3 0 9 -3 3 -9 0 -3 -3Z" transform="translate(0 0)"/>
+    <path d="M0 -9 3 -3 9 0 3 3 0 9 -3 3 -9 0 -3 -3Z" transform="translate(132 0)"/>
+    <path d="M0 -9 3 -3 9 0 3 3 0 9 -3 3 -9 0 -3 -3Z" transform="translate(0 132)"/>
+    <path d="M0 -9 3 -3 9 0 3 3 0 9 -3 3 -9 0 -3 -3Z" transform="translate(132 132)"/>
+  </g>
+  <g fill="#E9CF9F"><circle cx="66" cy="2" r="1.6"/><circle cx="2" cy="66" r="1.6"/><circle cx="130" cy="66" r="1.6"/><circle cx="66" cy="130" r="1.6"/></g>
+</svg>

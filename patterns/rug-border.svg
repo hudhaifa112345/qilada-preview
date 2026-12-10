@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="28" viewBox="0 0 48 28">
+  <!-- rug border band: running triangles and beads -->
+  <rect width="48" height="28" fill="#4A0104"/>
+  <rect y="0" width="48" height="3" fill="#B48A45"/><rect y="25" width="48" height="3" fill="#B48A45"/>
+  <path d="M0 22 12 8 24 22Z" fill="#830206" stroke="#E9CF9F" stroke-width="1"/>
+  <path d="M24 8 36 22 48 8Z" fill="#6E2639" stroke="#B48A45" stroke-width="1"/>
+  <circle cx="12" cy="17" r="1.8" fill="#E9CF9F"/><circle cx="36" cy="13" r="1.8" fill="#E9CF9F"/>
+</svg>

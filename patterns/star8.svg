@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
+  <!-- eight-pointed star tiling (Iraqi geometric), tone on tone over the red velvet ground (#830206) -->
+  <g fill="none" stroke="#6A0205" stroke-width="1.6">
+    <path d="M36 14 42.4 29.6 58 36 42.4 42.4 36 58 29.6 42.4 14 36 29.6 29.6Z"/>
+    <path d="M20.4 20.4h31.2v31.2H20.4z" transform="rotate(45 36 36)"/>
+    <path d="M20.4 20.4h31.2v31.2H20.4z"/>
+    <path d="M0 0l14 14M72 0 58 14M0 72l14-14M72 72 58 58"/>
+  </g>
+  <circle cx="36" cy="36" r="2.4" fill="#B48A45" fill-opacity=".6"/>
+</svg>

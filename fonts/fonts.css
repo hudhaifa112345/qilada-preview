@@ -37,11 +37,3 @@
   font-weight: 300 700; font-style: italic; font-display: swap;
 }
 
-/* Gulzar Stitch: SIL OFL 1.1 (brand/fonts/gulzar-stitch). Embroidered Nastaliq, approved by the client 2026-12-10.
-   Only for hand-made, gift moments: the engraved-name preview, the gift touch, short dedications. Never body or UI. */
-@font-face {
-  font-family: "Qilada Stitch";
-  src: url("gulzar-stitch-arabic.woff2") format("woff2");
-  font-weight: 400; font-style: normal; font-display: swap;
-  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+25CC;
-}

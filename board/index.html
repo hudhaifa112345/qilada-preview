@@ -372,12 +372,12 @@
         </fieldset>
 
         <fieldset class="q-fieldset">
-          <legend><span class="q-stitch" data-en="The gift touch">لمسة الهدية</span><small data-en="Every piece comes gift-wrapped in its box, at no cost.">كل قطعة توصل مغلّفة بعلبتها، مجاناً.</small></legend>
+          <legend><span class="q-gift-t" data-en="The gift touch">لمسة الهدية</span><small data-en="Every piece comes gift-wrapped in its box, at no cost.">كل قطعة توصل مغلّفة بعلبتها، مجاناً.</small></legend>
           <div class="two">
             <div class="q-field"><label for="f-engrave"><span data-en="Name engraved on the box">الاسم المنقوش على العلبة</span><small class="q-count-chars" id="c-engrave" aria-live="polite">0/20</small></label><input class="q-input" id="f-engrave" name="engrave" maxlength="20" placeholder="مثلاً: زنوبتي" data-en-placeholder="e.g. Zanoobti" aria-describedby="engrave-prev"><p class="q-hint" data-en="Optional. Up to 20 letters.">اختياري. لحد 20 حرف.</p></div>
             <div class="q-field"><label for="f-song" data-en="Song for the QR code">اسم الأغنية (رمز QR)</label><input class="q-input" id="f-song" name="song" maxlength="80" placeholder="اسم الأغنية واسم الفنان" data-en-placeholder="Song title and artist"><p class="q-hint" data-en="Optional. We print it as a QR code inside the box; scanning it plays the song.">اختياري. نحطها رمز QR داخل العلبة، وبالمسح تشتغل الأغنية.</p></div>
           </div>
-          <figure class="q-engrave" id="engrave-prev" aria-live="polite"><div class="q-engrave__lid"><span class="q-engrave__name is-sample" id="engraveName">زنوبتي</span></div><figcaption data-en="How the name is stitched on the box lid">هكذا ينطرز الاسم على غطا العلبة</figcaption></figure>
+          <figure class="q-engrave" id="engrave-prev" aria-live="polite"><div class="q-engrave__lid"><span class="q-engrave__name is-sample" id="engraveName">زنوبتي</span></div><figcaption data-en="How the name appears on the box lid">هكذا يظهر الاسم على غطا العلبة</figcaption></figure>
           <div class="q-field"><label for="f-notes" data-en="Notes">ملاحظات</label><textarea class="q-textarea" id="f-notes" name="notes" rows="3" maxlength="400" placeholder="وقت يناسبك للتوصيل، أو أي شي تحب نعرفه" data-en-placeholder="A good time to deliver, or anything you'd like us to know"></textarea></div>
         </fieldset>
 
@@ -813,7 +813,7 @@
       setTimeout(() => { copy.classList.remove("is-done"); copy.lastChild.textContent = isEn() ? "Copy" : "انسخ"; }, 2200);
     });
     box.replaceChildren(
-      el("p", { class: "q-done__t" + (isEn() ? "" : " q-stitch") }, [isEn() ? "We received your order" : "وصلنا طلبك"]),
+      el("p", { class: "q-done__t" }, [isEn() ? "We received your order" : "وصلنا طلبك"]),
       el("div", { class: "q-done__no" }, [el("span", {}, [isEn() ? "Order number" : "رقم الطلب"]), el("b", { id: "orderNo", dir: "ltr" }, [no]), copy]),
       el("p", { class: "q-hint" }, [isEn() ? "Keep it. We'll message you on WhatsApp within the hour." : "احتفظ بيه. نراسلك على الواتساب خلال ساعة."]));
     box.hidden = false;

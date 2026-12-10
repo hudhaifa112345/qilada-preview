@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="48" viewBox="0 0 96 48">
+  <!-- Baghdadi brick (طابوق), running bond with Abbasid relief bricks. Mortar is the ground (#B98F5E). -->
+  <g fill="#D3AE7C">
+    <rect x="1" y="1" width="46" height="22"/><rect x="49" y="1" width="46" height="22"/>
+    <rect x="-23" y="25" width="46" height="22"/><rect x="25" y="25" width="46" height="22"/><rect x="73" y="25" width="46" height="22"/>
+  </g>
+  <g fill="#C9A26F"><rect x="1" y="19" width="46" height="4"/><rect x="49" y="19" width="46" height="4"/><rect x="25" y="43" width="46" height="4"/></g>
+  <path d="M72 6l6 6-6 6-6-6z" fill="none" stroke="#A97F4D" stroke-width="1.4"/>
+  <path d="M48 30l4 6-4 6-4-6z" fill="#B98F5E"/>
+</svg>
