@@ -3,7 +3,7 @@
    Colors measured from the logo, identity slides and packaging.
    Contrast: see replica/brand.md (tools/contrast.py).
    ============================================================ */
-@import url("fonts/fonts.css");
+@import url("fonts/fonts.css?v=fb4e03c5");
 
 :root {
   /* ---------- color: brand ---------- */
@@ -39,8 +39,8 @@
   --q-note:         var(--q-gold);        /* "large text only" tag */
 
   /* ---------- type: families ---------- */
-  --q-font-display: "Qilada Ohoud Mob", "Qilada Jost", system-ui, sans-serif;  /* AR headings */
-  --q-font-ui:      "Qilada Ohoud", "Qilada Jost", system-ui, sans-serif;      /* AR menus, buttons, prices */
+  --q-font-display: "Qilada Ohoud Mob", "Qilada Najwa", "Qilada Jost", system-ui, sans-serif;  /* AR headings */
+  --q-font-ui:      "Qilada Ohoud", "Qilada Najwa", "Qilada Jost", system-ui, sans-serif;      /* AR menus, buttons, prices */
   --q-font-body:    "Qilada Najwa", "Qilada Jost", system-ui, sans-serif;      /* AR body */
   --q-font-display-en: "Qilada Jost", system-ui, sans-serif;
   --q-font-body-en: "Qilada Cormorant", Georgia, serif;

@@ -15,9 +15,9 @@
 
   /* ---------- sample catalogue (fake until the client sends the real one) ---------- */
   const PRODUCTS = [
-    { k: "deer", ar: "قلادة الغزال", en: "Deer necklace", mAr: "فضة 925 · طلاء ذهب", mEn: "Silver 925 · gold plated", price: 120000, cat: "necklaces" },
+    { k: "deer", ar: "قلادة الغزال", en: "Deer necklace", mAr: "فضة 925 · لون ذهبي", mEn: "Silver 925 · golden finish", price: 120000, cat: "necklaces" },
     { k: "sun", ar: "قلادة شمس اللؤلؤ", en: "Pearl sun necklace", mAr: "فضة 925 · لؤلؤ", mEn: "Silver 925 · pearl", price: 140000, cat: "necklaces", note: ["جديد", "New"] },
-    { k: "infinity", ar: "قلادة اللانهاية", en: "Infinity necklace", mAr: "فضة 925 · طلاء ذهب", mEn: "Silver 925 · gold plated", price: 95000, cat: "necklaces" },
+    { k: "infinity", ar: "قلادة اللانهاية", en: "Infinity necklace", mAr: "فضة 925 · لون ذهبي", mEn: "Silver 925 · golden finish", price: 95000, cat: "necklaces" },
     { k: "ring", ar: "خاتم الربيع", en: "Spring ring", mAr: "فضة 925 · حجر أخضر", mEn: "Silver 925 · green stone", price: 210000, cat: "rings", note: ["قطعة أخيرة", "Last piece"] },
     { k: "bird", ar: "قلادة طير الغصن", en: "Branch bird necklace", mAr: "فضة 925 · مينا ملوّنة", mEn: "Silver 925 · enamel", price: 165000, cat: "necklaces" },
     { k: "butterfly", ar: "سوار الفراشة", en: "Butterfly bracelet", mAr: "فضة 925 · زركون", mEn: "Silver 925 · zircon", price: 110000, cat: "bracelets" },
@@ -197,10 +197,10 @@
 
   /* ---------- search: normalised Arabic (أ إ آ → ا، ة → ه، ى → ي، no "ال"), English too ---------- */
   const CAT = { necklaces: ["قلادات", "necklace"], rings: ["خواتم", "ring"], bracelets: ["أساور", "bracelet"], earrings: ["أقراط", "earring"] };
-  const TAGS = { bird: "طير عصفور غصن bird branch enamel", ring: "ربيع اخضر زمرد spring green", infinity: "لانهايه حب infinity love gold ذهب", deer: "غزال غزالتي deer gazelle ghazal gold ذهب",
+  const TAGS = { bird: "طير عصفور غصن bird branch enamel", ring: "ربيع اخضر زمرد spring green", infinity: "لانهايه حب infinity love", deer: "غزال غزالتي deer gazelle ghazal",
     sun: "شمس لولو لؤلؤ sun pearl", butterfly: "فراشه زركون butterfly zircon" };
   const norm = (s) => s.toLowerCase().normalize("NFKD").replace(/[ً-ٰٟ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ؤ/g, "و").trim();
-  const hay = Object.fromEntries(PRODUCTS.map((p) => [p.k, norm([p.ar, p.en, p.mAr, p.mEn, ...CAT[p.cat], TAGS[p.k] || ""].join(" ")).replace(/(^|\s)ال/g, "$1")]));
+  const hay = Object.fromEntries(PRODUCTS.map((p) => [p.k, norm([p.ar, p.en, p.mAr, p.mEn, ...CAT[p.cat], TAGS[p.k] || "", "فضه silver"].join(" ")).replace(/(^|\s)ال/g, "$1")]));
   const qIn = $("#q"), qRes = $("#qResults"), qCount = $("#qCount");
   function runSearch() {
     const raw = qIn.value.trim(), terms = norm(raw).split(/\s+/).filter(Boolean).map((w) => w.replace(/^ال/, ""));

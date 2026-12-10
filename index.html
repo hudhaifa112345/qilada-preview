@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>قلادة — مجوهرات تحمل اسم من تحب</title>
+<title>قلادة — حبّ، ذكريات، تفاصيل</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="قلادة دار مجوهرات عراقية: قطع من الفضة والذهب تُنقش بالاسم، وتوصل بعلبة هدية لكل محافظات العراق.">
+<meta name="description" content="قلادة دار مجوهرات عراقية: قطع من الفضة تُنقش بالاسم، وتوصل بعلبة هدية لكل محافظات العراق.">
 <meta name="theme-color" content="#5E0105">
 <link rel="icon" href="logo/svg/favicon.svg" type="image/svg+xml">
 <script>try{if(!localStorage.getItem('q-sig-seen'))document.documentElement.classList.add('q-sig-on')}catch(e){}</script>
@@ -14,17 +14,17 @@
 <link rel="preload" href="fonts/najwa-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/home/hero.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.28/dist/lenis.css" integrity="sha384-gvLq/iOMNnPchdosgVym5huSVkKipHCQaqSw2Eg0V52Mzmlf169ZOsXcNc2cNu8x" crossorigin="anonymous">
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="components.css">
-<link rel="stylesheet" href="signature/signature.css">
-<link rel="stylesheet" href="home.css">
-<script src="motion.js"></script>
+<link rel="stylesheet" href="tokens.css?v=c933d72e">
+<link rel="stylesheet" href="components.css?v=b0750267">
+<link rel="stylesheet" href="signature/signature.css?v=27d76dd6">
+<link rel="stylesheet" href="home.css?v=d8b44551">
+<script src="motion.js?v=e3918195"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.28/dist/lenis.min.js" integrity="sha384-dfVjORqODkxAh3ECkcX+hquq/NhHWpbxW8/WemeXIqtUT5p2BSI9GAWWSUbTpJ3m" crossorigin="anonymous" defer></script>
-<script src="signature/signature.js" defer></script>
-<script src="seasons/seasons.js" defer></script>
-<script src="seasons/winter.js" defer></script>
+<script src="signature/signature.js?v=9430265a" defer></script>
+<script src="seasons/seasons.js?v=153432b0" defer></script>
+<script src="seasons/winter.js?v=104bacff" defer></script>
 </head>
-<body id="top" data-title-en="Qilada — Jewellery that carries a name you love" data-order-url="board/#fields">
+<body id="top" data-title-en="Qilada — Love, memories, details" data-order-url="board/#fields">
 <div class="q-sig" aria-hidden="true" hidden></div>
 <!--ICONS-->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
@@ -59,7 +59,7 @@
     <div class="q-header__start">
       <button class="q-icon-btn q-menu-btn" type="button" aria-label="القائمة" data-en-label="Menu" data-open="menu"><svg class="q-ico"><use href="#i-menu"/></svg></button>
       <nav aria-label="الأقسام" data-en-label="Sections">
-        <a href="#sections" data-en="Collections">الأقسام</a><a href="#box" data-en="Your name on the box">اسمك على العلبة</a><a href="#pieces" data-en="Pieces">القطع</a><a href="#order" data-en="How to order">شلون تطلب</a><a href="#story" data-en="Our story">قصتنا</a>
+        <a href="#collections" data-en="Collections">المجموعات</a><a href="#box" data-en="The box">العلبة</a><a href="#pieces" data-en="Pieces">القطع</a><a href="#story" data-en="Our story">قصتنا</a>
       </nav>
     </div>
     <a class="q-header__logo" href="#top" aria-label="قلادة، للأعلى" data-en-label="Qilada, to the top">
@@ -77,121 +77,87 @@
 </div>
 
 <main id="main">
-  <!-- ================= 1. HERO: a red Iraqi rug weaves itself; the piece stands in a Baghdadi arch ================= -->
+  <!-- ================= 1. HERO (editorial): the house's name over a red Iraqi rug ================= -->
   <section class="hero" id="hero" aria-labelledby="t-hero">
     <div class="hero__rug" aria-hidden="true">
-      <div class="hero__weave" data-depth="-0.012"></div>
+      <div class="hero__weave" data-depth="-0.01"></div>
       <i class="hero__shuttle"></i>
       <div class="hero__lamp"></div>
     </div>
     <div class="hero__inner">
       <div class="hero__text">
-        <h1 class="hero__t" id="t-hero">
-          <span data-reveal="lines" data-hero data-en="Jewellery that carries">مجوهرات تحمل</span>
-          <span data-reveal="lines" data-reveal-delay="110" data-hero data-en="a name you love">اسم من تحب</span>
-        </h1>
-        <p class="hero__sub" data-reveal="rise" data-reveal-delay="250" data-hero data-en="Qilada is an Iraqi jewellery house. We craft each piece in silver and gold, engrave the name on it, and bring it to your door in a gift box.">قلادة دار مجوهرات عراقية. نصوغ القطعة من الفضة والذهب، ننقش عليها الاسم، ونوصلها بعلبة هدية لباب بيتك.</p>
+        <p class="hero__kicker" data-reveal="fade" data-hero data-en="An Iraqi jewellery house · Baghdad">دار مجوهرات عراقية · بغداد</p>
+        <h1 class="hero__t" id="t-hero" data-reveal="lines" data-hero data-en="Qilada">قلادة</h1>
+        <p class="hero__tagline" data-reveal="rise" data-reveal-delay="150" data-hero data-en="Love, memories, details.">حبّ، ذكريات، تفاصيل.</p>
       </div>
-      <figure class="hero__arch" data-reveal="curtain" data-reveal-delay="150" data-hero>
-        <div class="arch" data-depth="0.035"><img src="img/home/hero.webp" alt="عارضة بثوب أبيض وقلادة الغزال الذهبية" data-en-alt="A model in white wearing the gold deer necklace" width="1200" height="1500" fetchpriority="high"></div>
-        <svg class="arch__line" viewBox="0 0 100 130" preserveAspectRatio="none" aria-hidden="true" data-depth="0.05"><path d="M0 130V50C0 24 26 9 50 0c24 9 50 24 50 50v80" vector-effect="non-scaling-stroke"/></svg>
-        <figcaption class="hero__tag" data-depth="0.07"><span data-en="Deer necklace">قلادة الغزال</span><b class="q-price"><span>120,000</span> <span data-en="IQD">د.ع</span></b></figcaption>
+      <figure class="hero__photo" data-reveal="curtain" data-reveal-delay="200" data-hero>
+        <div class="frame-photo" data-depth="0.02"><img src="img/home/hero.webp" alt="يد تحمل كيس قلادة الكريمي وعليه شعار البجعة" data-en-alt="A hand holding Qilada's cream bag with the swan mark" width="1100" height="1375" fetchpriority="high"></div>
       </figure>
-      <ul class="hero__facts" data-reveal="stagger" data-reveal-delay="350" data-hero>
-        <li><b data-en="Silver 925">فضة 925</b><span data-en="and gold">وذهب</span></li>
-        <li><b data-en="The name">النقش بالاسم</b><span data-en="engraved free">مجاناً</span></li>
-        <li><b data-en="Free delivery">توصيل مجاني</b><span data-en="all of Iraq">لكل العراق</span></li>
-      </ul>
-      <div class="hero__actions" data-reveal="rise" data-reveal-delay="450" data-hero>
-        <a class="q-btn q-btn--on-band" href="#sections"><span data-en="Shop the pieces">تسوّق القطع</span></a>
-        <a class="q-btn q-btn--ghost hero__ghost" href="#box"><span data-en="Write a name on the box">اكتب اسماً على العلبة</span></a>
+      <div class="hero__copy">
+        <p class="hero__p" data-reveal="rise" data-reveal-delay="300" data-hero data-en="We craft our pieces in silver, engrave on them the name of the one you love, and bring them in their box to your door, in every governorate of Iraq.">نصوغ قطعنا من الفضة، وننقش عليها اسم من تحب، ونوصلها بعلبتها لباب بيتك بكل محافظات العراق.</p>
+        <div class="hero__actions" data-reveal="rise" data-reveal-delay="400" data-hero>
+          <a class="q-btn q-btn--on-band" href="#collections"><span data-en="Discover the pieces">اكتشف القطع</span></a>
+          <a class="hero__link" href="#box"><span data-en="Your name on the box">اسمك على العلبة</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-arrow"/></svg></a>
+        </div>
       </div>
     </div>
-    <div class="sparks" aria-hidden="true"><i data-depth="0.09"></i><i data-depth="0.05"></i><i data-depth="0.12"></i><i data-depth="0.07"></i><i data-depth="0.1"></i></div>
   </section>
-  <div class="band band--rug" aria-hidden="true"></div>
 
-  <!-- ================= 2. SECTIONS: a slider under Baghdadi shanasheel ================= -->
-  <section class="sec sec--lattice" id="sections" aria-labelledby="t-sections">
+  <!-- ================= 2. COLLECTIONS: a sliding strip (beige) ================= -->
+  <section class="sec sec--beige sec--strip" id="collections" aria-labelledby="t-col">
     <header class="sec__head">
-      <h2 class="sec__t" id="t-sections" data-reveal="lines" data-en="Wander through Qilada">تجوّل بأقسام قلادة</h2>
-      <p class="sec__sub" data-reveal="rise" data-reveal-delay="150" data-en="Swipe left and right, and choose the section that suits your gift.">اسحب يمين ويسار، واختار القسم اللي يناسب هديتك.</p>
+      <h2 class="sec__t" id="t-col" data-reveal="lines" data-en="The collections">المجموعات</h2>
+      <p class="sec__sub" data-reveal="rise" data-reveal-delay="150" data-en="Swipe to see every section of the house.">اسحب حتى تشوف كل أقسام الدار.</p>
     </header>
-    <div class="slider" id="catSlider" tabindex="0" role="region" aria-roledescription="سلايدر" aria-label="أقسام قلادة" data-en-label="Qilada's sections">
+    <div class="slider" id="catSlider" tabindex="0" role="region" aria-label="المجموعات" data-en-label="The collections">
       <div class="slider__track" id="catTrack" data-reveal="stagger"></div>
     </div>
     <div class="slider__ui">
-      <button class="slider__btn" type="button" data-slide="-1" aria-label="السابق" data-en-label="Previous"><svg class="q-ico q-ico--dir"><use href="#i-arrow"/></svg></button>
+      <button class="slider__btn" type="button" data-slide="-1" aria-label="السابق" data-en-label="Previous"><svg class="q-ico q-ico--s"><use href="#i-chevron"/></svg></button>
       <div class="slider__bar" aria-hidden="true"><i id="catBar"></i></div>
-      <span class="slider__count" id="catCount" aria-live="polite"></span>
-      <button class="slider__btn" type="button" data-slide="1" aria-label="التالي" data-en-label="Next"><svg class="q-ico q-ico--dir is-next"><use href="#i-arrow"/></svg></button>
+      <button class="slider__btn" type="button" data-slide="1" aria-label="التالي" data-en-label="Next"><svg class="q-ico q-ico--s is-next"><use href="#i-chevron"/></svg></button>
     </div>
   </section>
 
-  <!-- ================= 3. THE BOX: write a name, see it on the lid, open it (Baghdadi brick) ================= -->
-  <section class="sec sec--brick" id="box" aria-labelledby="t-box">
+  <!-- ================= 3. THE BOX: the real box, the customer's name on its lid (red) ================= -->
+  <section class="sec sec--red" id="box" aria-labelledby="t-box">
     <header class="sec__head">
-      <h2 class="sec__t" id="t-box" data-reveal="lines" data-en="Write the name, see it on the box">اكتب الاسم، وشوفه على العلبة</h2>
-      <p class="sec__sub" data-reveal="rise" data-reveal-delay="150" data-en="This is how your gift arrives: a cream box with the name in gold on its lid. Write a name, then open the box.">هكذا توصل هديتك: علبة كريمية والاسم بالذهب على غطاها. اكتب الاسم، وبعدها افتح العلبة.</p>
+      <h2 class="sec__t" id="t-box" data-reveal="lines" data-en="Your name on the box">اسمك على العلبة</h2>
+      <p class="sec__sub" data-reveal="rise" data-reveal-delay="150" data-en="Write the name, and see it on your box before it reaches you.">اكتب الاسم، وشوفه على علبتك قبل ما توصلك.</p>
     </header>
-    <div class="boxlab">
-      <div class="stage" id="stage" aria-hidden="true">
-        <div class="box3d" id="box3d">
-          <div class="b-base">
-            <i class="f f-front"><span class="clasp"></span></i><i class="f f-back"></i><i class="f f-left"></i><i class="f f-right"></i><i class="f f-bottom"></i>
-            <i class="f f-tray"><img src="img/p-deer.webp" alt="" width="720" height="900" loading="lazy"></i>
-          </div>
-          <div class="b-lid" id="lid">
-            <i class="f f-top"><span class="lidname" id="lidName">غزالتي</span></i>
-            <i class="f f-front"></i><i class="f f-back"></i><i class="f f-left"></i><i class="f f-right"></i><i class="f f-under"></i>
-          </div>
-        </div>
-        <div class="stage__shadow"></div>
-      </div>
-      <div class="boxlab__panel">
-        <div class="q-field boxlab__field">
-          <label for="boxName"><span data-en="The name on the box">الاسم على العلبة</span><small class="q-count-chars" id="boxCount" aria-live="polite">0/20</small></label>
-          <input class="q-input" id="boxName" maxlength="20" autocomplete="off" enterkeyhint="done" placeholder="اكتب الاسم هنا" data-en-placeholder="Write the name here" aria-describedby="boxHint">
-          <p class="q-hint" id="boxHint" data-en="Up to 20 letters, Arabic or English.">لحد 20 حرف، عربي أو إنكليزي.</p>
-        </div>
-        <div class="boxlab__names" role="group" aria-label="أسماء جاهزة" data-en-label="Ready names">
-          <span class="boxlab__try" data-en="Try:">جرّب:</span>
-          <button type="button" data-name="زينب">زينب</button><button type="button" data-name="غزالتي" aria-pressed="true">غزالتي</button><button type="button" data-name="فاطمة">فاطمة</button><button type="button" data-name="شمس">شمس</button>
-        </div>
-        <button class="q-btn q-btn--block boxlab__open" type="button" id="boxOpen" aria-pressed="false"><svg class="q-ico q-ico--s"><use href="#i-gift"/></svg><span data-en="Open the box">افتح العلبة</span></button>
-        <p class="boxlab__drag" data-en="Drag the box to turn it.">اسحب العلبة حتى تدوّرها.</p>
-        <ul class="boxlab__facts">
-          <li><svg class="q-ico"><use href="#i-check"/></svg><span data-en="The name on the box is free">الاسم على العلبة مجاناً</span></li>
-          <li><svg class="q-ico"><use href="#i-gift"/></svg><span data-en="Box, bag and card included">العلبة والكيس والكارت مشمولة</span></li>
-          <li><svg class="q-ico"><use href="#i-play"/></svg><span data-en="Your song as a QR code inside">أغنيتكم رمز QR داخل العلبة</span></li>
-        </ul>
+    <div class="boxtry">
+      <figure class="boxtry__photo" data-reveal="curtain">
+        <img src="img/home/box.webp" alt="علبة قلادة الكريمية وقلادة اللانهاية على حرير أحمر" data-en-alt="Qilada's cream box and the infinity necklace on red silk" width="1100" height="1375" loading="lazy">
+        <span class="boxtry__name" id="lidName" aria-hidden="true">زينب</span>
+      </figure>
+      <div class="boxtry__field" data-reveal="rise" data-reveal-delay="200">
+        <label for="boxName"><span data-en="The name on the box">الاسم على العلبة</span><small id="boxCount" aria-live="polite">0/20</small></label>
+        <input id="boxName" maxlength="20" autocomplete="off" enterkeyhint="done" placeholder="اكتب الاسم هنا" data-en-placeholder="Write the name here">
       </div>
     </div>
   </section>
-  <div class="band band--brick" aria-hidden="true"></div>
 
-  <!-- ================= 4. PIECES: red velvet, eight-pointed stars ================= -->
-  <section class="sec sec--velvet" id="pieces" aria-labelledby="t-pieces">
+  <!-- ================= 4. FROM THE HOUSE (beige) ================= -->
+  <section class="sec sec--beige" id="pieces" aria-labelledby="t-pieces">
     <header class="sec__head">
       <h2 class="sec__t" id="t-pieces" data-reveal="lines" data-en="From the house">مختارات الدار</h2>
       <p class="sec__sub" data-reveal="rise" data-reveal-delay="150" data-en="The pieces most chosen as gifts this month.">أكثر القطع اللي تنطلب هدية هذا الشهر.</p>
     </header>
     <div class="pieces" id="pieceGrid" data-reveal="stagger"></div>
-    <div class="sec__more"><a class="q-btn q-btn--on-band" href="#sections"><span data-en="See every piece">شوف كل القطع</span></a></div>
+    <div class="sec__more"><a class="q-btn" href="#collections"><span data-en="See every piece">شوف كل القطع</span></a></div>
   </section>
 
-  <!-- ================= 5. HOW TO ORDER: kashi tiles on white ================= -->
-  <div class="band band--kashi" aria-hidden="true"></div>
-  <section class="sec sec--kashi" id="order" aria-labelledby="t-order">
+  <!-- ================= 5. HOW TO ORDER (red) ================= -->
+  <section class="sec sec--red" id="order" aria-labelledby="t-order">
     <header class="sec__head">
-      <h2 class="sec__t" id="t-order" data-reveal="lines" data-en="From your order to your door">من الطلب إلى باب بيتك</h2>
+      <h2 class="sec__t" id="t-order" data-reveal="lines" data-en="From your order to your door">من طلبك إلى باب بيتك</h2>
       <p class="sec__sub" data-reveal="rise" data-reveal-delay="150" data-en="Four steps, and your gift is on its way.">أربع خطوات، وهديتك بالطريق.</p>
     </header>
     <ol class="steps" data-reveal="stagger">
-      <li><span class="steps__n">1</span><div><h3 data-en="Choose the piece">اختار القطعة</h3><p data-en="From the sections, and add it to your bag.">من الأقسام، وأضفها للسلة.</p></div></li>
-      <li><span class="steps__n">2</span><div><h3 data-en="Write the name and the song">اكتب الاسم والأغنية</h3><p data-en="The name goes on the box, the song becomes a QR code.">الاسم على العلبة، والأغنية رمز QR.</p></div></li>
-      <li><span class="steps__n">3</span><div><h3 data-en="Pay the deposit">ادفع العربون</h3><p data-en="10,000 IQD by Mastercard or Zain Cash. We confirm with you on WhatsApp.">10,000 د.ع بماستر أو زين كاش، ونأكد ويّاك بالواتساب.</p></div></li>
-      <li><span class="steps__n">4</span><div><h3 data-en="Receive your gift">استلم هديتك</h3><p data-en="Within one or two days. You pay the rest at the door.">خلال يوم أو يومين، والباقي تدفعه عند الباب.</p></div></li>
+      <li><span class="steps__n">1</span><h3 data-en="Choose the piece">اختار القطعة</h3><p data-en="From the collections, and add it to your bag.">من المجموعات، وأضفها للسلة.</p></li>
+      <li><span class="steps__n">2</span><h3 data-en="Write the name">اكتب الاسم</h3><p data-en="The name goes on the box, and the song becomes a QR code inside.">الاسم على العلبة، والأغنية رمز QR داخلها.</p></li>
+      <li><span class="steps__n">3</span><h3 data-en="Pay the deposit">ادفع العربون</h3><p data-en="10,000 IQD by Mastercard or Zain Cash, confirmed on WhatsApp.">10,000 د.ع بماستر أو زين كاش، ويتأكد بالواتساب.</p></li>
+      <li><span class="steps__n">4</span><h3 data-en="Receive your gift">استلم هديتك</h3><p data-en="Within one or two days; the rest is paid at the door.">خلال يوم أو يومين، والباقي عند الباب.</p></li>
     </ol>
     <table class="ledger" data-reveal="rise">
       <caption data-en="What you pay">شنو تدفع</caption>
@@ -199,42 +165,27 @@
         <tr><th scope="row" data-en="Deposit, to confirm the order">العربون لتثبيت الطلب</th><td><span class="q-price"><b>10,000</b> <span data-en="IQD">د.ع</span></span></td></tr>
         <tr><th scope="row" data-en="Delivery to every governorate">التوصيل لكل المحافظات</th><td data-en="Free">مجاني</td></tr>
         <tr><th scope="row" data-en="Box, bag, card and the name">العلبة والكيس والكارت والاسم</th><td data-en="Included">مشمول</td></tr>
-        <tr><th scope="row" data-en="The rest of the price">باقي السعر</th><td data-en="At your door">عند الاستلام</td></tr>
+        <tr><th scope="row" data-en="The rest of the price">باقي السعر</th><td data-en="On delivery">عند الاستلام</td></tr>
       </tbody>
     </table>
   </section>
-  <div class="band band--kashi" aria-hidden="true"></div>
 
-  <!-- ================= 6. STORY: Baghdad at night, palms, the Tigris, the crescent ================= -->
-  <section class="sec sec--night" id="story" aria-labelledby="t-story">
-    <svg class="night__moon" viewBox="0 0 100 100" aria-hidden="true"><path d="M62 8a44 44 0 1 0 30 70A38 38 0 1 1 62 8z"/></svg>
+  <!-- ================= 6. AMMAR'S STORY (beige) ================= -->
+  <section class="sec sec--beige" id="story" aria-labelledby="t-story">
     <div class="story">
-      <figure class="story__arch" data-reveal="curtain">
-        <div class="arch"><img src="img/home/story.webp" alt="قلادة القلب على رقبة جدة" data-en-alt="The heart necklace worn by a grandmother" width="1000" height="1250" loading="lazy"></div>
-        <svg class="arch__line" viewBox="0 0 100 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 130V50C0 24 26 9 50 0c24 9 50 24 50 50v80" vector-effect="non-scaling-stroke"/></svg>
-      </figure>
+      <figure class="story__photo" data-reveal="curtain"><div class="frame-photo"><img src="img/home/story.webp" alt="قلادة القلب على رقبة جدة" data-en-alt="The heart necklace worn by a grandmother" width="1000" height="1250" loading="lazy"></div></figure>
       <div class="story__text">
         <h2 class="sec__t" id="t-story" data-reveal="lines" data-en="The shape changed, the heart stayed">تغيّر الشكل، وبقي القلب</h2>
-        <p data-reveal="rise" data-reveal-delay="150" data-en="From a small room and one pair of hands to a workshop and a team that reaches all of Iraq. We chose the swan because it chooses its partner and stays true to it for life. And when two swans meet, they draw a heart.">من غرفة صغيرة ويدٍ واحدة، إلى ورشة وفريق يوصل لكل العراق. اخترنا البجعة رمزاً، لأنها تختار رفيقها وتبقى وفيّة له العمر كله. وحين تتقابل بجعتان، ترسمان قلباً.</p>
+        <p data-reveal="rise" data-reveal-delay="150" data-en="Qilada began in a small room, with one pair of hands and a notebook of drawings. Today it is a workshop and a team that reaches all of Iraq. We chose the swan because it chooses its partner and stays true to it for life; and when two swans meet, they draw a heart.">بدأت قلادة من غرفة صغيرة، بيدٍ واحدة ودفتر رسومات. واليوم صارت ورشة وفريق يوصل لكل العراق. اخترنا البجعة رمزاً، لأنها تختار رفيقها وتبقى وفيّة له العمر كله، وحين تتقابل بجعتان ترسمان قلباً.</p>
         <p class="story__sign" data-reveal="fade" data-reveal-delay="250" data-en="Ammar Al-Zubaidi, founder of Qilada">عمار الزبيدي، مؤسس قلادة</p>
         <ul class="values" data-reveal="stagger" data-reveal-delay="300">
           <li><b data-en="Feeling">العاطفة</b><span data-en="Every gift becomes a memory">كل هدية تصير ذكرى</span></li>
           <li><b data-en="Elegance">الأناقة</b><span data-en="Modern, and Iraqi at heart">معاصرة، وعراقية بالروح</span></li>
-          <li><b data-en="Craft">البراعة</b><span data-en="Fine work, fine wrapping">صياغة دقيقة وتغليف فاخر</span></li>
+          <li><b data-en="Craft">البراعة</b><span data-en="Fine silver work, fine wrapping">صياغة فضة دقيقة وتغليف فاخر</span></li>
         </ul>
-        <div class="story__actions">
-          <a class="q-btn q-btn--on-band" href="https://wa.me/9647749900735" target="_blank" rel="noopener noreferrer"><svg class="q-ico q-ico--s"><use href="#i-whatsapp"/></svg><span data-en="Talk to us on WhatsApp">احچي ويانا بالواتساب</span></a>
-        </div>
+        <div class="story__actions"><a class="q-btn" href="https://wa.me/9647749900735" target="_blank" rel="noopener noreferrer"><svg class="q-ico q-ico--s"><use href="#i-whatsapp"/></svg><span data-en="Talk to us on WhatsApp">تواصل ويانا بالواتساب</span></a></div>
       </div>
     </div>
-    <svg class="night__palms" viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <path class="river" d="M0 150c120-10 240 10 360 0s240-10 360 0 240 10 360 0 240-10 360 0v10H0z"/>
-      <g class="palm"><path d="M120 150c4-40 6-70 4-104"/><path d="M124 46c-20-10-44-8-60 4M124 46c-14-18-34-26-54-24M124 46c18-14 42-16 60-6M124 46c10-18 30-28 50-26M124 46c-2-18 4-32 14-40"/></g>
-      <g class="palm"><path d="M300 150c-3-30-2-54 4-80"/><path d="M304 70c-16-8-36-6-50 4M304 70c-10-14-28-20-44-18M304 70c14-12 34-12 48-4M304 70c8-14 24-22 40-20"/></g>
-      <g class="palm"><path d="M1180 150c3-46 2-80-6-118"/><path d="M1174 32c-22-8-46-4-62 8M1174 32c-12-18-34-24-56-20M1174 32c20-12 46-12 64 0M1174 32c12-18 34-26 56-22M1174 32c2-18 10-30 22-36"/></g>
-      <g class="palm"><path d="M1330 150c-2-28 0-50 6-72"/><path d="M1336 78c-14-8-32-6-44 2M1336 78c-8-12-24-18-38-16M1336 78c12-10 30-10 42-2M1336 78c8-12 22-18 36-16"/></g>
-      <path class="dome" d="M640 150v-40h10c0-30 20-48 40-54 20 6 40 24 40 54h10v40zM690 56v-18M684 38h12"/>
-    </svg>
   </section>
 </main>
 
@@ -243,7 +194,7 @@
   <div class="q-footer__grid">
     <div><p class="q-footer__promise" data-en="Love, memories, details.">حبّ، ذكريات، تفاصيل.</p>
       <a class="q-btn q-btn--on-band" href="https://wa.me/9647749900735" target="_blank" rel="noopener noreferrer"><svg class="q-ico q-ico--s"><use href="#i-whatsapp"/></svg><span data-en="Chat on WhatsApp">تواصل بالواتساب</span></a></div>
-    <div><h2 data-en="Collections">المجموعات</h2><ul><li><a href="#sections" data-en="Necklaces">قلادات</a></li><li><a href="#sections" data-en="Rings">خواتم</a></li><li><a href="#sections" data-en="Earrings">أقراط</a></li><li><a href="#sections" data-en="Bracelets">أساور</a></li></ul></div>
+    <div><h2 data-en="Collections">المجموعات</h2><ul><li><a href="#collections" data-en="Necklaces">قلادات</a></li><li><a href="#collections" data-en="Rings">خواتم</a></li><li><a href="#collections" data-en="Earrings">أقراط</a></li><li><a href="#collections" data-en="Bracelets">أساور</a></li></ul></div>
     <div><h2 data-en="Service">الخدمة</h2><ul><li><a href="#order" data-en="Delivery and deposit">التوصيل والعربون</a></li><li><a href="#box" data-en="Your name on the box">اسمك على العلبة</a></li><li><a href="https://wa.me/9647749900735" target="_blank" rel="noopener noreferrer" data-en="Contact us">تواصل ويانا</a></li></ul></div>
     <div><h2 data-en="The house">الدار</h2><ul><li><a href="#story" data-en="Our story">قصتنا</a></li><li><a href="https://www.instagram.com/qilada.iq" target="_blank" rel="noopener noreferrer" data-en="Instagram">إنستغرام</a></li><li><a href="board/" data-board-link data-en="Design system">نظام التصميم</a></li></ul></div>
   </div>
@@ -256,10 +207,10 @@
   <div class="q-drawer__panel">
     <div class="q-drawer__head"><h2 id="menu-t" data-en="Menu">القائمة</h2><button class="q-icon-btn" type="button" aria-label="سد" data-en-label="Close" data-close><svg class="q-ico"><use href="#i-close"/></svg></button></div>
     <div class="q-drawer__body"><button class="q-menu-search" type="button" data-menu-go="search"><svg class="q-ico"><use href="#i-search"/></svg><span data-en="Search for a piece or a metal">ابحث عن قطعة أو خامة</span><kbd>/</kbd></button><ul class="q-menu-list">
-      <li style="--i:0"><a href="#sections" data-close-link><span data-en="Necklaces">قلادات</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
-      <li style="--i:1"><a href="#sections" data-close-link><span data-en="Rings">خواتم</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
-      <li style="--i:2"><a href="#sections" data-close-link><span data-en="Earrings">أقراط</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
-      <li style="--i:3"><a href="#sections" data-close-link><span data-en="Bracelets">أساور</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:0"><a href="#collections" data-close-link><span data-en="Necklaces">قلادات</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:1"><a href="#collections" data-close-link><span data-en="Rings">خواتم</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:2"><a href="#collections" data-close-link><span data-en="Earrings">أقراط</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:3"><a href="#collections" data-close-link><span data-en="Bracelets">أساور</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
       <li style="--i:4"><a href="#box" data-close-link><span data-en="Your name on the box">اسمك على العلبة</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
       <li style="--i:5"><a href="#story" data-close-link><span data-en="Our story">قصتنا</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
       <li style="--i:6"><button type="button" data-menu-go="wishD"><span data-en="Wishlist">المفضلة</span><span class="q-menu-n" id="wishMenuN"></span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></button></li>
@@ -292,7 +243,7 @@
         <input type="search" id="q" autocomplete="off" enterkeyhint="search" aria-label="ابحث عن قطعة" data-en-label="Search for a piece" placeholder="ابحث عن قطعة أو خامة" data-en-placeholder="Search a piece or a metal" aria-controls="qResults"></div>
       <button class="q-icon-btn" type="button" aria-label="سد" data-en-label="Close" data-close><svg class="q-ico"><use href="#i-close"/></svg></button></div>
     <div class="q-search__body">
-      <p class="q-search__hint"><span data-en="Try:">جرّب:</span><button type="button" data-q="قلادة" data-en="Necklace">قلادة</button><button type="button" data-q="خاتم" data-en="Ring">خاتم</button><button type="button" data-q="لؤلؤ" data-en="Pearl">لؤلؤ</button><button type="button" data-q="ذهب" data-en="Gold">ذهب</button><button type="button" data-q="غزال" data-en="Deer">غزال</button></p>
+      <p class="q-search__hint"><span data-en="Try:">جرّب:</span><button type="button" data-q="قلادة" data-en="Necklace">قلادة</button><button type="button" data-q="خاتم" data-en="Ring">خاتم</button><button type="button" data-q="لؤلؤ" data-en="Pearl">لؤلؤ</button><button type="button" data-q="فضة" data-en="Silver">فضة</button><button type="button" data-q="غزال" data-en="Deer">غزال</button></p>
       <p class="q-search__count" id="qCount" aria-live="polite"></p>
       <div class="q-search__results" id="qResults"></div>
     </div>
@@ -300,7 +251,7 @@
 </dialog>
 <div class="q-toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="home.js"></script>
-<script src="site.js"></script>
+<script src="home.js?v=e5b9ac16"></script>
+<script src="site.js?v=e2241ff9"></script>
 </body>
 </html>
