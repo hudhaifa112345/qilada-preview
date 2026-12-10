@@ -82,10 +82,12 @@
     }
     function fill() {
       const area = Math.max(0.35, (W * H) / (1440 * 900)), i = env.small ? 1 : 0;
+      // the first time, every flake starts above the screen at its own height: the snow begins a few flakes at a time and thickens
+      const start = flakes.length === 0;
       for (const kind of ["far", "mid", "near"]) {
         const want = Math.max(kind === "near" ? 2 : 6, Math.round(DEPTH[kind].count[i] * (kind === "near" ? Math.min(area, 1.3) : area)));
         const have = flakes.filter((f) => f.kind === kind);
-        for (let n = have.length; n < want; n++) flakes.push(make(kind));
+        for (let n = have.length; n < want; n++) flakes.push(make(kind, start ? env.top - rnd(10, H * 1.25) : undefined));
         if (have.length > want) { const drop = new Set(have.slice(want)); flakes = flakes.filter((f) => !drop.has(f)); }
       }
       flakes.sort((a, b) => a.size - b.size);   // far first, near last
@@ -144,8 +146,9 @@
           f.tilt += (f.tiltRate + Math.abs(f.swirl) * 0.8) * dt;
           f.axis += f.axisDrift * dt;
           const m = f.size * 2;
-          if (f.y > H + m) Object.assign(f, make(f.kind, top - m * 0.5));
-          else if (f.y < top - m * 6) f.y = H + m * 0.5;
+          if (f.y > H + m) Object.assign(f, make(f.kind, top - m * 0.5), { entered: false });
+          else if (f.entered && f.y < top - m * 6) f.y = H + m * 0.5;   // only a flake the wind lifted off the top wraps round
+          if (!f.entered && f.y >= top) f.entered = true;
           if (f.x < -m) f.x += W + 2 * m; else if (f.x > W + m) f.x -= W + 2 * m;
         }
       },

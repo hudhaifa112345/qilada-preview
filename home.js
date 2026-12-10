@@ -47,12 +47,11 @@ window.qiladaPage = (Q) => {
 
   /* ================= 2. COLLECTIONS STRIP ================= */
   const CATS = [
-    { img: "cat-necklaces", ar: "قلادات", en: "Necklaces", nAr: "8 قطع", nEn: "8 pieces", lAr: "أسماء، أجنحة، غزال وشموس صغيرة.", lEn: "Names, wings, a deer and small suns." },
+    { img: "cat-necklaces", ar: "قلادات", en: "Necklaces", nAr: "8 قطع", nEn: "8 pieces", lAr: "أسماء، قلوب، أجنحة وشموس صغيرة.", lEn: "Names, hearts, wings and small suns." },
     { img: "cat-rings", ar: "خواتم", en: "Rings", nAr: "4 قطع", nEn: "4 pieces", lAr: "للخطوبة والزفاف، وللوعد.", lEn: "For the engagement, the wedding and the promise." },
     { img: "cat-earrings", ar: "أقراط", en: "Earrings", nAr: "قطعتين", nEn: "2 pieces", lAr: "قطع صغيرة تلمع ويا الضحكة.", lEn: "Small pieces that catch a smile." },
     { img: "cat-bracelets", ar: "أساور", en: "Bracelets", nAr: "3 قطع", nEn: "3 pieces", lAr: "لليد اللي تمسك يدك.", lEn: "For the hand that holds yours." },
     { img: "cat-gifts", ar: "هدايا جاهزة", en: "Gift sets", nAr: "3 أطقم", nEn: "3 sets", lAr: "قطعة وعلبة وكارت، جاهزة تنهدى.", lEn: "A piece, a box and a card, ready to give." },
-    { img: "cat-story", ar: "الأسماء", en: "Names", nAr: "5 قطع", nEn: "5 pieces", lAr: "اسم من تحب، بالفضة.", lEn: "The name you love, in silver." },
   ];
   const slider = $("#catSlider"), track = $("#catTrack"), bar = $("#catBar");
   track.append(...CATS.map((c) => el("a", { class: "cat", href: "#pieces", draggable: "false" }, [
@@ -86,17 +85,28 @@ window.qiladaPage = (Q) => {
   /* ================= 3. THE BOX: the typed name, on the real lid ================= */
   const lidName = $("#lidName"), input = $("#boxName"), count = $("#boxCount");
   const SAMPLE = "زينب";
+  const MAX = 12;
+  // one name, one word: letters only, no spaces, no digits or symbols
+  const clean = (s) => s.replace(/[^\p{L}\p{M}ـ]/gu, "").slice(0, MAX);
   function paint() {
-    const v = input.value.replace(/[\u0000-\u001F\u007F<>]/g, "").trim(), shown = v || SAMPLE;
+    const v = clean(input.value), shown = v || SAMPLE;
+    if (input.value !== v) { const end = input.selectionEnd; input.value = v; try { input.setSelectionRange(Math.min(end, v.length), Math.min(end, v.length)); } catch {} }
     lidName.textContent = shown;
     lidName.lang = /[؀-ۿ]/.test(shown) ? "ar" : "en";
     lidName.style.setProperty("--len", String(Math.max(4, [...shown].length)));
-    count.textContent = `${input.value.length}/20`;
+    count.textContent = `${v.length}/${MAX}`;
   }
   let saveT;
-  input.addEventListener("input", () => { paint(); clearTimeout(saveT); saveT = setTimeout(() => Q.store.set("q-engrave", input.value.trim()), 300); });   // the order form picks it up later
+  input.addEventListener("input", () => { paint(); clearTimeout(saveT); saveT = setTimeout(() => Q.store.set("q-engrave", clean(input.value)), 300); });   // the order form picks it up later
+  input.addEventListener("keydown", (e) => { if (e.key === " ") e.preventDefault(); if (e.key === "Enter") { e.preventDefault(); input.blur(); } });
+  // when the keyboard opens, lift the page so the field sits under the header and the lid shows below it: the name is seen as it is typed
+  input.addEventListener("focus", () => {
+    const lift = () => { const y = input.closest(".boxtry__field").getBoundingClientRect().top + scrollY - (hdr.offsetHeight + 12);
+      window.qiladaLenis ? window.qiladaLenis.scrollTo(y, { duration: .6 }) : scrollTo({ top: y, behavior: reduce.matches ? "auto" : "smooth" }); };
+    setTimeout(lift, 280); setTimeout(lift, 650);   // twice: some phones resize the view after the keyboard finishes opening
+  });
   const saved = Q.store.get("q-engrave");
-  if (typeof saved === "string" && saved) input.value = saved.slice(0, 20);
+  if (typeof saved === "string" && saved) input.value = clean(saved);
   paint();
 
   /* ================= 4. PIECES ================= */

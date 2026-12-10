@@ -62,14 +62,10 @@ html.lenis, html.lenis body { height: auto; }
 .hero__lamp { position: absolute; inset-block-start: 50%; inset-inline-start: 50%; inline-size: 80vmax; block-size: 80vmax; margin: -40vmax 0 0 -40vmax;
   background: radial-gradient(circle, rgba(233, 207, 159, .18) 0, rgba(233, 207, 159, .05) 32%, transparent 58%); mix-blend-mode: screen; }
 [dir="rtl"] .hero__lamp { margin: -40vmax -40vmax 0 0; }
-.hero__shuttle { position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 2px; background: var(--gold-soft); opacity: 0; box-shadow: 0 0 12px var(--gold-soft); }
 html.q-motion .hero__weave { clip-path: inset(0 0 100% 0); }
 html.q-motion .hero.is-woven .hero__weave { animation: q-weave calc(2400ms * var(--q-tempo)) steps(20, end) forwards; }
-html.q-motion .hero.is-woven .hero__shuttle { animation: q-shuttle calc(2400ms * var(--q-tempo)) steps(20, end) forwards; }
 @keyframes q-weave { to { clip-path: inset(0 0 0 0); } }
-@keyframes q-shuttle { 0% { opacity: 1; transform: translateY(0); } 96% { opacity: 1; } 100% { opacity: 0; transform: translateY(100svh); } }
-@media (prefers-reduced-motion: reduce) { html.q-motion .hero__weave { clip-path: none; animation: none !important; } .hero__shuttle { display: none; } }
-
+@media (prefers-reduced-motion: reduce) { html.q-motion .hero__weave { clip-path: none; animation: none !important; } } 
 .hero__inner { position: relative; display: grid; max-inline-size: 72rem; margin-inline: auto; }
 .hero__text { display: grid; justify-items: center; text-align: center; }
 .hero__kicker { margin: 0; font: .875rem/1.6 var(--q-font-ui); color: var(--gold-soft); letter-spacing: .02em; }
@@ -128,11 +124,10 @@ html.q-motion .hero.is-woven .hero__shuttle { animation: q-shuttle calc(2400ms *
 .boxtry__photo { position: relative; overflow: hidden; aspect-ratio: 4 / 5; container-type: inline-size; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .55); }
 .boxtry__photo img { inline-size: 100%; block-size: 100%; object-fit: cover; }
 /* placed on the lid of this one photograph: centre of the old name, the lid's slight turn, its grey print */
-.boxtry__name { position: absolute; top: 26.8%; left: 56.3%; translate: -50% -50%; rotate: 3deg;   /* physical: the photo never mirrors */
-  inline-size: 42%; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: clip;
-  inline-size: 46%; font: 400 min(23cqi, calc(86cqi / var(--len, 4))) / 1.2 var(--q-font-body); color: #9A9A9A; -webkit-text-stroke: .025em #9A9A9A;
-  mix-blend-mode: multiply; pointer-events: none; }
-.boxtry__name:lang(en) { font-family: var(--q-font-body-en); font-style: italic; }
+.boxtry__name { position: absolute; top: 25.3%; left: 56.3%; translate: -50% -50%; white-space: nowrap; pointer-events: none;   /* physical: the photo never mirrors */
+  font: 400 min(23.5cqi, calc(94cqi / var(--len, 4))) / 1 var(--q-font-body); color: #A4A4A4; -webkit-text-stroke: .005em #A4A4A4;
+  mix-blend-mode: multiply; }   /* printed grey on leather, like the original lid: the grain shows through */
+.boxtry__name:lang(en) { font-family: var(--q-font-display-en); font-weight: 400; letter-spacing: .02em; }
 .boxtry__field { display: grid; gap: .5rem; }
 .boxtry__field label { display: flex; justify-content: space-between; align-items: baseline; font: var(--q-text-ui)/1.5 var(--q-font-ui); color: var(--q-cream-light); }
 .boxtry__field small { font: .8125rem/1 var(--q-font-display-en); color: var(--gold-soft); direction: ltr; }

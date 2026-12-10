@@ -27,7 +27,8 @@
     canvas = document.createElement("canvas");
     canvas.className = "q-season";
     canvas.setAttribute("aria-hidden", "true");
-    Object.assign(canvas.style, { position: "fixed", inset: "0", width: "100%", height: "100%", pointerEvents: "none", zIndex: "900" });
+    Object.assign(canvas.style, { position: "fixed", inset: "0", width: "100%", height: "100%", pointerEvents: "none", zIndex: "900" , opacity: "0", transition: "opacity 2.4s ease" });
+    requestAnimationFrame(() => requestAnimationFrame(() => { canvas.style.opacity = "1"; }));   // the snow fades in, it never pops in
     document.body.appendChild(canvas);
     ctx = canvas.getContext("2d");
     ceiling = document.querySelector("[data-season-ceiling]");
