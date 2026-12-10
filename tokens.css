@@ -42,6 +42,7 @@
   --q-font-display: "Qilada Ohoud Mob", "Qilada Jost", system-ui, sans-serif;  /* AR headings */
   --q-font-ui:      "Qilada Ohoud", "Qilada Jost", system-ui, sans-serif;      /* AR menus, buttons, prices */
   --q-font-body:    "Qilada Najwa", "Qilada Jost", system-ui, sans-serif;      /* AR body */
+  --q-font-stitch:  "Qilada Stitch", "Qilada Ohoud", serif;                    /* AR embroidered: gift moments only */
   --q-font-display-en: "Qilada Jost", system-ui, sans-serif;
   --q-font-body-en: "Qilada Cormorant", Georgia, serif;
 
@@ -83,7 +84,7 @@
   --q-shadow-float: 0 24px 48px -24px rgba(42, 21, 18, .45);   /* only for what truly floats */
 
   /* ---------- layout (phase 3) ---------- */
-  --q-header-h: clamp(3.75rem, 3.4rem + 1vw, 4.5rem);   /* 60 → 72 */
+  --q-header-h: clamp(4.25rem, 3.9rem + 1vw, 5rem);     /* 68 → 80 */
   --q-cols: 4;                 /* 4 phone · 8 tablet · 12 desktop (see media rules below) */
   --q-z-frame: 800; --q-z-header: 850; --q-z-scrim: 900; --q-z-drawer: 910; --q-z-toast: 960; --q-z-signature: 1000;
 

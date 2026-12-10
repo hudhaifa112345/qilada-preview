@@ -235,9 +235,10 @@
     </div>
     <a class="q-header__logo" href="#top" aria-label="قلادة، للأعلى" data-en-label="Qilada, to the top"><img src="logo/svg/qilada-lockup-horizontal-notag-red.svg" alt=""></a>
     <div class="q-header__end">
-      <div class="q-lang" role="group" aria-label="اللغة" data-en-label="Language">
+      <div class="q-lang-slot" id="langTop"><div class="q-lang" role="group" aria-label="اللغة" data-en-label="Language">
         <button type="button" lang="ar" aria-pressed="true" data-lang="ar">ع</button><button type="button" lang="en" aria-pressed="false" data-lang="en">EN</button><i aria-hidden="true"></i>
-      </div>
+      </div></div>
+      <button class="q-icon-btn" type="button" aria-label="المفضلة" data-en-label="Wishlist" data-open="wishD" id="wishBtn"><svg class="q-ico"><use href="#i-heart"/></svg><span class="q-count" id="wishCount"></span></button>
       <button class="q-icon-btn" type="button" aria-label="السلة" data-en-label="Bag" data-open="bag" id="bagBtn"><svg class="q-ico"><use href="#i-bag"/></svg><span class="q-count" id="bagCount"></span></button>
     </div>
   </header>
@@ -371,11 +372,12 @@
         </fieldset>
 
         <fieldset class="q-fieldset">
-          <legend><span data-en="The gift touch">لمسة الهدية</span><small data-en="Every piece comes gift-wrapped in its box, at no cost.">كل قطعة توصل مغلّفة بعلبتها، مجاناً.</small></legend>
+          <legend><span class="q-stitch" data-en="The gift touch">لمسة الهدية</span><small data-en="Every piece comes gift-wrapped in its box, at no cost.">كل قطعة توصل مغلّفة بعلبتها، مجاناً.</small></legend>
           <div class="two">
-            <div class="q-field"><label for="f-engrave"><span data-en="Name engraved on the box">الاسم المنقوش على العلبة</span><small class="q-count-chars" id="c-engrave" aria-live="polite">0/20</small></label><input class="q-input" id="f-engrave" name="engrave" maxlength="20" placeholder="مثلاً: زنوبتي" data-en-placeholder="e.g. Zanoobti"><p class="q-hint" data-en="Optional. Up to 20 letters.">اختياري. لحد 20 حرف.</p></div>
+            <div class="q-field"><label for="f-engrave"><span data-en="Name engraved on the box">الاسم المنقوش على العلبة</span><small class="q-count-chars" id="c-engrave" aria-live="polite">0/20</small></label><input class="q-input" id="f-engrave" name="engrave" maxlength="20" placeholder="مثلاً: زنوبتي" data-en-placeholder="e.g. Zanoobti" aria-describedby="engrave-prev"><p class="q-hint" data-en="Optional. Up to 20 letters.">اختياري. لحد 20 حرف.</p></div>
             <div class="q-field"><label for="f-song" data-en="Song for the QR code">اسم الأغنية (رمز QR)</label><input class="q-input" id="f-song" name="song" maxlength="80" placeholder="اسم الأغنية واسم الفنان" data-en-placeholder="Song title and artist"><p class="q-hint" data-en="Optional. We print it as a QR code inside the box; scanning it plays the song.">اختياري. نحطها رمز QR داخل العلبة، وبالمسح تشتغل الأغنية.</p></div>
           </div>
+          <figure class="q-engrave" id="engrave-prev" aria-live="polite"><div class="q-engrave__lid"><span class="q-engrave__name is-sample" id="engraveName">زنوبتي</span></div><figcaption data-en="How the name is stitched on the box lid">هكذا ينطرز الاسم على غطا العلبة</figcaption></figure>
           <div class="q-field"><label for="f-notes" data-en="Notes">ملاحظات</label><textarea class="q-textarea" id="f-notes" name="notes" rows="3" maxlength="400" placeholder="وقت يناسبك للتوصيل، أو أي شي تحب نعرفه" data-en-placeholder="A good time to deliver, or anything you'd like us to know"></textarea></div>
         </fieldset>
 
@@ -398,7 +400,7 @@
     <div class="head">
       <h2 id="t-card" class="q-h1" data-reveal="lines" data-en="The product card">بطاقة المنتج</h2>
       <div class="q-divider" data-reveal="draw" data-reveal-delay="200"><span></span></div>
-      <p class="lede" data-reveal="rise" data-reveal-delay="300" data-en="Hover a piece to see it worn; the heart keeps it for later. Names and prices are sample data.">أشّر على القطعة حتى تشوفها ملبوسة، والقلب يحفظها. الأسماء والأسعار تجريبية.</p>
+      <p class="lede" data-reveal="rise" data-reveal-delay="300" data-en="Hover a piece (or tap it on the phone) to see it worn; the heart keeps it in the wishlist. Names and prices are sample data.">أشّر على القطعة (أو اضغطها بالتلفون) حتى تشوفها ملبوسة، والقلب يحفظها بالمفضلة. الأسماء والأسعار تجريبية.</p>
     </div>
     <div class="grid" id="grid" data-reveal="stagger"></div>
 
@@ -518,21 +520,22 @@
 </footer>
 
 <!-- ================= DRAWERS ================= -->
-<dialog class="q-drawer q-drawer--start" id="menu" aria-labelledby="menu-t" data-bidi>
+<dialog class="q-drawer q-drawer--start" id="menu" data-lenis-prevent aria-labelledby="menu-t" data-bidi>
   <div class="q-drawer__scrim" data-close></div>
   <div class="q-drawer__panel">
     <div class="q-drawer__head"><h2 id="menu-t" data-en="Menu">القائمة</h2><button class="q-icon-btn" type="button" aria-label="سد" data-en-label="Close" data-close><svg class="q-ico"><use href="#i-close"/></svg></button></div>
-    <div class="q-drawer__body"><button class="q-menu-search" type="button" data-menu-search><svg class="q-ico q-ico--s"><use href="#i-search"/></svg><span data-en="Search for a piece">ابحث عن قطعة</span></button><ul class="q-menu-list">
+    <div class="q-drawer__body"><button class="q-menu-search" type="button" data-menu-go="search"><svg class="q-ico"><use href="#i-search"/></svg><span data-en="Search for a piece or a metal">ابحث عن قطعة أو خامة</span><kbd>/</kbd></button><ul class="q-menu-list">
       <li style="--i:0"><a href="#card" data-close-link><span data-en="Necklaces">قلادات</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
       <li style="--i:1"><a href="#card" data-close-link><span data-en="Rings">خواتم</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
       <li style="--i:2"><a href="#card" data-close-link><span data-en="Earrings">أقراط</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
       <li style="--i:3"><a href="#card" data-close-link><span data-en="Bracelets">أساور</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
       <li style="--i:4"><a href="#photo" data-close-link><span data-en="Our story">قصتنا</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:5"><button type="button" data-menu-go="wishD"><span data-en="Wishlist">المفضلة</span><span class="q-menu-n" id="wishMenuN"></span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></button></li>
     </ul></div>
-    <div class="q-drawer__foot"><a class="q-link" href="#fields" data-close-link><svg class="q-ico q-ico--s"><use href="#i-whatsapp"/></svg><span data-en="WhatsApp 0774 990 0735">واتساب 0774 990 0735</span></a></div>
+    <div class="q-drawer__foot"><div class="q-lang-slot" id="langMenu"></div><a class="q-link" href="#fields" data-close-link><svg class="q-ico q-ico--s"><use href="#i-whatsapp"/></svg><span data-en="WhatsApp 0774 990 0735">واتساب 0774 990 0735</span></a></div>
   </div>
 </dialog>
-<dialog class="q-drawer q-drawer--end" id="bag" aria-labelledby="bag-t" data-bidi>
+<dialog class="q-drawer q-drawer--end" id="bag" data-lenis-prevent aria-labelledby="bag-t" data-bidi>
   <div class="q-drawer__scrim" data-close></div>
   <div class="q-drawer__panel">
     <div class="q-drawer__head"><h2 id="bag-t"><span data-en="Your bag">سلتك</span> <span class="q-price" id="bagN"></span></h2><button class="q-icon-btn" type="button" aria-label="سد" data-en-label="Close" data-close><svg class="q-ico"><use href="#i-close"/></svg></button></div>
@@ -540,7 +543,14 @@
     <div class="q-drawer__foot" id="bagFoot"></div>
   </div>
 </dialog>
-<dialog class="q-drawer q-search" id="search" aria-label="البحث" data-en-label="Search" data-bidi>
+<dialog class="q-drawer q-drawer--end" id="wishD" aria-labelledby="wish-t" data-bidi data-lenis-prevent>
+  <div class="q-drawer__scrim" data-close></div>
+  <div class="q-drawer__panel">
+    <div class="q-drawer__head"><h2 id="wish-t"><span data-en="Wishlist">المفضلة</span> <span class="q-price" id="wishN"></span></h2><button class="q-icon-btn" type="button" aria-label="سد" data-en-label="Close" data-close><svg class="q-ico"><use href="#i-close"/></svg></button></div>
+    <div class="q-drawer__body" id="wishBody"></div>
+  </div>
+</dialog>
+<dialog class="q-drawer q-search" id="search" data-lenis-prevent aria-label="البحث" data-en-label="Search" data-bidi>
   <div class="q-drawer__scrim" data-close></div>
   <div class="q-drawer__panel">
     <div class="q-search__bar">
@@ -590,7 +600,7 @@
       ]),
     ];
     if (p.note) kids.unshift(el("span", { class: "q-card__note", "data-en": p.note[1] }, [p.note[0]]));
-    const wish = el("button", { class: "q-icon-btn q-wish", type: "button", "aria-pressed": "false", "aria-label": "احفظ " + p.ar, "data-en-label": "Save " + p.en }, [ico("i-heart")]);
+    const wish = el("button", { class: "q-icon-btn q-wish", type: "button", "data-k": p.k, "aria-pressed": "false", "aria-label": "احفظ " + p.ar, "data-en-label": "Save " + p.en }, [ico("i-heart")]);
     return el("article", { class: "q-card" }, [...kids, wish]);
   }));
 
@@ -634,8 +644,8 @@
     const c = e.target.closest("[data-close], [data-close-link]"); if (c) closeDrawer(c.closest("dialog"));
   });
   // search lives inside the menu: the menu steps aside at once and the search panel takes its place
-  document.addEventListener("click", (e) => { if (!e.target.closest("[data-menu-search]")) return;
-    const m = $("#menu"); m.classList.remove("is-open", "is-closing"); m.close(); openDrawer("search"); });
+  document.addEventListener("click", (e) => { const g = e.target.closest("[data-menu-go]"); if (!g) return;
+    const m = $("#menu"); m.classList.remove("is-open", "is-closing"); m.close(); openDrawer(g.dataset.menuGo); });
   $$("dialog.q-drawer").forEach((d) => d.addEventListener("cancel", (e) => { e.preventDefault(); closeDrawer(d); }));
 
   /* ---------- the bag: one list, shown in the drawer, the badge and the order form ---------- */
@@ -727,12 +737,50 @@
   });
   $$("[data-load]").forEach((b) => b.addEventListener("click", async () => { if (b.getAttribute("aria-busy") === "true") return; await busy(b, 1600); say(isEn() ? "Order confirmed" : "انثبت الطلب"); }));
 
-  /* ---------- wishlist heart ---------- */
+  /* ---------- wishlist: hearts on the cards, a count in the bar, a drawer with the saved pieces ---------- */
+  const wish = new Set();
+  function syncHearts() { $$(".q-wish[data-k]").forEach((w) => w.setAttribute("aria-pressed", String(wish.has(w.dataset.k)))); }
+  function renderWish() {
+    const n = wish.size;
+    $("#wishCount").textContent = n || ""; $("#wishN").textContent = n ? `(${n})` : ""; $("#wishMenuN").textContent = n || "";
+    const body = $("#wishBody");
+    if (!n) {
+      body.replaceChildren(el("div", { class: "q-empty" }, [ico("i-heart"), el("p", {}, [isEn() ? "Nothing saved yet. Tap the heart on any piece to keep it here." : "ما حفظت شي بعد. اضغط القلب على أي قطعة حتى تنحفظ هنا."]),
+        el("a", { class: "q-btn q-btn--ghost", href: "#card", "data-close-link": "" }, [el("span", {}, [isEn() ? "See the pieces" : "شوف القطع"])])]));
+      return;
+    }
+    body.replaceChildren(...[...wish].map((k) => { const p = byK(k);
+      const rm = el("button", { class: "q-remove", type: "button" }, [isEn() ? "Remove" : "شيلها"]);
+      rm.addEventListener("click", () => { wish.delete(k); syncHearts(); renderWish(); });
+      return el("div", { class: "q-line-item" }, [
+        el("div", { class: "q-card__media" }, [el("img", { class: "is-pack", src: `img/p-${k}.webp`, alt: "" })]),
+        el("div", { class: "q-line-info" }, [el("div", { class: "q-line-top" }, [el("h3", {}, [name(p)]), priceNode(p.price)]), el("p", {}, [isEn() ? p.mEn : p.mAr]),
+          el("div", { class: "q-wish-ctl" }, [el("button", { class: "q-link q-card__add", type: "button", "data-add": k }, [isEn() ? "Add to bag" : "أضف للسلة"]), rm])])]); }));
+  }
   document.addEventListener("click", (e) => {
     const w = e.target.closest(".q-wish"); if (!w) return;
-    const on = w.getAttribute("aria-pressed") !== "true"; w.setAttribute("aria-pressed", String(on));
+    const k = w.dataset.k, on = !wish.has(k); on ? wish.add(k) : wish.delete(k);
+    syncHearts(); renderWish();
+    const c = $("#wishCount"); c.classList.remove("is-bump"); void c.offsetWidth; c.classList.add("is-bump");
     say(on ? (isEn() ? "Saved to your wishlist" : "انحفظت بالمفضلة") : (isEn() ? "Removed from your wishlist" : "انشالت من المفضلة"));
   });
+
+  /* ---------- touch: show on a tap what the mouse shows on hover ----------
+     buttons and links light up while pressed (and a beat after, so the eye catches it);
+     a card's first tap shows the worn photo, the second tap opens it */
+  const coarse = matchMedia("(hover: none), (pointer: coarse)");
+  document.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse") return;
+    const b = e.target.closest(".q-btn, .q-link, .q-icon-btn, .q-edit, .q-copy, .q-menu-list a, .q-menu-list button, .q-menu-search"); if (!b) return;
+    b.classList.add("is-pressed");
+    const off = () => setTimeout(() => b.classList.remove("is-pressed"), 380 * QiladaMotion.tempo);
+    addEventListener("pointerup", off, { once: true }); addEventListener("pointercancel", off, { once: true });
+  }, { passive: true });
+  document.addEventListener("click", (e) => {
+    if (!coarse.matches) return;
+    const card = e.target.closest(".q-card"); if (!card || card.classList.contains("is-sold") || e.target.closest("button")) return;
+    if (!card.classList.contains("is-touched")) { e.preventDefault(); $$(".q-card.is-touched").forEach((c) => c.classList.remove("is-touched")); card.classList.add("is-touched"); }
+  }, true);
 
   /* ---------- order form: validate on submit, then each field as it is fixed ---------- */
   const form = $("#order");
@@ -765,13 +813,15 @@
       setTimeout(() => { copy.classList.remove("is-done"); copy.lastChild.textContent = isEn() ? "Copy" : "انسخ"; }, 2200);
     });
     box.replaceChildren(
-      el("p", { class: "q-done__t" }, [isEn() ? "We received your order" : "وصلنا طلبك"]),
+      el("p", { class: "q-done__t" + (isEn() ? "" : " q-stitch") }, [isEn() ? "We received your order" : "وصلنا طلبك"]),
       el("div", { class: "q-done__no" }, [el("span", {}, [isEn() ? "Order number" : "رقم الطلب"]), el("b", { id: "orderNo", dir: "ltr" }, [no]), copy]),
       el("p", { class: "q-hint" }, [isEn() ? "Keep it. We'll message you on WhatsApp within the hour." : "احتفظ بيه. نراسلك على الواتساب خلال ساعة."]));
     box.hidden = false;
     if (!reduce.matches) box.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 360 * QiladaMotion.tempo, easing: "cubic-bezier(0.23,1,0.32,1)" });
   }
-  const engrave = $("#f-engrave"); engrave.addEventListener("input", () => { $("#c-engrave").textContent = `${engrave.value.length}/20`; });
+  const engrave = $("#f-engrave"), engraveName = $("#engraveName");
+  engrave.addEventListener("input", () => { $("#c-engrave").textContent = `${engrave.value.length}/20`;
+    const v = engrave.value.trim(); engraveName.textContent = v || "زنوبتي"; engraveName.classList.toggle("is-sample", !v); });
 
   /* ---------- search: normalised Arabic (أ إ آ → ا، ة → ه، ى → ي، no "ال"), English too ---------- */
   const CAT = { bird: ["قلادات", "necklace"], infinity: ["قلادات", "necklace"], deer: ["قلادات", "necklace"], sun: ["قلادات", "necklace"], ring: ["خواتم", "ring"], butterfly: ["أساور", "bracelet"] };
@@ -821,16 +871,20 @@
     $$("[data-en-label]").forEach((n) => { if (n.dataset.arLabel == null) n.dataset.arLabel = n.getAttribute("aria-label"); n.setAttribute("aria-label", l === "en" ? n.dataset.enLabel : n.dataset.arLabel); });
     $$("[data-en-placeholder]").forEach((n) => { if (n.dataset.arPh == null) n.dataset.arPh = n.placeholder; n.placeholder = l === "en" ? n.dataset.enPlaceholder : n.dataset.arPh; });
     $$("button", lang).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
-    renderBag(); renderSummary(); if ($("#search").open) runSearch();
+    renderBag(); renderSummary(); renderWish(); if ($("#search").open) runSearch();
     requestAnimationFrame(() => { placeMark(); fitNav(); });
   }
+  const phone = matchMedia("(max-width: 599px)");
+  function placeLang() { (phone.matches ? $("#langMenu") : $("#langTop")).append(lang); requestAnimationFrame(placeMark); }
+  phone.addEventListener("change", placeLang); placeLang();
+  $("#menu").addEventListener("qilada:open", () => requestAnimationFrame(() => requestAnimationFrame(placeMark)));
   lang.addEventListener("click", (e) => { const b = e.target.closest("[data-lang]"); if (b) setLang(b.dataset.lang); });
   addEventListener("resize", () => { placeMark(); fitNav(); }); document.fonts.ready.then(() => { placeMark(); fitNav(); }); placeMark(); fitNav();
-  renderBag(); renderSummary();
+  renderBag(); renderSummary(); renderWish();
   // links can open the board in English or with a panel open: ?lang=en  ?open=search|bag|menu
   const qs = new URLSearchParams(location.search);
   if (qs.get("lang") === "en") setLang("en");
-  if (["search", "bag", "menu"].includes(qs.get("open"))) addEventListener("load", () => openDrawer(qs.get("open")));
+  if (["search", "bag", "menu", "wishD"].includes(qs.get("open"))) addEventListener("load", () => openDrawer(qs.get("open")));
 
   /* ---------- motion lab: replay buttons ---------- */
   function hoverDemo(stage) {
