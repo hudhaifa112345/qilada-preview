@@ -27,10 +27,10 @@ html.lenis, html.lenis body { height: auto; }
 .lenis [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-autoToggle { transition-property: overflow; transition-duration: 1ms; transition-behavior: allow-discrete; }
 
-/* ================= header: see-through over the rug, cream after ================= */
+/* ================= header: see-through over the rug, deep red the moment the page moves ================= */
 .top { position: fixed; inset-block-start: 0; inset-inline: 0; z-index: var(--q-z-header); }
-/* the bar changes colour slowly, as one piece: ground, words, icons and the two logos cross-fade together (no instant swap) */
-.q-header { --hdr-fade: calc(650ms * var(--q-tempo)) cubic-bezier(.4, 0, .2, 1);
+/* one dark dress all the way down (home.js); only the ground comes in, fast, so cream words always sit on red */
+.q-header { --hdr-fade: calc(200ms * var(--q-tempo)) cubic-bezier(.4, 0, .2, 1);
   transition: background-color var(--hdr-fade), color var(--hdr-fade), border-color var(--hdr-fade), -webkit-backdrop-filter var(--hdr-fade), backdrop-filter var(--hdr-fade) !important; }
 .q-header :is(a, button, svg, .q-lang, .q-count) { transition: color var(--hdr-fade), background-color var(--hdr-fade), border-color var(--hdr-fade), fill var(--hdr-fade), stroke var(--hdr-fade), transform var(--q-dur-ui) var(--q-ease-out); }
 .q-header .q-lang i { transition: background-color var(--hdr-fade), transform calc(480ms * var(--q-tempo)) var(--q-ease-expo); }
@@ -175,14 +175,18 @@ html.q-motion .hero.is-woven .hero__weave { animation: q-weave calc(1400ms * var
 .boxtry__plane { position: absolute; left: 0; top: 0; inline-size: 400px; block-size: 400px; transform-origin: 0 0; display: grid; place-items: center;
   pointer-events: none; mix-blend-mode: multiply; visibility: hidden; }   /* printed on leather: the grain shows through */
 .boxtry__plane.is-set { visibility: visible; }
-/* matte silver print, as on the real box: flat grey, no shine, no shadow, thin strokes.
-   Thinner strokes come from an SVG erode filter (home.html, #lidThin) run on the whole word at once, so the joins between
-   letters stay whole (a text-stroke outlines each letter apart and cut every join).
+/* matte silver print, as on the real box: flat grey, no shine, no shadow.
+   Arabic names in Thuluth (closest to the real box print); its own thick-and-thin strokes, so no thinning filter
+   (an erode would break its hairlines). English names use the Latin display face.
    One size for every name (home.js sets --fs only when a long name would run off the lid).
-   Room on every side, so the dots under ي, the tail of ى and the tops of ل and ا are never cut. */
-.boxtry__name { display: block; margin-block-end: 9%; padding: .45em .25em; white-space: nowrap; direction: rtl; font: 400 var(--fs, 112px) / 1.2 var(--q-font-body);
-  color: #A1A1A1; filter: url(#lidThin); transition: opacity 180ms ease; }
+   Room on every side, so the dots under ي, the tail of ى and Thuluth's tall ا and ل are never cut. */
+.boxtry__name { display: block; margin-block-end: 9%; padding: .5em .3em; white-space: nowrap; direction: rtl;
+  font: 400 var(--fs, 170px) / 1.5 "Qilada Thuluth", var(--q-font-body); color: #A1A1A1; transition: opacity 180ms ease; }
 .boxtry__name.is-sample { opacity: .55; }
+/* the box name inside the bag summary */
+.q-bag-name { font-size: var(--q-text-small); align-items: baseline; }
+.q-bag-name__v { color: var(--q-accent); font: 400 1.375rem/1.2 "Qilada Thuluth", var(--q-font-body); }
+.q-bag-name__v:not(:lang(ar)) { font-family: var(--q-font-display-en); font-size: 1rem; }
 /* names to try in one tap */
 .boxtry__quick { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: .25rem; }
 .boxtry__chip { min-block-size: 2.5rem; padding: .35rem 1rem; border: 1px solid rgba(233, 207, 159, .55); border-radius: 999px; background: transparent;
@@ -241,9 +245,10 @@ html.q-motion .hero.is-woven .hero__weave { animation: q-weave calc(1400ms * var
 
 /* ================= 5. HOW TO ORDER (red) ================= */
 .steps { list-style: none; margin: 0 auto; padding: 0; max-inline-size: 60rem; display: grid; border-block-start: 1px solid rgba(246, 231, 202, .3); }
-.steps li { display: grid; grid-template-columns: 3rem 1fr; column-gap: 1rem; padding-block: 1.35rem; border-block-end: 1px solid rgba(246, 231, 202, .3); }
+.steps li { display: grid; grid-template-columns: 3rem 1fr; column-gap: 1rem; align-content: start; align-items: start; padding-block: 1.35rem; border-block-end: 1px solid rgba(246, 231, 202, .3); }
 .steps__n { grid-row: span 2; display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; border: 1px solid var(--gold-soft); border-radius: 50%; color: var(--gold-soft); font: 400 1.125rem/1 var(--q-font-display-en); }
 .steps h3 { margin: 0 0 .25rem; font: 400 1.25rem/1.5 var(--q-font-ui); color: var(--q-cream-light); }
+[lang="en"] .steps p { font-family: "Qilada Q", var(--q-font-body-en); }
 .steps p { margin: 0; font-size: 1rem; line-height: 1.8; color: rgba(246, 231, 202, .88); }
 .ledger { inline-size: 100%; max-inline-size: 36rem; margin: clamp(2.5rem, 2rem + 2vw, 3.5rem) auto 0; border-collapse: collapse; background: var(--q-cream-light); color: var(--q-ink); }
 .ledger caption { padding: 0 0 1rem; font: 400 1.5rem/1.4 var(--q-font-display); color: var(--q-cream-light); }
@@ -295,8 +300,12 @@ html.q-motion .hero.is-woven .hero__weave { animation: q-weave calc(1400ms * var
   .steps { grid-template-columns: repeat(4, 1fr); border-block: 1px solid rgba(246, 231, 202, .3); }
   .steps li { grid-template-columns: 1fr; row-gap: .9rem; padding: 1.75rem 1.5rem; border-block-end: 0; }
   .steps li + li { border-inline-start: 1px solid rgba(246, 231, 202, .3); }
-  .steps__n { grid-row: auto; }
-  .story { grid-template-columns: minmax(0, 22rem) 1fr; align-items: center; gap: clamp(3rem, 7vw, 7rem); }
+  .steps__n { grid-row: auto; justify-self: start; }   /* the circle starts where the title starts: right in Arabic, left in English */
+  .story { grid-template-columns: minmax(0, 26rem) 1fr; align-items: center; gap: clamp(3rem, 7vw, 7rem); }
   .story__photo { inline-size: 100%; }
   .story__text { text-align: start; justify-items: start; }
+  .story__actions { justify-self: start; }   /* the WhatsApp button lines up with the title and the text: right in Arabic */
 }
+
+/* footer: every column reads from its own start (right in Arabic) */
+.q-footer__grid > div, .q-footer ul, .q-footer h2 { text-align: start; justify-items: start; }

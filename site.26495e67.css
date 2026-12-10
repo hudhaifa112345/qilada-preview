@@ -17,6 +17,12 @@ font-weight: 400; font-style: normal; font-display: swap;
 unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+25CC;
 }
 @font-face {
+font-family: "Qilada Thuluth";
+src: url("fonts/thuluth-arabic.woff2") format("woff2");
+font-weight: 400; font-style: normal; font-display: swap;
+unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+25CC;
+}
+@font-face {
 font-family: "Qilada Jost";
 src: url("fonts/jost-latin-var.woff2") format("woff2");
 font-weight: 100 900; font-style: normal; font-display: swap;
@@ -30,6 +36,11 @@ font-weight: 300 700; font-style: normal; font-display: swap;
 font-family: "Qilada Cormorant";
 src: url("fonts/cormorant-italic-latin-var.woff2") format("woff2");
 font-weight: 300 700; font-style: italic; font-display: swap;
+}
+@font-face {
+font-family: "Qilada Q";
+src: url("fonts/jost-latin-var.woff2") format("woff2");
+font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0051;
 }
 :root {
 --q-red:          #830206;
@@ -529,7 +540,7 @@ html.lenis, html.lenis body { height: auto; }
 .lenis [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-autoToggle { transition-property: overflow; transition-duration: 1ms; transition-behavior: allow-discrete; }
 .top { position: fixed; inset-block-start: 0; inset-inline: 0; z-index: var(--q-z-header); }
-.q-header { --hdr-fade: calc(650ms * var(--q-tempo)) cubic-bezier(.4, 0, .2, 1);
+.q-header { --hdr-fade: calc(200ms * var(--q-tempo)) cubic-bezier(.4, 0, .2, 1);
 transition: background-color var(--hdr-fade), color var(--hdr-fade), border-color var(--hdr-fade), -webkit-backdrop-filter var(--hdr-fade), backdrop-filter var(--hdr-fade) !important; }
 .q-header :is(a, button, svg, .q-lang, .q-count) { transition: color var(--hdr-fade), background-color var(--hdr-fade), border-color var(--hdr-fade), fill var(--hdr-fade), stroke var(--hdr-fade), transform var(--q-dur-ui) var(--q-ease-out); }
 .q-header .q-lang i { transition: background-color var(--hdr-fade), transform calc(480ms * var(--q-tempo)) var(--q-ease-expo); }
@@ -654,9 +665,12 @@ transition: background-color var(--q-dur-hover) ease, color var(--q-dur-hover) e
 .boxtry__plane { position: absolute; left: 0; top: 0; inline-size: 400px; block-size: 400px; transform-origin: 0 0; display: grid; place-items: center;
 pointer-events: none; mix-blend-mode: multiply; visibility: hidden; }
 .boxtry__plane.is-set { visibility: visible; }
-.boxtry__name { display: block; margin-block-end: 9%; padding: .45em .25em; white-space: nowrap; direction: rtl; font: 400 var(--fs, 112px) / 1.2 var(--q-font-body);
-color: #A1A1A1; filter: url(#lidThin); transition: opacity 180ms ease; }
+.boxtry__name { display: block; margin-block-end: 9%; padding: .5em .3em; white-space: nowrap; direction: rtl;
+font: 400 var(--fs, 170px) / 1.5 "Qilada Thuluth", var(--q-font-body); color: #A1A1A1; transition: opacity 180ms ease; }
 .boxtry__name.is-sample { opacity: .55; }
+.q-bag-name { font-size: var(--q-text-small); align-items: baseline; }
+.q-bag-name__v { color: var(--q-accent); font: 400 1.375rem/1.2 "Qilada Thuluth", var(--q-font-body); }
+.q-bag-name__v:not(:lang(ar)) { font-family: var(--q-font-display-en); font-size: 1rem; }
 .boxtry__quick { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: .25rem; }
 .boxtry__chip { min-block-size: 2.5rem; padding: .35rem 1rem; border: 1px solid rgba(233, 207, 159, .55); border-radius: 999px; background: transparent;
 color: var(--q-cream-light); font: .9375rem/1.4 var(--q-font-ui); cursor: pointer;
@@ -708,9 +722,10 @@ font: .875rem/1 var(--q-font-ui); text-decoration: none; transition: background-
 [lang="en"] .pieces .q-card__add { font-family: var(--q-font-display-en); letter-spacing: .08em; font-size: .75rem; text-transform: uppercase; }
 .pieces .q-card__note { color: var(--red); }
 .steps { list-style: none; margin: 0 auto; padding: 0; max-inline-size: 60rem; display: grid; border-block-start: 1px solid rgba(246, 231, 202, .3); }
-.steps li { display: grid; grid-template-columns: 3rem 1fr; column-gap: 1rem; padding-block: 1.35rem; border-block-end: 1px solid rgba(246, 231, 202, .3); }
+.steps li { display: grid; grid-template-columns: 3rem 1fr; column-gap: 1rem; align-content: start; align-items: start; padding-block: 1.35rem; border-block-end: 1px solid rgba(246, 231, 202, .3); }
 .steps__n { grid-row: span 2; display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; border: 1px solid var(--gold-soft); border-radius: 50%; color: var(--gold-soft); font: 400 1.125rem/1 var(--q-font-display-en); }
 .steps h3 { margin: 0 0 .25rem; font: 400 1.25rem/1.5 var(--q-font-ui); color: var(--q-cream-light); }
+[lang="en"] .steps p { font-family: "Qilada Q", var(--q-font-body-en); }
 .steps p { margin: 0; font-size: 1rem; line-height: 1.8; color: rgba(246, 231, 202, .88); }
 .ledger { inline-size: 100%; max-inline-size: 36rem; margin: clamp(2.5rem, 2rem + 2vw, 3.5rem) auto 0; border-collapse: collapse; background: var(--q-cream-light); color: var(--q-ink); }
 .ledger caption { padding: 0 0 1rem; font: 400 1.5rem/1.4 var(--q-font-display); color: var(--q-cream-light); }
@@ -757,8 +772,10 @@ font: .875rem/1 var(--q-font-ui); text-decoration: none; transition: background-
 .steps { grid-template-columns: repeat(4, 1fr); border-block: 1px solid rgba(246, 231, 202, .3); }
 .steps li { grid-template-columns: 1fr; row-gap: .9rem; padding: 1.75rem 1.5rem; border-block-end: 0; }
 .steps li + li { border-inline-start: 1px solid rgba(246, 231, 202, .3); }
-.steps__n { grid-row: auto; }
-.story { grid-template-columns: minmax(0, 22rem) 1fr; align-items: center; gap: clamp(3rem, 7vw, 7rem); }
+.steps__n { grid-row: auto; justify-self: start; }
+.story { grid-template-columns: minmax(0, 26rem) 1fr; align-items: center; gap: clamp(3rem, 7vw, 7rem); }
 .story__photo { inline-size: 100%; }
 .story__text { text-align: start; justify-items: start; }
+.story__actions { justify-self: start; }
 }
+.q-footer__grid > div, .q-footer ul, .q-footer h2 { text-align: start; justify-items: start; }

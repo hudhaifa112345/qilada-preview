@@ -14,7 +14,9 @@ window.qiladaPage = (Q) => {
 
   /* ================= 1. HERO ================= */
   const hero = $("#hero"), hdr = $("#hdr");
-  new IntersectionObserver(([e]) => hdr.classList.toggle("is-on-dark", e.isIntersecting), { rootMargin: "-70px 0px 0px 0px" }).observe(hero);
+  // the bar stays in its dark dress the whole way down: see-through over the hero, deep red as soon as the page moves.
+  // It never turns cream over the cream sections, so its links are never light words on a light ground mid-fade.
+  hdr.classList.add("is-on-dark");
   const weave = () => hero.classList.add("is-woven");
   if (document.documentElement.classList.contains("q-sig-on")) {
     document.addEventListener("qilada:signature-done", () => { weave(); $$("[data-hero]").forEach((n) => window.QiladaMotion?.replay(n)); }, { once: true });
@@ -104,11 +106,13 @@ window.qiladaPage = (Q) => {
   // one name, one word: letters only, no spaces, no digits or symbols
   const clean = (s) => s.replace(/[^\p{L}\p{M}ـ]/gu, "").slice(0, MAX);
   // one print size for every name, like the printer's stamp; only a name too long for the lid is set smaller
-  const SIZE = 112, ROOM = P * 0.9;
+  // Thuluth draws small inside its em, so Arabic is set larger than English to print at the same visual size
+  const SIZE = { ar: 170, en: 104 }, ROOM = P * 0.86;
   function fit() {
-    lidName.style.setProperty("--fs", `${SIZE}px`);
+    const size = SIZE[lidName.lang] || SIZE.ar;
+    lidName.style.setProperty("--fs", `${size}px`);
     const w = lidName.scrollWidth - 2 * parseFloat(getComputedStyle(lidName).paddingLeft);   // the letters alone, not the padding around them
-    if (w > ROOM) lidName.style.setProperty("--fs", `${Math.floor(SIZE * ROOM / w)}px`);
+    if (w > ROOM) lidName.style.setProperty("--fs", `${Math.floor(size * ROOM / w)}px`);
   }
   function paint() {
     const v = clean(input.value), shown = v || sample();
@@ -130,7 +134,7 @@ window.qiladaPage = (Q) => {
   });
   document.fonts.ready.then(fit);
   let saveT;
-  const save = () => Q.store.set("q-engrave", clean(input.value));
+  const save = () => { Q.store.set("q-engrave", clean(input.value)); document.dispatchEvent(new CustomEvent("qilada:engrave")); };   // the bag shows it
   input.addEventListener("input", () => { paint(); clearTimeout(saveT); saveT = setTimeout(save, 300); });   // the order form picks it up later
   input.addEventListener("keydown", (e) => { if (e.key === " ") e.preventDefault(); if (e.key === "Enter") { e.preventDefault(); input.blur(); } });
   // when the keyboard opens, lift the page so the field sits under the header and the lid shows below it: the name is seen as it is typed

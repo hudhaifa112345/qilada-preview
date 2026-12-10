@@ -135,6 +135,8 @@
     return el("div", { class: "q-empty" }, [ico(icon), el("p", {}, [T(ar, en)]),
       el("a", { class: "q-btn q-btn--ghost", href: "#pieces", "data-close-link": "" }, [el("span", {}, [T("شوف القطع", "See the pieces")])])]);
   }
+  const engraved = () => { const v = store.get("q-engrave"); return typeof v === "string" ? v.slice(0, 12) : ""; };
+  document.addEventListener("qilada:engrave", () => renderBag());
   function renderBag() {
     const n = pieces();
     count.textContent = n || ""; $("#bagN").textContent = n ? `(${n})` : "";
@@ -153,8 +155,12 @@
       ...[...cart].map(([k, q]) => lineItem(k, q)),
       el("div", { class: "q-bag-sum" }, [
         el("div", { class: "q-row is-muted" }, [el("span", {}, [T("التغليف والعلبة", "Gift wrapping and box")]), el("span", {}, [T("مشمول", "Included")])]),
-        el("div", { class: "q-row is-muted" }, [el("span", {}, [T("التوصيل", "Delivery")]), el("span", {}, [T("مجاني", "Free")])])]),
-      el("p", { class: "q-bag-note" }, [ico("i-gift", "q-ico q-ico--s"), el("span", {}, [T("الاسم المطرّز ورمز الأغنية تضيفهم بفورم الطلب.", "Add the stitched name and the song QR code in the order form.")])]));
+        el("div", { class: "q-row is-muted" }, [el("span", {}, [T("التوصيل", "Delivery")]), el("span", {}, [T("مجاني", "Free")])]),
+        // the name chosen in "their name on the box" rides along into the bag (same words as that section: printed on the lid)
+        ...(engraved() ? [el("div", { class: "q-row q-bag-name" }, [el("span", {}, [T("الاسم المطبوع على العلبة", "Name printed on the box")]), el("span", { class: "q-bag-name__v", dir: "auto" }, [engraved()])])] : [])]),
+      el("p", { class: "q-bag-note" }, [ico("i-gift", "q-ico q-ico--s"), el("span", {}, [engraved()
+        ? T("رمز الأغنية تضيفه بفورم الطلب، وتكدر تغيّر الاسم هناك.", "Add the song QR code in the order form; you can change the name there too.")
+        : T("الاسم المطبوع على العلبة ورمز الأغنية تضيفهم بفورم الطلب.", "Add the name printed on the box and the song QR code in the order form.")])]));
     foot.replaceChildren(
       el("div", { class: "q-row q-bag-total" }, [el("span", {}, [T("المجموع", "Total")]), priceNode(total())]),
       el("div", { class: "q-row is-muted" }, [el("span", {}, [T("العربون لتثبيت الطلب", "Deposit to confirm")]), priceNode(DEPOSIT)]),
