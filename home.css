@@ -173,22 +173,15 @@ html.q-motion .hero.is-woven .hero__weave { animation: q-weave calc(1400ms * var
 .boxtry__photo img { inline-size: 100%; block-size: 100%; object-fit: cover; }
 /* the lid's top face as a flat plane (400 × 400), bent onto the photo by home.js: the name follows the lid's turn and its depth */
 .boxtry__plane { position: absolute; left: 0; top: 0; inline-size: 400px; block-size: 400px; transform-origin: 0 0; display: grid; place-items: center;
-  pointer-events: none; visibility: hidden; }
+  pointer-events: none; mix-blend-mode: multiply; visibility: hidden; }   /* printed on leather: the grain shows through */
 .boxtry__plane.is-set { visibility: visible; }
-/* gold foil pressed into the leather: a metal gradient clipped to the letters, a dark lip on the upper edge (the press)
-   and a light lip on the lower edge (the foil's rim catching the light). drop-shadow, not text-shadow: it follows the clipped gold */
-.boxtry__name { display: block; margin-block-end: 9%; padding: .08em .04em; white-space: nowrap; direction: rtl; font: 400 var(--fs, 150px) / 1 var(--q-font-body);
-  color: transparent; -webkit-text-fill-color: transparent;
-  background: linear-gradient(172deg, #F7E7B4 0%, #DDB865 22%, #A97A2E 44%, #EBCD86 58%, #B88A3C 76%, #8A6326 100%) 0 0 / 100% 100%,
-              linear-gradient(105deg, transparent 40%, rgba(255, 248, 225, .85) 50%, transparent 60%) -200% 0 / 60% 100% no-repeat;
-  -webkit-background-clip: text; background-clip: text;
-  filter: drop-shadow(0 -.012em 0 rgba(74, 44, 12, .55)) drop-shadow(0 .016em 0 rgba(255, 250, 236, .7)) drop-shadow(0 .03em .04em rgba(60, 35, 10, .22));
-  opacity: .96; transition: opacity 180ms ease; }
-.boxtry__name.is-sample { opacity: .6; }
-/* a ready name was chosen: one band of light runs across the foil */
-.boxtry__name.is-new { animation: foilSheen 1.1s var(--q-ease-out) both; }
-@keyframes foilSheen { from { background-position: 0 0, 220% 0; } to { background-position: 0 0, -120% 0; } }
-@media (prefers-reduced-motion: reduce) { .boxtry__name.is-new { animation: none; } }
+/* matte silver print, as on the real box: flat grey, no shine, no shadow, thin strokes.
+   The thin stroke is a cream outline drawn over the letters: it eats a hair off every edge and vanishes into the cream lid.
+   One size for every name (home.js sets --fs only when a long name would run off the lid).
+   Room on every side, so the dots under ي, the tail of ى and the tops of ل and ا are never cut. */
+.boxtry__name { display: block; margin-block-end: 9%; padding: .45em .25em; white-space: nowrap; direction: rtl; font: 400 var(--fs, 112px) / 1.2 var(--q-font-body);
+  color: #A1A1A1; -webkit-text-stroke: .016em #F4EFE6; paint-order: fill stroke; transition: opacity 180ms ease; }
+.boxtry__name.is-sample { opacity: .55; }
 /* names to try in one tap */
 .boxtry__quick { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: .25rem; }
 .boxtry__chip { min-block-size: 2.5rem; padding: .35rem 1rem; border: 1px solid rgba(233, 207, 159, .55); border-radius: 999px; background: transparent;

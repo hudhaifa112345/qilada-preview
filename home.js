@@ -103,9 +103,12 @@ window.qiladaPage = (Q) => {
   new ResizeObserver(bend).observe(photo);
   // one name, one word: letters only, no spaces, no digits or symbols
   const clean = (s) => s.replace(/[^\p{L}\p{M}ـ]/gu, "").slice(0, MAX);
-  function fit() {   // as large as the original print, never wider than 70% of the lid
-    lidName.style.setProperty("--fs", "150px");
-    const w = lidName.scrollWidth; if (w > P * 0.7) lidName.style.setProperty("--fs", `${Math.floor(150 * (P * 0.7) / w)}px`);
+  // one print size for every name, like the printer's stamp; only a name too long for the lid is set smaller
+  const SIZE = 112, ROOM = P * 0.9;
+  function fit() {
+    lidName.style.setProperty("--fs", `${SIZE}px`);
+    const w = lidName.scrollWidth - 2 * parseFloat(getComputedStyle(lidName).paddingLeft);   // the letters alone, not the padding around them
+    if (w > ROOM) lidName.style.setProperty("--fs", `${Math.floor(SIZE * ROOM / w)}px`);
   }
   function paint() {
     const v = clean(input.value), shown = v || sample();
@@ -117,10 +120,7 @@ window.qiladaPage = (Q) => {
     lidName.classList.toggle("is-sample", !v);
     $$(".boxtry__chip", quick).forEach((b) => b.setAttribute("aria-pressed", String(!!v && (v === b.dataset.arName || v === b.dataset.enName))));
   }
-  function pick(name) {
-    input.value = name; paint(); clearTimeout(saveT); save();
-    lidName.classList.remove("is-new"); void lidName.offsetWidth; lidName.classList.add("is-new");   // the foil catches the light once
-  }
+  function pick(name) { input.value = name; paint(); clearTimeout(saveT); save(); }
   quick.addEventListener("click", (e) => { const b = e.target.closest(".boxtry__chip"); if (b) pick(Q.isEn() ? b.dataset.enName : b.dataset.arName); });
   // a ready name follows the language; a name the customer typed stays as typed
   document.addEventListener("qilada:lang", () => {
