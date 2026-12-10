@@ -31,7 +31,7 @@
     canvas.className = "q-season";
     canvas.setAttribute("aria-hidden", "true");
     host = document.querySelector("[data-season-host]");
-    Object.assign(canvas.style, { position: host ? "absolute" : "fixed", inset: "0", width: "100%", height: "100%", pointerEvents: "none", zIndex: host ? "0" : "900", opacity: "0", transition: "opacity 2.4s ease" });
+    Object.assign(canvas.style, { position: host ? "absolute" : "fixed", inset: "0", width: "100%", height: "100%", pointerEvents: "none", zIndex: host ? "0" : "900", opacity: "0", transition: "opacity .9s ease" });
     requestAnimationFrame(() => requestAnimationFrame(() => { canvas.style.opacity = "1"; }));   // the snow fades in, it never pops in
     (host || document.body).appendChild(canvas);
     ctx = canvas.getContext("2d", { alpha: true });

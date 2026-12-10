@@ -83,12 +83,12 @@
     }
     function fill() {
       const area = Math.max(0.35, (W * H) / (1440 * 900)), i = env.small ? 1 : 0;
-      // the first time, every flake starts above the screen at its own height: the snow begins a few flakes at a time and thickens
+      // the first time, the flakes are already spread over the whole height: the snow is there from the first second, it does not wait to fall in
       const start = flakes.length === 0;
       for (const kind of ["far", "mid", "near"]) {
         const want = Math.max(kind === "near" ? 1 : 4, Math.round(DEPTH[kind].count[i] * (kind === "near" ? Math.min(area, 1.3) : area)));
         const have = flakes.filter((f) => f.kind === kind);
-        for (let n = have.length; n < want; n++) flakes.push(make(kind, start ? env.top - rnd(10, H * 1.25) : undefined));
+        for (let n = have.length; n < want; n++) flakes.push(make(kind, start ? rnd(env.top, H) : undefined));
         if (have.length > want) { const drop = new Set(have.slice(want)); flakes = flakes.filter((f) => !drop.has(f)); }
       }
       flakes.sort((a, b) => a.size - b.size);   // far first, near last

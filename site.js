@@ -7,6 +7,22 @@
    Every node is built with createElement/textContent: product data from a future CMS can never inject markup.
    ============================================================ */
 (() => {
+  /* a refresh always opens on the first screen: the browser does not bring back the old scroll position,
+     and a section link left in the address (#collections) is dropped on reload */
+  try { history.scrollRestoration = "manual"; } catch (e) {}
+  const nav = performance.getEntriesByType?.("navigation")[0];
+  if (nav?.type === "reload" || nav?.type === "back_forward" || !location.hash) {
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    scrollTo(0, 0); addEventListener("load", () => scrollTo(0, 0), { once: true });
+  }
+  // in-page links scroll without writing #section into the address, so a later refresh still starts at the top
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest?.('a[href^="#"]'); if (!a || e.defaultPrevented || a.getAttribute("href").length < 2) return;
+    const t = document.querySelector(a.getAttribute("href")); if (!t) return;
+    e.preventDefault();
+    const go = () => { if (window.qiladaLenis) window.qiladaLenis.scrollTo(t, { offset: -80 }); else t.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth" }); };
+    a.closest("dialog") ? setTimeout(go, 450) : go();   // from the menu: once the drawer has closed and the page can scroll again
+  });
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const tempo = () => (window.QiladaMotion ? QiladaMotion.tempo : 1);
@@ -257,7 +273,8 @@
   // Lenis is loaded only after the page is up (and never on touch screens, where it does nothing): the first paint waits for no one
   function startLenis() {
     if (!window.Lenis || reduce.matches || window.qiladaLenis) return;
-    window.qiladaLenis = new Lenis({ autoRaf: true, lerp: 0.1, wheelMultiplier: 1, anchors: { offset: -80 }, stopInertiaOnNavigate: true });
+    window.qiladaLenis = new Lenis({ autoRaf: true, lerp: 0.1, wheelMultiplier: 1, stopInertiaOnNavigate: true });
+    window.qiladaLenis.on("scroll", onScroll);   // the header follows the smooth scroll too
   }
   const later = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 600));
   const loadScript = (src) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.async = true; s.onload = ok; s.onerror = no; document.head.append(s); });
