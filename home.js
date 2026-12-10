@@ -155,6 +155,7 @@ window.qiladaPage = (Q) => {
   const GIFTED = ["deer", "sun", "infinity", "ring", "bird", "butterfly"];
   const cards = Object.fromEntries(Q.PRODUCTS.map((p) => [p.k, Q.card(p)]));
   const chip = (k, ar, en) => el("button", { type: "button", class: "pfilter__chip", "data-filter": k, "aria-pressed": "false" }, [el("span", { "data-en": en }, [ar])]);
+  Q.hscroll(filt);
   filt.append(chip("all", "الأكثر إهداءً", "Most gifted"), ...CATS.map((c) => chip(c.img.replace("cat-", ""), c.ar, c.en)));
   const pTitle = $("#t-pieces"), pSub = $("#pieces .sec__sub");
   const TITLE = { ar: pTitle.textContent, en: pTitle.dataset.en }, SUB = { ar: pSub.textContent, en: pSub.dataset.en };

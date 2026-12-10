@@ -14,8 +14,8 @@ window.qiladaPage = (Q) => {
 
   // every piece, as its own entry in the tabs; its picture is the house bag from the home page
   const ALL = { k: "all", img: "hero-sm", ar: "كل القطع", en: "Every piece",
-    lAr: "قطع الدار كلها، من الفضة.", lEn: "Every piece of the house, in silver.",
-    iAr: "قطع الدار كلها من فضة 925، وكل قطعة توصلك بعلبتها والاسم اللي تختاره عليها.", iEn: "Every piece of the house in 925 silver; each one comes in its box, with the name you choose on the lid." };
+    lAr: "كل قطعنا، من فضة عيار 925.", lEn: "All our pieces, in 925 silver.",
+    iAr: "كل قطعنا من فضة عيار 925، وكل قطعة توصلك بعلبتها ويا الاسم اللي تختاره.", iEn: "All our pieces are 925 silver; each comes in its box, with the name you choose." };
   const LIST = [ALL, ...Q.CATS];
   const byKey = (k) => LIST.find((c) => c.k === k) || ALL;
   const piecesOf = (c) => (c.k === "all" ? Q.PRODUCTS : Q.PRODUCTS.filter((p) => p.cat === c.k));
@@ -40,8 +40,11 @@ window.qiladaPage = (Q) => {
   tabs.append(...LIST.map((c) => { const n = piecesOf(c).length;
     return el("a", { class: "ctab", href: url(c.k), "data-c": c.k }, [el("span", { "data-en": c.en }, [c.ar]), ...(n ? [el("small", { "aria-hidden": "true" }, [String(n)])] : [])]); }));
 
+  Q.hscroll(tabs);
+
   /* ---------- the other collections ---------- */
   const other = $("#c-other");
+  Q.hscroll(other);
   function renderOther(cur) {
     other.replaceChildren(...LIST.filter((c) => c.k !== cur.k).map((c) => { const [nAr, nEn] = Q.countText(piecesOf(c).length);
       return el("a", { class: "ocard", href: url(c.k), "data-c": c.k }, [
@@ -58,7 +61,7 @@ window.qiladaPage = (Q) => {
   function editorial(c) {   // the collection's worn picture, with its line
     return el("figure", { class: "cedit" }, [
       el("img", { src: `img/home/${c.img}.webp`, alt: "", width: "800", height: "1000", loading: "lazy", decoding: "async" }),
-      el("figcaption", {}, [tr(el("q"), c.lAr, c.lEn), tr(el("span"), c.k === "all" ? "دار قلادة" : `مجموعة ${c.ar}`, c.k === "all" ? "The house of Qilada" : `The ${c.en} collection`)])]);
+      el("figcaption", {}, [tr(el("q"), c.lAr, c.lEn), tr(el("span"), c.k === "all" ? "قلادة" : `مجموعة ${c.ar}`, c.k === "all" ? "Qilada" : `The ${c.en} collection`)])]);
   }
   function emptyState(c) {
     const others = Q.CATS.filter((x) => x.k !== c.k && piecesOf(x).length);
@@ -100,7 +103,7 @@ window.qiladaPage = (Q) => {
     const on = $(`.ctab[data-c="${c.k}"]`, tabs);
     if (on && tabs.scrollWidth > tabs.clientWidth) { const a = on.getBoundingClientRect(), b = tabs.getBoundingClientRect();
       tabs.scrollBy({ left: a.left + a.width / 2 - (b.left + b.width / 2), behavior: animate && !reduce.matches ? "smooth" : "auto" }); }
-    if (push) history.pushState({ c: c.k }, "", url(c.k));
+    if (push) history.replaceState({ c: c.k }, "", url(c.k));   // replace, not push: "back" always returns to the page the visitor came from
 
     if (animate && !reduce.matches) {
       (list.length ? [...grid.children] : [...empty.children]).forEach((n, i) => n.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }],

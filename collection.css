@@ -15,14 +15,9 @@
 .chero__rug::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 0%, rgba(94, 1, 5, .2) 30%, rgba(46, 0, 2, .75) 100%); }
 .chero .q-season { z-index: 0; }
 
-.crumbs ol { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem .6rem; margin: 0; padding: 0; list-style: none; font: var(--t-small)/1.6 var(--q-font-ui); color: var(--gold-soft); }
-.crumbs li { display: inline-flex; align-items: center; gap: .6rem; }
-.crumbs li + li::before { content: ""; inline-size: 4px; block-size: 4px; transform: rotate(45deg); background: rgba(233, 207, 159, .55); }
-.crumbs a { color: rgba(246, 231, 202, .78); text-decoration: none; padding-block: .35rem;
-  background: linear-gradient(currentColor, currentColor) no-repeat 50% 85% / 0 1px; transition: background-size var(--q-dur-hover) ease, color var(--q-dur-hover) ease; }
-@media (hover: hover) and (pointer: fine) { .crumbs a:hover { color: var(--q-cream-light); background-size: 100% 1px; } }
-.crumbs a:focus-visible { outline: 1px solid var(--gold-soft); outline-offset: 2px; }
-[lang="en"] .crumbs ol { font-family: var(--q-font-display-en); font-size: .6875rem; letter-spacing: .2em; text-transform: uppercase; }
+/* the way back at the start, where you are at the end: one quiet line above the title */
+.chero__top { inline-size: 100%; max-inline-size: 72rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-block-end: .5rem; }
+.chero__top .q-back { color: var(--q-cream-light); }
 
 /* the collection's name: the biggest words on the page, one step under the house name on the home page */
 .chero__t { margin: 0; font: 400 clamp(3rem, 2.2rem + 4vw, 5rem)/1.25 var(--q-font-display); color: var(--q-cream-light); text-wrap: balance; }
@@ -38,12 +33,12 @@
 .ctools { position: sticky; inset-block-start: var(--q-header-h); z-index: 40; background: rgba(241, 224, 196, .96);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-block-end: 1px solid color-mix(in srgb, var(--red) 18%, transparent); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .ctools { background: var(--beige); } }
-.ctabs { display: flex; gap: 1.5rem; overflow-x: auto; scrollbar-width: none; padding: 0 var(--pad); scroll-padding-inline: var(--pad);
+.ctabs { display: flex; gap: 1.5rem; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y; scrollbar-width: none; padding: 0 var(--pad); scroll-padding-inline: var(--pad);
   border-block-end: 1px solid color-mix(in srgb, var(--red) 12%, transparent); }
 .ctabs::-webkit-scrollbar { display: none; }
 .ctab { flex: none; position: relative; display: inline-flex; align-items: center; min-block-size: 3rem; color: var(--q-ink-soft); text-decoration: none;
   font: .9375rem/1.4 var(--q-font-ui); white-space: nowrap; -webkit-tap-highlight-color: transparent; transition: color var(--q-dur-hover) ease; }
-.ctab::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: -1px; block-size: 2px; background: var(--red); transform: scaleX(0);
+.ctab::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 2px; background: var(--red); transform: scaleX(0);
   transition: transform calc(500ms * var(--q-tempo)) var(--q-ease-out); }
 .ctab[aria-current="page"] { color: var(--red); }
 .ctab[aria-current="page"]::after { transform: scaleX(1); }
@@ -105,8 +100,10 @@
 
 /* ================= 5. the other collections ================= */
 .cother { padding-inline: 0; }
-.cother__list { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 var(--pad) .25rem; scroll-padding-inline: var(--pad); }
+.cother__list { display: flex; gap: 1rem; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; padding: 0 var(--pad) .25rem; scroll-padding-inline: var(--pad); }
 .cother__list::-webkit-scrollbar { display: none; }
+.cother__list.is-dragging, .ctabs.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.ocard, .ocard img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
 .ocard { flex: none; inline-size: min(42vw, 13rem); scroll-snap-align: start; display: grid; gap: .7rem; color: var(--q-ink); text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .ocard__media { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: #E6D3B3; }
 .ocard__media img { inline-size: 100%; block-size: 100%; object-fit: cover; transition: transform calc(1400ms * var(--q-tempo)) cubic-bezier(.22, .61, .36, 1); }
@@ -130,7 +127,7 @@
   .cserv__list { grid-template-columns: repeat(3, 1fr); border-block: 1px solid rgba(246, 231, 202, .25); }
   .cserv__list li { padding: 1.75rem 1.5rem; }
   .cserv__list li + li { border-block-start: 0; border-inline-start: 1px solid rgba(246, 231, 202, .25); }
-  .cother__list { justify-content: center; }
+  .cother__list { justify-content: safe center; }
 }
 @media (min-width: 1000px) {
   .ctools { display: flex; align-items: stretch; justify-content: space-between; gap: 2rem; padding-inline: var(--pad); }

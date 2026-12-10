@@ -11,10 +11,23 @@
      and a section link left in the address (#collections) is dropped on reload */
   try { history.scrollRestoration = "manual"; } catch (e) {}
   const nav = performance.getEntriesByType?.("navigation")[0];
-  if (nav?.type === "reload" || nav?.type === "back_forward" || !location.hash) {
+  // coming back (the back button, ours or the browser's): the page opens where the visitor left it, not at the top
+  const here = "q-y:" + location.pathname + location.search;
+  const kept = (() => { try { return +sessionStorage.getItem(here); } catch { return 0; } })();
+  addEventListener("pagehide", () => { try { sessionStorage.setItem(here, String(Math.round(scrollY))); } catch {} });
+  if (nav?.type === "back_forward" && kept > 0) {
+    const back = () => scrollTo(0, kept);
+    back(); addEventListener("load", () => { back(); setTimeout(back, 120); }, { once: true });
+  } else if (nav?.type === "reload" || nav?.type === "back_forward" || !location.hash) {
     if (location.hash) history.replaceState(null, "", location.pathname + location.search);
     scrollTo(0, 0); addEventListener("load", () => scrollTo(0, 0), { once: true });
   }
+  // "back": to the page the visitor came from, at the place they were; opened from outside, to the link's own page
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest?.("[data-back]"); if (!b) return;
+    let ours = false; try { ours = !!document.referrer && new URL(document.referrer).origin === location.origin && new URL(document.referrer).href !== location.href; } catch {}
+    if (ours && history.length > 1) { e.preventDefault(); history.back(); }
+  });
   // in-page links scroll without writing #section into the address, so a later refresh still starts at the top
   document.addEventListener("click", (e) => {
     const a = e.target.closest?.('a[href^="#"]'); if (!a || e.defaultPrevented || a.getAttribute("href").length < 2) return;
@@ -42,16 +55,16 @@
   ];
   /* the collections: one list for every page (home strip, collection page, menu). lAr/lEn: the short line; iAr/iEn: the collection page's opening line */
   const CATS = [
-    { k: "necklaces", img: "cat-necklaces", ar: "قلادات", en: "Necklaces", lAr: "أسماء، قلوب، أجنحة وشموس صغيرة.", lEn: "Names, hearts, wings and small suns.",
-      iAr: "أسماء وقلوب وأجنحة وشموس صغيرة، تنلبس كل يوم وتبقى قريبة من القلب.", iEn: "Names, hearts, wings and small suns, to wear every day, close to the heart." },
-    { k: "rings", img: "cat-rings", ar: "خواتم", en: "Rings", lAr: "للخطوبة والزفاف، وللوعد.", lEn: "For the engagement and the promise.",
-      iAr: "للخطوبة والزفاف وللوعد: فضة تحفظ الكلمة اللي انقالت.", iEn: "For the engagement, the wedding and the promise: silver that keeps the word once said." },
-    { k: "earrings", img: "cat-earrings", ar: "أقراط", en: "Earrings", lAr: "قطع صغيرة تلمع ويا الضحكة.", lEn: "Small pieces that catch a smile.",
-      iAr: "قطع صغيرة تلمع ويا الضحكة، خفيفة على الأذن وتنلبس من الصبح لليل.", iEn: "Small pieces that catch a smile, light enough to wear from morning to night." },
-    { k: "bracelets", img: "cat-bracelets", ar: "أساور", en: "Bracelets", lAr: "لليد اللي تمسك يدك.", lEn: "For the hand that holds yours.",
-      iAr: "لليد اللي تمسك يدك: خيط من فضة، ولمعة زركون.", iEn: "For the hand that holds yours: a thread of silver and a glint of zircon." },
-    { k: "gifts", img: "cat-gifts", ar: "هدايا جاهزة", en: "Gift sets", lAr: "قطعة وعلبة وكارت، جاهزة تنهدى.", lEn: "A piece, its box and a card.",
-      iAr: "قطعة وعلبة وكارت، جاهزة تنهدى من غير ما تحتار.", iEn: "A piece, its box and a card, ready to give without a second thought." },
+    { k: "necklaces", img: "cat-necklaces", ar: "قلادات", en: "Necklaces", lAr: "قلوب، فراشات، شموس وأسامي.", lEn: "Hearts, butterflies, suns and names.",
+      iAr: "قلادات فضة عيار 925 بأشكال ناعمة، تنلبس كل يوم وتنفع هدية.", iEn: "925 silver necklaces in soft shapes, to wear every day or to give." },
+    { k: "rings", img: "cat-rings", ar: "خواتم", en: "Rings", lAr: "للخطوبة والزواج، أو هدية لغالي.", lEn: "For the engagement, the wedding, or a gift.",
+      iAr: "خواتم فضة للخطوبة والزواج، أو هدية لشخص غالي عليك.", iEn: "Silver rings for the engagement and the wedding, or a gift for someone dear." },
+    { k: "earrings", img: "cat-earrings", ar: "أقراط", en: "Earrings", lAr: "صغيرة وخفيفة، تنلبس كل يوم.", lEn: "Small and light, for every day.",
+      iAr: "أقراط فضة صغيرة وخفيفة، تنلبس من الصبح لليل.", iEn: "Small, light silver earrings, to wear from morning to night." },
+    { k: "bracelets", img: "cat-bracelets", ar: "أساور", en: "Bracelets", lAr: "أساور ناعمة بيها زركون.", lEn: "Fine bracelets with zircon.",
+      iAr: "أساور فضة ناعمة، بيها زركون يلمع.", iEn: "Fine silver bracelets, with zircon that catches the light." },
+    { k: "gifts", img: "cat-gifts", ar: "هدايا جاهزة", en: "Gift sets", lAr: "قطعة ويا علبتها وكارت.", lEn: "A piece, its box and a card.",
+      iAr: "قطعة ويا علبتها وكارت، جاهزة تنهدى.", iEn: "A piece with its box and a card, ready to give." },
   ];
   // how many pieces, said the way people say it; a collection still empty in the sample says "soon", never "0"
   const countText = (n) => (n ? [n === 1 ? "قطعة وحدة" : n === 2 ? "قطعتين" : n <= 10 ? `${n} قطع` : `${n} قطعة`, `${n} piece${n > 1 ? "s" : ""}`] : ["قريباً", "Soon"]);
@@ -69,7 +82,7 @@
   const priceNode = (n) => el("span", { class: "q-price" }, [el("b", {}, [fmt(n)]), " " + T("د.ع", "IQD")]);
 
   /* a product card (phase 3 .q-card): packshot, worn photo on hover/tap, heart, add to bag */
-  function card(p, { worn = `img/e-${p.k}.webp`, href = "#" } = {}) {
+  function card(p, { worn = `img/e-${p.k}.webp`, href = `product.html?p=${p.k}` } = {}) {
     const kids = [
       el("div", { class: "q-card__media" }, [el("img", { class: "is-pack", src: `img/p-${p.k}.webp`, alt: "", loading: "lazy", width: "720", height: "900" }),
                                               el("img", { class: "is-worn", src: worn, alt: "", loading: "lazy", width: "720", height: "900" })]),
@@ -309,7 +322,27 @@
   if (document.readyState === "complete") bootLenis(); else addEventListener("load", bootLenis);
   window.qiladaLater = { later, loadScript };
 
-  window.Qilada = { PRODUCTS, CATS, countText, el, ico, fmt, card, say, openDrawer, closeDrawer, isEn, T, priceNode, syncHearts, setLang, reduce, store };
+  /* ---------- a sideways row (tabs, cards): it moves sideways only, from anywhere on it, pictures included ----------
+     finger: the browser's own swipe (pictures are never dragged out); trackpad: a sideways swipe moves the row, up/down keeps scrolling the page;
+     mouse: drag it like a finger, and a drag never opens the card under it */
+  function hscroll(row) {
+    if (!row || row.dataset.hscroll) return; row.dataset.hscroll = "1";
+    const noDrag = () => row.querySelectorAll("img, a").forEach((n) => n.setAttribute("draggable", "false"));
+    noDrag(); new MutationObserver(noDrag).observe(row, { childList: true, subtree: true });
+    row.addEventListener("dragstart", (e) => e.preventDefault());
+    row.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || row.scrollWidth <= row.clientWidth) return;
+      e.preventDefault(); e.stopPropagation(); row.scrollLeft += e.deltaX;
+    }, { passive: false, capture: true });
+    let d = null;
+    row.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" || e.button || row.scrollWidth <= row.clientWidth) return; d = { x: e.clientX, s: row.scrollLeft, moved: false }; });
+    addEventListener("pointermove", (e) => { if (!d) return; const dx = e.clientX - d.x;
+      if (Math.abs(dx) > 5) { d.moved = true; row.classList.add("is-dragging"); } if (d.moved) row.scrollLeft = d.s - dx; });
+    addEventListener("pointerup", () => { if (!d) return; const moved = d.moved; d = null; row.classList.remove("is-dragging");
+      if (moved) row.addEventListener("click", (e) => { e.preventDefault(); e.stopImmediatePropagation(); }, { capture: true, once: true }); });
+  }
+
+  window.Qilada = { PRODUCTS, CATS, countText, hscroll, el, ico, fmt, card, say, openDrawer, closeDrawer, isEn, T, priceNode, syncHearts, setLang, reduce, store };
   // the page builds its own content first (window.qiladaPage, defined before this file), then the language is applied to all of it
   window.qiladaPage?.(window.Qilada);
 

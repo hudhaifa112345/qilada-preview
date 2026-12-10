@@ -165,6 +165,7 @@ html.q-motion .hero.is-woven .hero__weave { animation: q-weave calc(1400ms * var
 [lang="en"] .ledger caption { font-family: var(--q-font-display-en); font-weight: 300; }
 .ledger th, .ledger td { padding: 1rem 1.15rem; border-block-end: 1px solid rgba(131, 2, 6, .15); text-align: start; vertical-align: middle; }
 .ledger tr:last-child > * { border-block-end: 0; }
+.ledger td.ledger__pay { white-space: normal; font-size: .9375rem; line-height: 1.6; }
 .ledger th { font: 400 1rem/1.5 var(--q-font-body); }
 .ledger td { text-align: end; white-space: nowrap; font: 400 1rem/1.5 var(--q-font-ui); color: var(--red); }
 

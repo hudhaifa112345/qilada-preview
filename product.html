@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-season="winter">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>القطعة — قلادة</title>
+<link rel="stylesheet" href="site.f123720c.css">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="قطعة من قلادة: فضة عيار 925، طلاء روديوم، نقش الاسم على العلبة وأغنية QR مشمولة، وتوصيل مجاني لكل محافظات العراق.">
+<meta name="theme-color" content="#5E0105">
+<link rel="icon" href="logo/svg/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ohoud-mob-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ohoud-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/najwa-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* ============================================================
+   QILADA — motion (phase 3)
+   One small layer for every page: scroll reveals, replay, and a tempo switch for review.
+   Load it in <head> WITHOUT defer, after tokens.css:  <script src="motion.js"><\/script>
+   It marks <html class="q-motion"> at once, so content is only hidden when this script runs.
+
+   Markup:
+     data-reveal="rise"     the element rises 28px and fades in
+     data-reveal="lines"    a heading or statement rises line by line out of a mask
+     data-reveal="curtain"  a picture opens from the bottom like a curtain and settles from a slight zoom
+     data-reveal="draw"     the ◇ divider: the two lines draw out from the diamond
+     data-reveal="stagger"  the children arrive one after another (lists, product grids)
+     data-reveal="fade"     opacity only
+     data-reveal-delay="150"  extra delay in ms (choreography inside a section: heading → text → picture)
+
+   API:  QiladaMotion.replay(el)   QiladaMotion.replayAll(scope)   QiladaMotion.setTempo(4)   QiladaMotion.reveal(el)
+   Only transform, opacity, clip-path and filter move. Reduced motion: fades only, no travel.
+   ============================================================ */
+(() => {
+  const root = document.documentElement;
+  root.classList.add("q-motion");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const E = { expo: "cubic-bezier(0.16, 1, 0.3, 1)", out: "cubic-bezier(0.23, 1, 0.32, 1)", inout: "cubic-bezier(0.77, 0, 0.175, 1)" };
+  const D = { reveal: 800, line: 900, open: 1100, item: 70, lineStep: 100 };
+  let tempo = 1;
+  const t = (ms) => ms * tempo;
+  const rise = () => (reduce.matches ? 0 : 28);
+
+  const run = new WeakMap();   // el -> its animations, so replay can cancel them
+  const keep = (el, a) => { (run.get(el) || run.set(el, []).get(el)).push(a); return a; };
+  const go = (el, node, frames, opts) => keep(el, node.animate(frames, { fill: "backwards", ...opts }));
+
+  /* split a heading into lines (by words, so Arabic shaping is never broken), animate, then put the text back */
+  function splitLines(el) {
+    if (el.dataset.qOriginal == null) el.dataset.qOriginal = el.innerHTML;
+    // text only, built with DOM nodes (never innerHTML from text): a heading from the CMS can carry no markup in here
+    const words = el.textContent.trim().split(/\s+/);
+    const span = (cls, text) => { const s = document.createElement("span"); s.className = cls; if (text != null) s.textContent = text; return s; };
+    el.replaceChildren(...words.flatMap((w, i) => (i ? [" ", span("q-w", w)] : [span("q-w", w)])));
+    const lines = [];
+    let top = null;
+    el.querySelectorAll(".q-w").forEach((w) => {
+      if (top === null || Math.abs(w.offsetTop - top) > 4) { lines.push([]); top = w.offsetTop; }
+      lines[lines.length - 1].push(w.textContent);
+    });
+    const inner = lines.map((l) => span("q-line-in", l.join(" ")));
+    el.replaceChildren(...inner.flatMap((n, i) => { const o = span("q-line"); o.append(n); return i ? [" ", o] : [o]; }));
+    return inner;
+  }
+  function restore(el) { if (el.dataset.qOriginal != null) { el.innerHTML = el.dataset.qOriginal; delete el.dataset.qOriginal; } }
+
+  const recipes = {
+    rise(el, d) {
+      go(el, el, [{ opacity: 0, transform: `translateY(${rise()}px)` }, { opacity: 1, transform: "none" }], { duration: t(D.reveal), delay: t(d), easing: E.expo });
+    },
+    fade(el, d) {
+      go(el, el, [{ opacity: 0 }, { opacity: 1 }], { duration: t(D.reveal * 0.8), delay: t(d), easing: E.out });
+    },
+    lines(el, d) {
+      if (reduce.matches) return recipes.fade(el, d);
+      const parts = splitLines(el);
+      const anims = parts.map((p, i) => go(el, p, [{ transform: "translateY(110%)", opacity: 0 }, { transform: "none", opacity: 1, offset: 1 }],
+        { duration: t(D.line), delay: t(d + i * D.lineStep), easing: E.expo }));
+      Promise.all(anims.map((a) => a.finished)).then(() => restore(el), () => {});
+    },
+    curtain(el, d) {
+      if (reduce.matches) return recipes.fade(el, d);
+      const img = el.querySelector("img, video");
+      // the curtain never opens on an empty frame: it waits for the picture (at most 1.2 s), and stays closed meanwhile
+      const open = () => {
+        go(el, el, [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)" }], { duration: t(D.open), delay: t(d), easing: E.inout });
+        if (img) go(el, img, [{ transform: "scale(1.12)" }, { transform: "scale(1)" }], { duration: t(D.open + 400), delay: t(d), easing: E.expo });
+      };
+      if (!img || img.tagName !== "IMG" || img.complete) return open();
+      el.style.clipPath = "inset(0 0 100% 0)"; el.style.opacity = "1";
+      const go2 = () => { if (go2.done) return; go2.done = true; el.style.clipPath = ""; el.style.opacity = ""; open(); };
+      img.loading = "eager";
+      (img.decode ? img.decode() : Promise.reject()).then(go2, () => img.addEventListener("load", go2, { once: true }));
+      setTimeout(go2, 1200);
+    },
+    draw(el, d) {
+      if (reduce.matches) return recipes.fade(el, d);
+      const s = getComputedStyle(el).direction === "rtl" ? -1 : 1;
+      const dia = el.querySelector("span");
+      if (dia) go(el, dia, [{ transform: "rotate(-135deg) scale(.4)", opacity: 0 }, { transform: "rotate(45deg) scale(1)", opacity: 1 }], { duration: t(D.reveal), delay: t(d), easing: E.expo });
+      ["::before", "::after"].forEach((pe, i) => {
+        try {
+          // each line grows outward from the diamond
+          const origin = (i === 0) === (s === 1) ? "right" : "left";
+          keep(el, el.animate([{ transform: "scaleX(0)", transformOrigin: origin }, { transform: "scaleX(1)", transformOrigin: origin }],
+            { duration: t(D.reveal), delay: t(d + 250), easing: E.expo, fill: "backwards", pseudoElement: pe }));
+        } catch (e) {}
+      });
+    },
+    stagger(el, d) {
+      [...el.children].forEach((c, i) => go(el, c, [{ opacity: 0, transform: `translateY(${rise()}px)` }, { opacity: 1, transform: "none" }],
+        { duration: t(D.reveal), delay: t(d + i * D.item), easing: E.expo }));
+    },
+  };
+
+  function reveal(el) {
+    const kind = el.dataset.reveal || "rise";
+    const d = +(el.dataset.revealDelay || 0);
+    el.classList.add("q-in");
+    (recipes[kind] || recipes.rise)(el, d);
+  }
+  function cancel(el) { (run.get(el) || []).forEach((a) => a.cancel()); run.set(el, []); restore(el); }
+  function replay(el) { cancel(el); el.classList.remove("q-in"); void el.offsetWidth; reveal(el); }
+  function replayAll(scope = document) { scope.querySelectorAll("[data-reveal]").forEach(replay); }
+
+  function setTempo(n) {
+    tempo = n;
+    root.style.setProperty("--q-tempo", n);
+    document.getAnimations().forEach((a) => { a.playbackRate = 1 / n; });
+    document.dispatchEvent(new CustomEvent("qilada:tempo", { detail: { tempo: n } }));
+  }
+
+  // an element starts as soon as it shows at the bottom edge: nothing waits half-hidden for an extra scroll
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); reveal(e.target); } }),
+    { rootMargin: "0px 0px 0px 0px", threshold: 0 });
+  function watch(scope = document) {
+    scope.querySelectorAll("[data-reveal]:not(.q-in)").forEach((n) => {
+      if (n.hasAttribute("data-hero")) reveal(n);   // the first screen is played whole at once, wherever its parts fall
+      else io.observe(n);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => watch()); else watch();
+
+  window.QiladaMotion = { reveal, replay, replayAll, setTempo, watch, get tempo() { return tempo; } };
+})();
+</script>
+</head>
+<body id="top" data-title-en="Piece — Qilada" data-order-url="board/#fields">
+<!--ICONS-->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8.5h13l-1 12h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.5s-7.5-4.4-7.5-9.8A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.3c0 5.4-7.5 9.8-7.5 9.8z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M20 12H4.5M10 6.5L4.5 12l5.5 5.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.3v.2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20 11.6a8 8 0 0 1-11.7 7.1L4 20l1.3-4.2A8 8 0 1 1 20 11.6z"/><path d="M9.2 8.6c.3 2.7 2.5 4.9 5.2 5.2l.9-1.2-1.6-.9-.8.7a3.6 3.6 0 0 1-2.3-2.3l.7-.8-.9-1.6z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4v.1"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h11v10H3zM14 9.5h3.8l3.2 3.4v3.6h-7"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17.2" cy="17.5" r="1.7"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4.5 11h15v9h-15zM3.5 7.5h17V11h-17zM12 7.5V20"/><path d="M12 7.5C11 4.6 7 4.2 7 6.3c0 1.2 2.5 1.2 5 1.2zm0 0c1-2.9 5-3.3 5-1.2 0 1.2-2.5 1.2-5 1.2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12.5"/><path d="M3 10h18M6.5 15h4"/></symbol>
+  <symbol id="i-diamond" viewBox="0 0 24 24"><path d="M12 3.5l8.5 8.5-8.5 8.5L3.5 12z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.1-5"/><path d="M6.5 3.5v3.8h3.8"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 4.5v15M4 16.5l3 3 3-3M17 19.5v-15M14 7.5l3-3 3 3"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17.5h2"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H4.5v-8h15v8H17"/><path d="M7 14h10v6H7z"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5l1.8 6.7 6.7 1.8-6.7 1.8L12 20.5l-1.8-6.7-6.7-1.8 6.7-1.8z"/></symbol>
+</svg>
+<!--/ICONS-->
+<a class="skip" href="#main" data-en="Skip to the page">تخطَّ إلى الصفحة</a>
+
+<!-- ================= HEADER (phase 3), see-through over the rug ================= -->
+<div class="top" data-season-ceiling>
+  <header class="q-header is-on-dark" id="hdr">
+    <div class="q-header__start">
+      <button class="q-icon-btn q-menu-btn" type="button" aria-label="القائمة" data-en-label="Menu" data-open="menu"><svg class="q-ico"><use href="#i-menu"/></svg></button>
+      <nav aria-label="الأقسام" data-en-label="Sections">
+        <a href="./#collections" data-en="Collections">المجموعات</a><a href="./#box" data-en="The box">العلبة</a><a href="collection.html" data-en="Pieces">القطع</a><a href="./#story" data-en="Our story">قصتنا</a>
+      </nav>
+    </div>
+    <a class="q-header__logo" href="./" aria-label="قلادة، الرئيسية" data-en-label="Qilada, home">
+      <img class="logo-light" src="logo/svg/qilada-lockup-horizontal-notag-cream.svg" alt="" width="160" height="40">
+      <img class="logo-dark" src="logo/svg/qilada-lockup-horizontal-notag-red.svg" alt="" width="160" height="40">
+    </a>
+    <div class="q-header__end">
+      <div class="q-lang-slot" id="langTop"><div class="q-lang" role="group" aria-label="اللغة" data-en-label="Language">
+        <button type="button" lang="ar" aria-pressed="true" data-lang="ar">ع</button><button type="button" lang="en" aria-pressed="false" data-lang="en">EN</button><i aria-hidden="true"></i>
+      </div></div>
+      <button class="q-icon-btn" type="button" aria-label="المفضلة" data-en-label="Wishlist" data-open="wishD" id="wishBtn"><svg class="q-ico"><use href="#i-heart"/></svg><span class="q-count" id="wishCount"></span></button>
+      <button class="q-icon-btn" type="button" aria-label="السلة" data-en-label="Bag" data-open="bag" id="bagBtn"><svg class="q-ico"><use href="#i-bag"/></svg><span class="q-count" id="bagCount"></span></button>
+    </div>
+  </header>
+</div>
+
+<main id="main">
+  <!-- ================= 1. THE PIECE: its pictures, then everything about it (beige) ================= -->
+  <section class="pmain" id="piece" aria-labelledby="p-title">
+    <div class="ptop">
+      <a class="q-back" href="collection.html" id="pBack" data-back><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-arrow"/></svg><span data-en="Back">رجوع</span></a>
+      <nav class="crumbs crumbs--ink" aria-label="أنت هنا" data-en-label="You are here">
+        <ol>
+          <li><a href="./" data-en="Home">الرئيسية</a></li>
+          <li><a href="collection.html" id="pCrumbCat"></a></li>
+          <li aria-current="page" id="pCrumbHere"></li>
+        </ol>
+      </nav>
+    </div>
+
+    <div class="pwrap">
+      <!-- the pictures: swipe on a phone, one under the other on a laptop -->
+      <div class="pgal" aria-label="صور القطعة" data-en-label="Pictures of the piece" role="group">
+        <div class="pgal__track" id="pTrack" tabindex="0"></div>
+        <div class="pgal__dots" id="pDots" aria-hidden="true"></div>
+      </div>
+
+      <div class="pinfo">
+        <p class="pinfo__note" id="pNote" hidden></p>
+        <h1 class="pinfo__t" id="p-title"></h1>
+        <p class="pinfo__meta" id="pMeta"></p>
+
+        <div class="pprice">
+          <span class="pprice__l" data-en="Price">السعر</span>
+          <p class="pprice__v" id="pPrice"></p>
+          <p class="pprice__free"><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-truck"/></svg><span data-en="+ Free delivery to every governorate">+ توصيل مجاني لكل المحافظات</span></p>
+        </div>
+
+        <h2 class="pinfo__h" data-en="The price includes">السعر يشمل</h2>
+        <ul class="pinc">
+          <li><svg class="q-ico" aria-hidden="true"><use href="#i-diamond"/></svg><span data-en="925 sterling silver">فضة عيار 925</span></li>
+          <li><svg class="q-ico" aria-hidden="true"><use href="#i-sparkle"/></svg><span data-en="Rhodium plating">طلاء روديوم</span></li>
+          <li><svg class="q-ico" aria-hidden="true"><use href="#i-gift"/></svg><span data-en="A name or a phrase engraved on the box">نقش اسم أو عبارة على العلبة</span><b data-en="Included">مشمول</b></li>
+          <li><svg class="q-ico" aria-hidden="true"><use href="#i-music"/></svg><span data-en="A song of your choice, as a QR code">أغنية QR حسب طلبك</span><b data-en="Included">مشمول</b></li>
+          <li><svg class="q-ico" aria-hidden="true"><use href="#i-truck"/></svg><span data-en="Delivery to every governorate">توصيل لكل المحافظات</span><b data-en="Free">مجاني</b></li>
+        </ul>
+
+        <div class="pfield">
+          <label for="pEngrave"><span data-en="Engraving on the box (a name or a phrase)">النقش على العلبة (اسم أو عبارة)</span><small id="pEngraveN" aria-live="polite">0/20</small></label>
+          <input id="pEngrave" maxlength="20" autocomplete="off" spellcheck="false" enterkeyhint="next" placeholder="مثلاً: زينب، أو: عمري" data-en-placeholder="e.g. Zainab, or: my love">
+        </div>
+        <div class="pfield">
+          <label for="pSong"><span data-en="The song (its name or its link)">الأغنية (اسمها أو رابطها)</span><small data-en="Optional">اختياري</small></label>
+          <input id="pSong" maxlength="160" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="مثلاً: يا ريت لكاظم الساهر" data-en-placeholder="e.g. a song title, or a YouTube link">
+        </div>
+
+        <div class="pactions">
+          <a class="q-btn pactions__order" href="#order"><span data-en="Order now">اطلب هسه</span></a>
+          <button class="q-btn q-btn--ghost" type="button" id="pAdd"><span data-en="Add to bag">أضف للسلة</span></button>
+          <button class="q-icon-btn q-wish pactions__wish" type="button" id="pWish" aria-label="احفظ بالمفضلة" data-en-label="Save to wishlist"><svg class="q-ico"><use href="#i-heart"/></svg></button>
+        </div>
+        <p class="pinfo__dep"><span data-en="A 10,000 IQD deposit confirms the order; the rest is paid on delivery.">عربون 10,000 د.ع يثبّت الطلب، والباقي تدفعه عند الاستلام.</span> <a href="#deposit" data-en="How do I pay it?">شلون أحوّله؟</a></p>
+
+        <dl class="pdet">
+          <div><dt data-en="Metal">الخامة</dt><dd data-en="925 sterling silver">فضة عيار 925</dd></div>
+          <div><dt data-en="Finish">الطلاء</dt><dd data-en="Rhodium">روديوم</dd></div>
+          <div><dt data-en="Details">التفاصيل</dt><dd id="pDetail"></dd></div>
+          <div><dt data-en="Comes in">يوصلك ويا</dt><dd data-en="Its box, a bag and a card">علبته، وكيس، وكارت</dd></div>
+          <div><dt data-en="Ready in">يجهز خلال</dt><dd data-en="One or two days after the deposit">يوم أو يومين بعد العربون</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. THE ORDER: the details we need, the deposit, then the invoice (red band, cream paper) ================= -->
+  <section class="sec sec--red porder" id="order" aria-labelledby="t-order">
+    <header class="sec__head">
+      <h2 class="sec__t" id="t-order" data-en="Your order details">معلومات الطلب</h2>
+      <p class="sec__sub" data-en="Fill them in once; we send you the invoice and confirm on WhatsApp.">املاها مرة وحدة، ونطلعلك الفاتورة ونأكد ويّاك بالواتساب.</p>
+    </header>
+
+    <form class="pform" id="pForm" novalidate>
+      <div class="pform__main">
+        <fieldset class="pset">
+          <legend data-en="Who receives it">المستلم</legend>
+          <div class="pfield"><label for="oName" data-en="Name">الاسم</label>
+            <input id="oName" name="name" required minlength="2" maxlength="60" autocomplete="name" enterkeyhint="next"><p class="pfield__err" id="oName-e"></p></div>
+          <div class="pfield"><label for="oPhone" data-en="Phone number">رقم الهاتف</label>
+            <input id="oPhone" name="phone" required inputmode="tel" maxlength="16" autocomplete="tel" enterkeyhint="next" placeholder="07xx xxx xxxx" dir="ltr"><p class="pfield__err" id="oPhone-e"></p></div>
+          <div class="pfield"><label for="oGov" data-en="Governorate">المحافظة</label>
+            <select id="oGov" name="gov" required autocomplete="address-level1">
+              <option value="" data-en="Choose the governorate">اختار المحافظة</option>
+              <option value="بغداد" data-en="Baghdad">بغداد</option>
+              <option value="البصرة" data-en="Basra">البصرة</option>
+              <option value="نينوى" data-en="Nineveh">نينوى</option>
+              <option value="أربيل" data-en="Erbil">أربيل</option>
+              <option value="السليمانية" data-en="Sulaymaniyah">السليمانية</option>
+              <option value="دهوك" data-en="Duhok">دهوك</option>
+              <option value="حلبجة" data-en="Halabja">حلبجة</option>
+              <option value="كركوك" data-en="Kirkuk">كركوك</option>
+              <option value="الأنبار" data-en="Anbar">الأنبار</option>
+              <option value="ديالى" data-en="Diyala">ديالى</option>
+              <option value="صلاح الدين" data-en="Salahuddin">صلاح الدين</option>
+              <option value="بابل" data-en="Babylon">بابل</option>
+              <option value="كربلاء" data-en="Karbala">كربلاء</option>
+              <option value="النجف" data-en="Najaf">النجف</option>
+              <option value="واسط" data-en="Wasit">واسط</option>
+              <option value="الديوانية" data-en="Diwaniyah">الديوانية</option>
+              <option value="ميسان" data-en="Maysan">ميسان</option>
+              <option value="ذي قار" data-en="Dhi Qar">ذي قار</option>
+              <option value="المثنى" data-en="Muthanna">المثنى</option>
+            </select><p class="pfield__err" id="oGov-e"></p></div>
+          <div class="pfield"><label for="oAddr" data-en="Address (area, street, house)">العنوان (المنطقة، الشارع، البيت)</label>
+            <input id="oAddr" name="addr" required minlength="3" maxlength="120" autocomplete="street-address" enterkeyhint="next"><p class="pfield__err" id="oAddr-e"></p></div>
+          <div class="pfield"><label for="oNear" data-en="Nearest landmark">أقرب نقطة دالة</label>
+            <input id="oNear" name="near" required minlength="2" maxlength="80" enterkeyhint="next" placeholder="مثلاً: قرب جامع ... أو مدرسة ..." data-en-placeholder="e.g. next to a mosque, a school, a shop"><p class="pfield__err" id="oNear-e"></p></div>
+        </fieldset>
+
+        <fieldset class="pset">
+          <legend data-en="Your touch">لمستك</legend>
+          <div class="pfield"><label for="oEngrave" data-en="Engrave the name">النقش باسم</label>
+            <input id="oEngrave" name="engrave" maxlength="20" autocomplete="off" spellcheck="false" enterkeyhint="next"></div>
+          <div class="pfield"><label for="oSong"><span data-en="The song">الأغنية</span><small data-en="Optional">اختياري</small></label>
+            <input id="oSong" name="song" maxlength="160" autocomplete="off" spellcheck="false" enterkeyhint="next"></div>
+        </fieldset>
+
+        <fieldset class="pset" id="deposit">
+          <legend data-en="Paying the deposit">تحويل العربون</legend>
+          <div class="pwhy">
+            <p data-en="Because the piece is engraved in your name, we need a 10,000 IQD deposit before we start: once engraved, we cannot sell it to anyone else.">بما إن القطعة تنسوى وتنقش باسمكم، نحتاج عربون <b>10,000 د.ع</b> قبل ما نبدي بالشغل، لأن بعد النقش ما نكدر نبيعها لشخص ثاني.</p>
+            <p data-en="As soon as the deposit arrives, we confirm your order and start right away.">أول ما يوصل العربون، نثبّت طلبكم ونبدي بالتنفيذ مباشرة.</p>
+          </div>
+          <p class="pset__q" id="payQ" data-en="How will you send the deposit?">شلون راح تحوّل العربون؟</p>
+          <div class="pays" role="radiogroup" aria-labelledby="payQ">
+              <label class="pay"><input type="radio" name="pay" value="mastercard" required><span class="pay__box"><svg class="q-ico" aria-hidden="true"><use href="#i-card"/></svg><span data-en="Mastercard">ماستر كارد</span><svg class="q-ico q-ico--s pay__tick" aria-hidden="true"><use href="#i-check"/></svg></span></label>
+              <label class="pay"><input type="radio" name="pay" value="zaincash" required><span class="pay__box"><svg class="q-ico" aria-hidden="true"><use href="#i-phone"/></svg><span data-en="Zain Cash">زين كاش</span><svg class="q-ico q-ico--s pay__tick" aria-hidden="true"><use href="#i-check"/></svg></span></label>
+              <label class="pay"><input type="radio" name="pay" value="asiahawala" required><span class="pay__box"><svg class="q-ico" aria-hidden="true"><use href="#i-phone"/></svg><span data-en="Asia Hawala">آسيا حوالة</span><svg class="q-ico q-ico--s pay__tick" aria-hidden="true"><use href="#i-check"/></svg></span></label>
+              <label class="pay"><input type="radio" name="pay" value="athir" required><span class="pay__box"><svg class="q-ico" aria-hidden="true"><use href="#i-phone"/></svg><span data-en="Athir">أثير</span><svg class="q-ico q-ico--s pay__tick" aria-hidden="true"><use href="#i-check"/></svg></span></label>
+          </div>
+          <p class="pfield__err" id="oPay-e"></p>
+        </fieldset>
+      </div>
+
+      <aside class="psum" aria-labelledby="t-sum">
+        <h3 class="psum__t" id="t-sum" data-en="Your order">طلبك</h3>
+        <div class="psum__item" id="sItem"></div>
+        <dl class="psum__rows" id="sRows"></dl>
+        <button class="q-btn q-btn--block psum__go" type="submit"><span data-en="Complete the order">أتمم الطلب</span></button>
+        <p class="psum__note" data-en="Nothing is charged here: you send the deposit yourself, the way you chose.">ما ننسحب منك أي مبلغ هنا: العربون تحوّله انت بالطريقة اللي اخترتها.</p>
+      </aside>
+    </form>
+
+    <!-- the invoice: built by product.js after "complete the order" -->
+    <div class="pinv" id="pInvoice" hidden tabindex="-1"></div>
+  </section>
+
+  <!-- ================= 3. MORE PIECES (beige) ================= -->
+  <section class="sec sec--beige prel" aria-labelledby="t-rel">
+    <header class="sec__head">
+      <h2 class="sec__t" id="t-rel" data-en="You may also like">ممكن تعجبك</h2>
+      <p class="sec__sub" data-en="Swipe to see more pieces.">اسحب حتى تشوف قطع ثانية.</p>
+    </header>
+    <div class="pieces prel__row" id="pRel"></div>
+  </section>
+</main>
+
+<!-- ================= FOOTER (base.css .ft) ================= -->
+<footer class="q-footer ft">
+  <div class="ft__top">
+    <div class="ft__brand">
+      <p class="ft__promise" data-en="Love, memories, details.">حبّ، ذكريات، تفاصيل.</p>
+      <div class="ft__reach">
+        <a class="q-btn q-btn--on-band" href="https://wa.me/9647749900735" target="_blank" rel="noopener noreferrer"><svg class="q-ico q-ico--s"><use href="#i-whatsapp"/></svg><span data-en="Chat on WhatsApp">تواصل بالواتساب</span></a>
+        <a class="ft__ig" href="https://www.instagram.com/qilada.iq" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام قلادة" data-en-label="Qilada on Instagram"><svg class="q-ico"><use href="#i-instagram"/></svg></a>
+      </div>
+    </div>
+    <div class="ft__info">
+      <div class="ft__col">
+        <h2 class="ft__label" data-en="The deposit">العربون</h2>
+        <p data-en="10,000 IQD before we start the engraving: the piece is made in your name. The rest is paid on delivery.">10,000 د.ع قبل ما نبدي بالنقش، لأن القطعة تنسوى باسمكم. والباقي تدفعه عند الاستلام.</p>
+      </div>
+      <div class="ft__col">
+        <h2 class="ft__label" data-en="Ways to pay the deposit">طرق تحويل العربون</h2>
+        <ul class="ft__pay">
+          <li data-en="Mastercard">ماستر كارد</li><li data-en="Zain Cash">زين كاش</li><li data-en="Asia Hawala">آسيا حوالة</li><li data-en="Athir">أثير</li>
+        </ul>
+      </div>
+      <div class="ft__col">
+        <h2 class="ft__label" data-en="Delivery">التوصيل</h2>
+        <p data-en="Free to every governorate of Iraq, within one or two days.">مجاني لكل محافظات العراق، خلال يوم أو يومين.</p>
+      </div>
+    </div>
+  </div>
+  <div class="q-footer__legal"><span data-en="© 2026 Qilada · Baghdad">© 2026 قلادة · بغداد</span><span data-en="Crafted in 925 silver · Delivered across Iraq">صياغة فضة 925 · توصيل لكل العراق</span></div>
+</footer>
+
+<!-- ================= DRAWERS (phase 3 components) ================= -->
+<dialog class="q-drawer q-drawer--start" id="menu" data-lenis-prevent aria-labelledby="menu-t">
+  <div class="q-drawer__scrim" data-close></div>
+  <div class="q-drawer__panel">
+    <div class="q-drawer__head"><h2 id="menu-t" data-en="Menu">القائمة</h2><button class="q-icon-btn" type="button" aria-label="سد" data-en-label="Close" data-close><svg class="q-ico"><use href="#i-close"/></svg></button></div>
+    <div class="q-drawer__body"><button class="q-menu-search" type="button" data-menu-go="search"><svg class="q-ico"><use href="#i-search"/></svg><span data-en="Search for a piece or a metal">ابحث عن قطعة أو خامة</span><kbd>/</kbd></button><ul class="q-menu-list">
+      <li style="--i:0"><a href="collection.html?c=necklaces"><span data-en="Necklaces">قلادات</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:1"><a href="collection.html?c=rings"><span data-en="Rings">خواتم</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:2"><a href="collection.html?c=earrings"><span data-en="Earrings">أقراط</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:3"><a href="collection.html?c=bracelets"><span data-en="Bracelets">أساور</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:4"><a href="./#box"><span data-en="Their name on the box">اسم من تحب على العلبة</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:5"><a href="./#story"><span data-en="Our story">قصتنا</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:6"><button type="button" data-menu-go="wishD"><span data-en="Wishlist">المفضلة</span><span class="q-menu-n" id="wishMenuN"></span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></button></li>
+    </ul></div>
+    <div class="q-drawer__foot"><div class="q-lang-slot" id="langMenu"></div>
+      <button class="q-link snow-toggle" type="button" data-season-toggle data-on-text="أطفئ الثلج" data-off-text="شغّل الثلج"><svg class="q-ico q-ico--s"><use href="#i-diamond"/></svg><span data-season-label>أطفئ الثلج</span></button>
+      <a class="q-link" href="https://wa.me/9647749900735" target="_blank" rel="noopener noreferrer"><svg class="q-ico q-ico--s"><use href="#i-whatsapp"/></svg><span data-en="WhatsApp 0774 990 0735">واتساب 0774 990 0735</span></a></div>
+  </div>
+</dialog>
+<dialog class="q-drawer q-drawer--end" id="bag" data-lenis-prevent aria-labelledby="bag-t">
+  <div class="q-drawer__scrim" data-close></div>
+  <div class="q-drawer__panel">
+    <div class="q-drawer__head"><h2 id="bag-t"><span data-en="Your bag">سلتك</span> <span class="q-price" id="bagN"></span></h2><button class="q-icon-btn" type="button" aria-label="سد" data-en-label="Close" data-close><svg class="q-ico"><use href="#i-close"/></svg></button></div>
+    <div class="q-drawer__body" id="bagBody"></div>
+    <div class="q-drawer__foot" id="bagFoot"></div>
+  </div>
+</dialog>
+<dialog class="q-drawer q-drawer--end" id="wishD" data-lenis-prevent aria-labelledby="wish-t">
+  <div class="q-drawer__scrim" data-close></div>
+  <div class="q-drawer__panel">
+    <div class="q-drawer__head"><h2 id="wish-t"><span data-en="Wishlist">المفضلة</span> <span class="q-price" id="wishN"></span></h2><button class="q-icon-btn" type="button" aria-label="سد" data-en-label="Close" data-close><svg class="q-ico"><use href="#i-close"/></svg></button></div>
+    <div class="q-drawer__body" id="wishBody"></div>
+  </div>
+</dialog>
+<dialog class="q-drawer q-search" id="search" data-lenis-prevent aria-label="البحث" data-en-label="Search">
+  <div class="q-drawer__scrim" data-close></div>
+  <div class="q-drawer__panel">
+    <div class="q-search__bar">
+      <div class="q-search__field"><svg class="q-ico q-ico--s"><use href="#i-search"/></svg>
+        <input type="search" id="q" autocomplete="off" enterkeyhint="search" aria-label="ابحث عن قطعة" data-en-label="Search for a piece" placeholder="ابحث عن قطعة أو خامة" data-en-placeholder="Search a piece or a metal" aria-controls="qResults"></div>
+      <button class="q-icon-btn" type="button" aria-label="سد" data-en-label="Close" data-close><svg class="q-ico"><use href="#i-close"/></svg></button></div>
+    <div class="q-search__body">
+      <p class="q-search__hint"><span data-en="Try:">جرّب:</span><button type="button" data-q="قلادة" data-en="Necklace">قلادة</button><button type="button" data-q="خاتم" data-en="Ring">خاتم</button><button type="button" data-q="لؤلؤ" data-en="Pearl">لؤلؤ</button><button type="button" data-q="فضة" data-en="Silver">فضة</button><button type="button" data-q="غزال" data-en="Deer">غزال</button></p>
+      <p class="q-search__count" id="qCount" aria-live="polite"></p>
+      <div class="q-search__results" id="qResults"></div>
+    </div>
+  </div>
+</dialog>
+<div class="q-toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="product.js?v=7017acaf"></script>
+<script src="site.js?v=97a2e8e6"></script>
+</body>
+</html>
