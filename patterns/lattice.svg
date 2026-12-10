@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44">
-  <!-- Baghdadi shanasheel: turned-wood lattice, beads on every crossing. Ground from the section (#4E1A29). -->
-  <g stroke="#3A1220" stroke-width="5"><path d="M0 22h44M22 0v44"/></g>
-  <g stroke="#6E2A3D" stroke-width="1.2"><path d="M0 20.5h44M20.5 0v44"/></g>
-  <circle cx="22" cy="22" r="6.5" fill="#3A1220"/><circle cx="22" cy="22" r="6.5" fill="none" stroke="#8C4256" stroke-width="1"/>
-  <circle cx="22" cy="22" r="2.2" fill="#B48A45" fill-opacity=".55"/>
-  <g fill="#3A1220"><ellipse cx="0" cy="22" rx="3.5" ry="4.5"/><ellipse cx="44" cy="22" rx="3.5" ry="4.5"/><ellipse cx="22" cy="0" rx="4.5" ry="3.5"/><ellipse cx="22" cy="44" rx="4.5" ry="3.5"/></g>
-  <path d="M8 8l6 6M36 8l-6 6M8 36l6-6M36 36l-6-6" stroke="#5C2233" stroke-width="2.4" stroke-linecap="round"/>
-</svg>

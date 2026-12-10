@@ -102,6 +102,11 @@ window.qiladaPage = (Q) => {
   /* ================= 4. PIECES ================= */
   $("#pieceGrid").append(...["deer", "sun", "infinity", "ring", "bird", "butterfly"].map((k) => Q.card(Q.PRODUCTS.find((p) => p.k === k))));
 
+  /* the winter snow: loaded last, once the page is up and the phone is idle, so it never slows the first view */
+  const bootSnow = () => { const L = window.qiladaLater; if (!L || reduce.matches) return;
+    L.later(() => L.loadScript("seasons/seasons.js").then(() => L.loadScript("seasons/winter.js")).then(() => document.querySelectorAll("[data-season-toggle]").forEach((b) => window.QiladaSeasons?.bindToggle(b))).catch(() => {})); };
+  if (document.readyState === "complete") setTimeout(bootSnow, 1500); else addEventListener("load", () => setTimeout(bootSnow, 1500));
+
   /* the snow switch in the menu speaks both languages */
   const snow = $(".snow-toggle");
   if (snow) {

@@ -4,28 +4,133 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>قلادة — حبّ، ذكريات، تفاصيل</title>
+<link rel="stylesheet" href="site.a2457762.css">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="قلادة دار مجوهرات عراقية: قطع من الفضة تُنقش بالاسم، وتوصل بعلبة هدية لكل محافظات العراق.">
 <meta name="theme-color" content="#5E0105">
 <link rel="icon" href="logo/svg/favicon.svg" type="image/svg+xml">
-<script>try{if(!localStorage.getItem('q-sig-seen'))document.documentElement.classList.add('q-sig-on')}catch(e){}</script>
 <link rel="preload" href="fonts/ohoud-mob-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ohoud-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/najwa-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/home/hero.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.28/dist/lenis.css" integrity="sha384-gvLq/iOMNnPchdosgVym5huSVkKipHCQaqSw2Eg0V52Mzmlf169ZOsXcNc2cNu8x" crossorigin="anonymous">
-<link rel="stylesheet" href="tokens.css?v=c933d72e">
-<link rel="stylesheet" href="components.css?v=b0750267">
-<link rel="stylesheet" href="signature/signature.css?v=27d76dd6">
-<link rel="stylesheet" href="home.css?v=d8b44551">
-<script src="motion.js?v=e3918195"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.28/dist/lenis.min.js" integrity="sha384-dfVjORqODkxAh3ECkcX+hquq/NhHWpbxW8/WemeXIqtUT5p2BSI9GAWWSUbTpJ3m" crossorigin="anonymous" defer></script>
-<script src="signature/signature.js?v=9430265a" defer></script>
-<script src="seasons/seasons.js?v=153432b0" defer></script>
-<script src="seasons/winter.js?v=104bacff" defer></script>
+<link rel="preload" as="image" href="img/home/hero-sm.webp" imagesrcset="img/home/hero-sm.webp 640w, img/home/hero.webp 1100w" imagesizes="(min-width: 1000px) 24rem, 82vw" fetchpriority="high">
+<script>/* ============================================================
+   QILADA — motion (phase 3)
+   One small layer for every page: scroll reveals, replay, and a tempo switch for review.
+   Load it in <head> WITHOUT defer, after tokens.css:  <script src="motion.js"><\/script>
+   It marks <html class="q-motion"> at once, so content is only hidden when this script runs.
+
+   Markup:
+     data-reveal="rise"     the element rises 28px and fades in
+     data-reveal="lines"    a heading or statement rises line by line out of a mask
+     data-reveal="curtain"  a picture opens from the bottom like a curtain and settles from a slight zoom
+     data-reveal="draw"     the ◇ divider: the two lines draw out from the diamond
+     data-reveal="stagger"  the children arrive one after another (lists, product grids)
+     data-reveal="fade"     opacity only
+     data-reveal-delay="150"  extra delay in ms (choreography inside a section: heading → text → picture)
+
+   API:  QiladaMotion.replay(el)   QiladaMotion.replayAll(scope)   QiladaMotion.setTempo(4)   QiladaMotion.reveal(el)
+   Only transform, opacity, clip-path and filter move. Reduced motion: fades only, no travel.
+   ============================================================ */
+(() => {
+  const root = document.documentElement;
+  root.classList.add("q-motion");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const E = { expo: "cubic-bezier(0.16, 1, 0.3, 1)", out: "cubic-bezier(0.23, 1, 0.32, 1)", inout: "cubic-bezier(0.77, 0, 0.175, 1)" };
+  const D = { reveal: 900, line: 1000, open: 1400, item: 80, lineStep: 110 };
+  let tempo = 1;
+  const t = (ms) => ms * tempo;
+  const rise = () => (reduce.matches ? 0 : 28);
+
+  const run = new WeakMap();   // el -> its animations, so replay can cancel them
+  const keep = (el, a) => { (run.get(el) || run.set(el, []).get(el)).push(a); return a; };
+  const go = (el, node, frames, opts) => keep(el, node.animate(frames, { fill: "backwards", ...opts }));
+
+  /* split a heading into lines (by words, so Arabic shaping is never broken), animate, then put the text back */
+  function splitLines(el) {
+    if (el.dataset.qOriginal == null) el.dataset.qOriginal = el.innerHTML;
+    // text only, built with DOM nodes (never innerHTML from text): a heading from the CMS can carry no markup in here
+    const words = el.textContent.trim().split(/\s+/);
+    const span = (cls, text) => { const s = document.createElement("span"); s.className = cls; if (text != null) s.textContent = text; return s; };
+    el.replaceChildren(...words.flatMap((w, i) => (i ? [" ", span("q-w", w)] : [span("q-w", w)])));
+    const lines = [];
+    let top = null;
+    el.querySelectorAll(".q-w").forEach((w) => {
+      if (top === null || Math.abs(w.offsetTop - top) > 4) { lines.push([]); top = w.offsetTop; }
+      lines[lines.length - 1].push(w.textContent);
+    });
+    const inner = lines.map((l) => span("q-line-in", l.join(" ")));
+    el.replaceChildren(...inner.flatMap((n, i) => { const o = span("q-line"); o.append(n); return i ? [" ", o] : [o]; }));
+    return inner;
+  }
+  function restore(el) { if (el.dataset.qOriginal != null) { el.innerHTML = el.dataset.qOriginal; delete el.dataset.qOriginal; } }
+
+  const recipes = {
+    rise(el, d) {
+      go(el, el, [{ opacity: 0, transform: `translateY(${rise()}px)` }, { opacity: 1, transform: "none" }], { duration: t(D.reveal), delay: t(d), easing: E.expo });
+    },
+    fade(el, d) {
+      go(el, el, [{ opacity: 0 }, { opacity: 1 }], { duration: t(D.reveal * 0.8), delay: t(d), easing: E.out });
+    },
+    lines(el, d) {
+      if (reduce.matches) return recipes.fade(el, d);
+      const parts = splitLines(el);
+      const anims = parts.map((p, i) => go(el, p, [{ transform: "translateY(110%)", opacity: 0 }, { transform: "none", opacity: 1, offset: 1 }],
+        { duration: t(D.line), delay: t(d + i * D.lineStep), easing: E.expo }));
+      Promise.all(anims.map((a) => a.finished)).then(() => restore(el), () => {});
+    },
+    curtain(el, d) {
+      if (reduce.matches) return recipes.fade(el, d);
+      go(el, el, [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)" }], { duration: t(D.open), delay: t(d), easing: E.inout });
+      const img = el.querySelector("img, video");
+      if (img) go(el, img, [{ transform: "scale(1.18)" }, { transform: "scale(1)" }], { duration: t(D.open + 500), delay: t(d), easing: E.expo });
+    },
+    draw(el, d) {
+      if (reduce.matches) return recipes.fade(el, d);
+      const s = getComputedStyle(el).direction === "rtl" ? -1 : 1;
+      const dia = el.querySelector("span");
+      if (dia) go(el, dia, [{ transform: "rotate(-135deg) scale(.4)", opacity: 0 }, { transform: "rotate(45deg) scale(1)", opacity: 1 }], { duration: t(D.reveal), delay: t(d), easing: E.expo });
+      ["::before", "::after"].forEach((pe, i) => {
+        try {
+          // each line grows outward from the diamond
+          const origin = (i === 0) === (s === 1) ? "right" : "left";
+          keep(el, el.animate([{ transform: "scaleX(0)", transformOrigin: origin }, { transform: "scaleX(1)", transformOrigin: origin }],
+            { duration: t(D.reveal), delay: t(d + 250), easing: E.expo, fill: "backwards", pseudoElement: pe }));
+        } catch (e) {}
+      });
+    },
+    stagger(el, d) {
+      [...el.children].forEach((c, i) => go(el, c, [{ opacity: 0, transform: `translateY(${rise()}px)` }, { opacity: 1, transform: "none" }],
+        { duration: t(D.reveal), delay: t(d + i * D.item), easing: E.expo }));
+    },
+  };
+
+  function reveal(el) {
+    const kind = el.dataset.reveal || "rise";
+    const d = +(el.dataset.revealDelay || 0);
+    el.classList.add("q-in");
+    (recipes[kind] || recipes.rise)(el, d);
+  }
+  function cancel(el) { (run.get(el) || []).forEach((a) => a.cancel()); run.set(el, []); restore(el); }
+  function replay(el) { cancel(el); el.classList.remove("q-in"); void el.offsetWidth; reveal(el); }
+  function replayAll(scope = document) { scope.querySelectorAll("[data-reveal]").forEach(replay); }
+
+  function setTempo(n) {
+    tempo = n;
+    root.style.setProperty("--q-tempo", n);
+    document.getAnimations().forEach((a) => { a.playbackRate = 1 / n; });
+    document.dispatchEvent(new CustomEvent("qilada:tempo", { detail: { tempo: n } }));
+  }
+
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); reveal(e.target); } }),
+    { rootMargin: "0px 0px -10% 0px" });
+  function watch(scope = document) { scope.querySelectorAll("[data-reveal]:not(.q-in)").forEach((n) => io.observe(n)); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => watch()); else watch();
+
+  window.QiladaMotion = { reveal, replay, replayAll, setTempo, watch, get tempo() { return tempo; } };
+})();
+</script>
 </head>
 <body id="top" data-title-en="Qilada — Love, memories, details" data-order-url="board/#fields">
-<div class="q-sig" aria-hidden="true" hidden></div>
 <!--ICONS-->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></symbol>
@@ -91,7 +196,7 @@
         <p class="hero__tagline" data-reveal="rise" data-reveal-delay="150" data-hero data-en="Love, memories, details.">حبّ، ذكريات، تفاصيل.</p>
       </div>
       <figure class="hero__photo" data-reveal="curtain" data-reveal-delay="200" data-hero>
-        <div class="frame-photo" data-depth="0.02"><img src="img/home/hero.webp" alt="يد تحمل كيس قلادة الكريمي وعليه شعار البجعة" data-en-alt="A hand holding Qilada's cream bag with the swan mark" width="1100" height="1375" fetchpriority="high"></div>
+        <div class="frame-photo" data-depth="0.02"><img src="img/home/hero-sm.webp" srcset="img/home/hero-sm.webp 640w, img/home/hero.webp 1100w" sizes="(min-width: 1000px) 24rem, 82vw" alt="يد تحمل كيس قلادة الكريمي وعليه شعار البجعة" data-en-alt="A hand holding Qilada's cream bag with the swan mark" width="1100" height="1375" fetchpriority="high"></div>
       </figure>
       <div class="hero__copy">
         <p class="hero__p" data-reveal="rise" data-reveal-delay="300" data-hero data-en="We craft our pieces in silver, engrave on them the name of the one you love, and bring them in their box to your door, in every governorate of Iraq.">نصوغ قطعنا من الفضة، وننقش عليها اسم من تحب، ونوصلها بعلبتها لباب بيتك بكل محافظات العراق.</p>
@@ -127,7 +232,7 @@
     </header>
     <div class="boxtry">
       <figure class="boxtry__photo" data-reveal="curtain">
-        <img src="img/home/box.webp" alt="علبة قلادة الكريمية وقلادة اللانهاية على حرير أحمر" data-en-alt="Qilada's cream box and the infinity necklace on red silk" width="1100" height="1375" loading="lazy">
+        <img src="img/home/box-sm.webp" srcset="img/home/box-sm.webp 700w, img/home/box.webp 1100w" sizes="(min-width: 1000px) 32rem, 90vw" alt="علبة قلادة الكريمية وقلادة اللانهاية على حرير أحمر" data-en-alt="Qilada's cream box and the infinity necklace on red silk" width="1100" height="1375" loading="lazy">
         <span class="boxtry__name" id="lidName" aria-hidden="true">زينب</span>
       </figure>
       <div class="boxtry__field" data-reveal="rise" data-reveal-delay="200">
@@ -173,7 +278,7 @@
   <!-- ================= 6. AMMAR'S STORY (beige) ================= -->
   <section class="sec sec--beige" id="story" aria-labelledby="t-story">
     <div class="story">
-      <figure class="story__photo" data-reveal="curtain"><div class="frame-photo"><img src="img/home/story.webp" alt="قلادة القلب على رقبة جدة" data-en-alt="The heart necklace worn by a grandmother" width="1000" height="1250" loading="lazy"></div></figure>
+      <figure class="story__photo" data-reveal="curtain"><div class="frame-photo"><img src="img/home/story-sm.webp" srcset="img/home/story-sm.webp 600w, img/home/story.webp 1000w" sizes="(min-width: 1000px) 22rem, 82vw" decoding="async" alt="قلادة القلب على رقبة جدة" data-en-alt="The heart necklace worn by a grandmother" width="1000" height="1250" loading="lazy"></div></figure>
       <div class="story__text">
         <h2 class="sec__t" id="t-story" data-reveal="lines" data-en="The shape changed, the heart stayed">تغيّر الشكل، وبقي القلب</h2>
         <p data-reveal="rise" data-reveal-delay="150" data-en="Qilada began in a small room, with one pair of hands and a notebook of drawings. Today it is a workshop and a team that reaches all of Iraq. We chose the swan because it chooses its partner and stays true to it for life; and when two swans meet, they draw a heart.">بدأت قلادة من غرفة صغيرة، بيدٍ واحدة ودفتر رسومات. واليوم صارت ورشة وفريق يوصل لكل العراق. اخترنا البجعة رمزاً، لأنها تختار رفيقها وتبقى وفيّة له العمر كله، وحين تتقابل بجعتان ترسمان قلباً.</p>
@@ -251,7 +356,7 @@
 </dialog>
 <div class="q-toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="home.js?v=e5b9ac16"></script>
-<script src="site.js?v=e2241ff9"></script>
+<script src="home.js?v=3e45750a"></script>
+<script src="site.js?v=b797a669"></script>
 </body>
 </html>

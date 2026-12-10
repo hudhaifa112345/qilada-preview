@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <!-- Iraqi kashi tile (shrine-tile blues): quatrefoil and star. Used as a band. -->
-  <rect width="64" height="64" fill="#1F3E6E"/>
-  <path d="M32 6c7 0 10 7 10 12 5 0 12 3 12 10s-7 10-12 10c0 5-3 12-10 12S22 47 22 42c-5 0-12-3-12-10s7-10 12-10c0-5 3-12 10-12z" transform="translate(0 4)" fill="#2F7F86"/>
-  <path d="M32 18l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#F3E3C0"/>
-  <circle cx="32" cy="32" r="3" fill="#B48A45"/>
-  <g fill="#F3E3C0"><circle cx="0" cy="0" r="5"/><circle cx="64" cy="0" r="5"/><circle cx="0" cy="64" r="5"/><circle cx="64" cy="64" r="5"/></g>
-  <g fill="#B48A45"><circle cx="0" cy="0" r="2"/><circle cx="64" cy="0" r="2"/><circle cx="0" cy="64" r="2"/><circle cx="64" cy="64" r="2"/></g>
-</svg>

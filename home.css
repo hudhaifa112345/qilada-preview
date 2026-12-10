@@ -21,6 +21,12 @@ a { color: inherit; }
   --beige: var(--q-cream); --red: var(--q-red); --gold: #B48A45; --gold-soft: #E9CF9F;
 }
 
+/* Lenis (self-hosted in vendor/, loaded after the page): its few rules live here, so no stylesheet from another server blocks the first paint */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: hidden; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-autoToggle { transition-property: overflow; transition-duration: 1ms; transition-behavior: allow-discrete; }
+
 /* ================= header: see-through over the rug, cream after ================= */
 .top { position: fixed; inset-block-start: 0; inset-inline: 0; z-index: var(--q-z-header); }
 .q-header { transition: background-color var(--q-dur-ui) ease, color var(--q-dur-ui) ease, border-color var(--q-dur-ui) ease; }

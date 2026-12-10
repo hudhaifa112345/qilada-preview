@@ -254,11 +254,20 @@
   document.fonts.ready.then(() => { placeMark(); fitNav(); });
 
   /* ---------- smooth scroll ---------- */
+  // Lenis is loaded only after the page is up (and never on touch screens, where it does nothing): the first paint waits for no one
   function startLenis() {
     if (!window.Lenis || reduce.matches || window.qiladaLenis) return;
     window.qiladaLenis = new Lenis({ autoRaf: true, lerp: 0.085, wheelMultiplier: 0.9, anchors: { offset: -80 }, stopInertiaOnNavigate: true });
   }
-  if (document.readyState === "complete") startLenis(); else addEventListener("load", startLenis);
+  const later = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 600));
+  const loadScript = (src) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.async = true; s.onload = ok; s.onerror = no; document.head.append(s); });
+  function bootLenis() {
+    if (window.Lenis) return startLenis();
+    if (reduce.matches || coarse.matches) return;
+    later(() => loadScript(document.body.dataset.lenisSrc || "vendor/lenis.min.js").then(startLenis, () => {}));
+  }
+  if (document.readyState === "complete") bootLenis(); else addEventListener("load", bootLenis);
+  window.qiladaLater = { later, loadScript };
 
   window.Qilada = { PRODUCTS, el, ico, fmt, card, say, openDrawer, closeDrawer, isEn, T, priceNode, syncHearts, setLang, reduce, store };
   // the page builds its own content first (window.qiladaPage, defined before this file), then the language is applied to all of it
