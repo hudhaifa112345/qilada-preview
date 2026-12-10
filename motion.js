@@ -1,0 +1,115 @@
+/* ============================================================
+   QILADA — motion (phase 3)
+   One small layer for every page: scroll reveals, replay, and a tempo switch for review.
+   Load it in <head> WITHOUT defer, after tokens.css:  <script src="motion.js"></script>
+   It marks <html class="q-motion"> at once, so content is only hidden when this script runs.
+
+   Markup:
+     data-reveal="rise"     the element rises 28px and fades in
+     data-reveal="lines"    a heading or statement rises line by line out of a mask
+     data-reveal="curtain"  a picture opens from the bottom like a curtain and settles from a slight zoom
+     data-reveal="draw"     the ◇ divider: the two lines draw out from the diamond
+     data-reveal="stagger"  the children arrive one after another (lists, product grids)
+     data-reveal="fade"     opacity only
+     data-reveal-delay="150"  extra delay in ms (choreography inside a section: heading → text → picture)
+
+   API:  QiladaMotion.replay(el)   QiladaMotion.replayAll(scope)   QiladaMotion.setTempo(4)   QiladaMotion.reveal(el)
+   Only transform, opacity, clip-path and filter move. Reduced motion: fades only, no travel.
+   ============================================================ */
+(() => {
+  const root = document.documentElement;
+  root.classList.add("q-motion");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const E = { expo: "cubic-bezier(0.16, 1, 0.3, 1)", out: "cubic-bezier(0.23, 1, 0.32, 1)", inout: "cubic-bezier(0.77, 0, 0.175, 1)" };
+  const D = { reveal: 900, line: 1000, open: 1400, item: 80, lineStep: 110 };
+  let tempo = 1;
+  const t = (ms) => ms * tempo;
+  const rise = () => (reduce.matches ? 0 : 28);
+
+  const run = new WeakMap();   // el -> its animations, so replay can cancel them
+  const keep = (el, a) => { (run.get(el) || run.set(el, []).get(el)).push(a); return a; };
+  const go = (el, node, frames, opts) => keep(el, node.animate(frames, { fill: "backwards", ...opts }));
+
+  /* split a heading into lines (by words, so Arabic shaping is never broken), animate, then put the text back */
+  function splitLines(el) {
+    if (el.dataset.qOriginal == null) el.dataset.qOriginal = el.innerHTML;
+    // text only, built with DOM nodes (never innerHTML from text): a heading from the CMS can carry no markup in here
+    const words = el.textContent.trim().split(/\s+/);
+    const span = (cls, text) => { const s = document.createElement("span"); s.className = cls; if (text != null) s.textContent = text; return s; };
+    el.replaceChildren(...words.flatMap((w, i) => (i ? [" ", span("q-w", w)] : [span("q-w", w)])));
+    const lines = [];
+    let top = null;
+    el.querySelectorAll(".q-w").forEach((w) => {
+      if (top === null || Math.abs(w.offsetTop - top) > 4) { lines.push([]); top = w.offsetTop; }
+      lines[lines.length - 1].push(w.textContent);
+    });
+    const inner = lines.map((l) => span("q-line-in", l.join(" ")));
+    el.replaceChildren(...inner.flatMap((n, i) => { const o = span("q-line"); o.append(n); return i ? [" ", o] : [o]; }));
+    return inner;
+  }
+  function restore(el) { if (el.dataset.qOriginal != null) { el.innerHTML = el.dataset.qOriginal; delete el.dataset.qOriginal; } }
+
+  const recipes = {
+    rise(el, d) {
+      go(el, el, [{ opacity: 0, transform: `translateY(${rise()}px)` }, { opacity: 1, transform: "none" }], { duration: t(D.reveal), delay: t(d), easing: E.expo });
+    },
+    fade(el, d) {
+      go(el, el, [{ opacity: 0 }, { opacity: 1 }], { duration: t(D.reveal * 0.8), delay: t(d), easing: E.out });
+    },
+    lines(el, d) {
+      if (reduce.matches) return recipes.fade(el, d);
+      const parts = splitLines(el);
+      const anims = parts.map((p, i) => go(el, p, [{ transform: "translateY(110%)", opacity: 0 }, { transform: "none", opacity: 1, offset: 1 }],
+        { duration: t(D.line), delay: t(d + i * D.lineStep), easing: E.expo }));
+      Promise.all(anims.map((a) => a.finished)).then(() => restore(el), () => {});
+    },
+    curtain(el, d) {
+      if (reduce.matches) return recipes.fade(el, d);
+      go(el, el, [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)" }], { duration: t(D.open), delay: t(d), easing: E.inout });
+      const img = el.querySelector("img, video");
+      if (img) go(el, img, [{ transform: "scale(1.18)" }, { transform: "scale(1)" }], { duration: t(D.open + 500), delay: t(d), easing: E.expo });
+    },
+    draw(el, d) {
+      if (reduce.matches) return recipes.fade(el, d);
+      const s = getComputedStyle(el).direction === "rtl" ? -1 : 1;
+      const dia = el.querySelector("span");
+      if (dia) go(el, dia, [{ transform: "rotate(-135deg) scale(.4)", opacity: 0 }, { transform: "rotate(45deg) scale(1)", opacity: 1 }], { duration: t(D.reveal), delay: t(d), easing: E.expo });
+      ["::before", "::after"].forEach((pe, i) => {
+        try {
+          // each line grows outward from the diamond
+          const origin = (i === 0) === (s === 1) ? "right" : "left";
+          keep(el, el.animate([{ transform: "scaleX(0)", transformOrigin: origin }, { transform: "scaleX(1)", transformOrigin: origin }],
+            { duration: t(D.reveal), delay: t(d + 250), easing: E.expo, fill: "backwards", pseudoElement: pe }));
+        } catch (e) {}
+      });
+    },
+    stagger(el, d) {
+      [...el.children].forEach((c, i) => go(el, c, [{ opacity: 0, transform: `translateY(${rise()}px)` }, { opacity: 1, transform: "none" }],
+        { duration: t(D.reveal), delay: t(d + i * D.item), easing: E.expo }));
+    },
+  };
+
+  function reveal(el) {
+    const kind = el.dataset.reveal || "rise";
+    const d = +(el.dataset.revealDelay || 0);
+    el.classList.add("q-in");
+    (recipes[kind] || recipes.rise)(el, d);
+  }
+  function cancel(el) { (run.get(el) || []).forEach((a) => a.cancel()); run.set(el, []); restore(el); }
+  function replay(el) { cancel(el); el.classList.remove("q-in"); void el.offsetWidth; reveal(el); }
+  function replayAll(scope = document) { scope.querySelectorAll("[data-reveal]").forEach(replay); }
+
+  function setTempo(n) {
+    tempo = n;
+    root.style.setProperty("--q-tempo", n);
+    document.getAnimations().forEach((a) => { a.playbackRate = 1 / n; });
+    document.dispatchEvent(new CustomEvent("qilada:tempo", { detail: { tempo: n } }));
+  }
+
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); reveal(e.target); } }),
+    { rootMargin: "0px 0px -10% 0px" });
+  function watch(scope = document) { scope.querySelectorAll("[data-reveal]:not(.q-in)").forEach((n) => io.observe(n)); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => watch()); else watch();
+
+  window.QiladaMotion = { reveal, replay, replayAll, setTempo, watch, get tempo() { return tempo; } };
+})();

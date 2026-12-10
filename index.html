@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قلادة — قطع البناء</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="Components board for the Qilada jewelry house: buttons, order form fields, product cards, header with language switch, bag and menu drawers, live product search, icons, writing voice and photo direction. An Arabic right-to-left design system page with replayable motion demos, a stage-curtain image reveal and a slow-motion switch, like a UI kit or style guide.">
+<link rel="icon" href="logo/svg/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ohoud-mob-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ohoud-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/najwa-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.28/dist/lenis.css" integrity="sha384-gvLq/iOMNnPchdosgVym5huSVkKipHCQaqSw2Eg0V52Mzmlf169ZOsXcNc2cNu8x" crossorigin="anonymous">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<script src="motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.28/dist/lenis.min.js" integrity="sha384-dfVjORqODkxAh3ECkcX+hquq/NhHWpbxW8/WemeXIqtUT5p2BSI9GAWWSUbTpJ3m" crossorigin="anonymous" defer></script>
+<style>
+  * { box-sizing: border-box; min-inline-size: 0; }
+  html, body { overflow-x: clip; max-inline-size: 100%; overscroll-behavior-x: none; }
+  html { scroll-padding-top: calc(var(--q-header-h) + 1rem); }
+  body { margin: 0; touch-action: pan-y pinch-zoom; }
+  img { max-inline-size: 100%; }
+  a { color: var(--q-accent); text-underline-offset: .3em; text-decoration-thickness: 1px; }
+
+  .top { position: fixed; inset-block-start: 0; inset-inline: 0; z-index: var(--q-z-header); }
+  .frame { position: fixed; inset: calc(var(--q-header-h) + var(--q-frame-inset)) var(--q-frame-inset) var(--q-frame-inset); border: var(--q-hairline) solid var(--q-line); pointer-events: none; z-index: var(--q-z-frame); }
+  .wrap { inline-size: min(100% - 2 * (var(--q-gutter) + var(--q-frame-inset)), 76rem); margin-inline: auto; }
+
+  section { padding-block: var(--q-section); scroll-margin-top: var(--q-header-h); }
+  section + section { border-block-start: var(--q-hairline) solid var(--q-line-soft); }
+  .head { display: grid; justify-items: center; gap: var(--q-space-3); text-align: center; margin-block-end: var(--q-space-7); }
+  .head h2 { margin: 0; }
+  .head .en { font: 400 var(--q-text-eyebrow)/1 var(--q-font-display-en); letter-spacing: var(--q-tracking-eyebrow); text-transform: uppercase; color: var(--q-text-muted); margin-inline-end: calc(-1 * var(--q-tracking-eyebrow)); }
+  .lede { max-inline-size: var(--q-measure); margin: var(--q-space-2) auto 0; text-align: center; color: var(--q-text-muted); text-wrap: balance; font-size: 1.125rem; }
+  .sub { margin: var(--q-space-7) 0 var(--q-space-4); font: var(--q-text-h3)/1.4 var(--q-font-ui); color: var(--q-heading); font-weight: 400; }
+  .note { color: var(--q-text-muted); font-size: var(--q-text-small); margin: 0; }
+
+  /* ---------- cover ---------- */
+  .cover { display: grid; grid-template-columns: 1.05fr .95fr; gap: var(--q-space-7); align-items: center; min-block-size: 100svh; padding-block: calc(var(--q-header-h) + var(--q-space-7)) var(--q-section); }
+  .cover h1 { margin: 0 0 var(--q-space-4); }
+  .cover p { margin: 0; max-inline-size: 30rem; font-size: 1.1875rem; }
+  .cover .actions { margin-block-start: var(--q-space-6); }
+  .cover figure { margin: 0; aspect-ratio: 4 / 5; overflow: clip; max-block-size: 78svh; justify-self: end; inline-size: 100%; }
+  .cover figure img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
+  .cover .q-divider { justify-content: start; margin-block: 0 var(--q-space-5); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--q-space-2); align-items: center; }
+
+  /* ---------- motion lab ---------- */
+  .lab { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--q-space-5) var(--q-space-5); }
+  .exp { display: grid; grid-template-rows: auto auto; gap: var(--q-space-3); }
+  .exp__stage { position: relative; block-size: clamp(17rem, 14rem + 8vw, 22rem); background: var(--q-paper); overflow: clip; display: grid; place-items: center; padding: var(--q-space-5); }
+  .exp__stage.red { background: var(--q-band); color: var(--q-on-band); }
+  .exp__bar { display: flex; align-items: start; justify-content: space-between; gap: var(--q-space-3); }
+  .exp__bar h3 { margin: 0; font: 1.0625rem/1.5 var(--q-font-ui); color: var(--q-text); font-weight: 400; }
+  .exp__bar p { margin: .15rem 0 0; color: var(--q-text-muted); font-size: var(--q-text-small); line-height: 1.6; }
+  .exp__bar time { font: .75rem/1.4 var(--q-font-display-en); letter-spacing: .04em; color: var(--q-accent); direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+  .replay { flex: none; display: inline-flex; align-items: center; gap: .4rem; min-block-size: 2.75rem; padding: 0 .9rem; border: var(--q-hairline) solid var(--q-line); background: transparent; color: var(--q-accent); cursor: pointer;
+    font: var(--q-text-small)/1 var(--q-font-ui); transition: background-color var(--q-dur-hover) ease, transform var(--q-dur-press) var(--q-ease-out); }
+  .replay:active { transform: scale(.96); }
+  @media (hover: hover) and (pointer: fine) { .replay:hover { background: color-mix(in srgb, var(--q-accent) 7%, transparent); } }
+  .replay .q-ico { transition: transform calc(600ms * var(--q-tempo)) var(--q-ease-expo); }
+  .replay:active .q-ico, .replay.spin .q-ico { transform: rotate(-360deg); }
+
+  .s-lines { margin: 0; text-align: center; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); max-inline-size: 15ch; }
+  .s-curtain { inline-size: min(70%, 15rem); aspect-ratio: 4 / 5; overflow: clip; }
+  .s-curtain img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
+  .s-draw .q-divider { --s: 2; }
+  .s-draw .q-divider::before, .s-draw .q-divider::after { inline-size: 7rem; }
+  .s-draw .q-divider > span { inline-size: .7rem; block-size: .7rem; }
+  .s-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; inline-size: 100%; max-inline-size: 30rem; }
+  .s-grid > div { aspect-ratio: 4 / 5; background: var(--q-bg); display: grid; place-items: center; }
+  .s-grid img { inline-size: 82%; mix-blend-mode: multiply; }
+  .s-card { inline-size: min(62%, 13rem); }
+  .q-btn.is-hover { color: var(--_wipe-fg); }
+  .q-btn.is-hover::before { clip-path: inset(0 0 0 0); }
+  .q-card.is-hover .is-worn { opacity: 1; transform: scale(1); }
+  .q-card.is-hover .is-pack { transform: scale(.96); }
+  .s-press { display: grid; gap: var(--q-space-3); justify-items: center; }
+
+  /* easing tracks: a diamond runs each curve on a loop */
+  .curves { display: grid; gap: 0; margin-block-start: var(--q-space-7); border-block-start: var(--q-hairline) solid var(--q-line-soft); }
+  .curve { display: grid; grid-template-columns: 13rem 1fr 9rem; gap: var(--q-space-4); align-items: center; padding-block: var(--q-space-4); border-block-end: var(--q-hairline) solid var(--q-line-soft); }
+  .curve b { font: 400 1rem/1.4 var(--q-font-ui); display: block; }
+  .curve small { color: var(--q-text-muted); font-size: var(--q-text-small); }
+  .curve code { font: .75rem/1.5 var(--q-font-display-en); color: var(--q-text-muted); direction: ltr; unicode-bidi: isolate; text-align: end; }
+  .track { position: relative; block-size: 1.5rem; }
+  .track::before { content: ""; position: absolute; inset-inline: 0; inset-block-start: 50%; block-size: 1px; background: var(--q-line); }
+  .track i { position: absolute; inset-block-start: 50%; inset-inline-start: 0; inline-size: .8rem; block-size: .8rem; margin-block-start: -.4rem; border: 1px solid var(--q-accent); background: var(--q-bg);
+    transform: rotate(45deg); }
+  .track i { animation: q-run calc(var(--d) * var(--q-tempo)) var(--e) infinite alternate; }
+  @keyframes q-run { from { inset-inline-start: 0; } to { inset-inline-start: calc(100% - .8rem); } }
+  @media (prefers-reduced-motion: reduce) { .track i { animation: none; } }
+
+  /* ---------- buttons ---------- */
+  .specimen { display: grid; grid-template-columns: 11rem 1fr; border-block-start: var(--q-hairline) solid var(--q-line-soft); }
+  .specimen > dt, .specimen > dd { margin: 0; padding-block: var(--q-space-5); border-block-end: var(--q-hairline) solid var(--q-line-soft); }
+  .specimen > dt { font: var(--q-text-ui)/1.5 var(--q-font-ui); color: var(--q-text-muted); padding-inline-end: var(--q-space-4); }
+  .specimen > dd { display: flex; flex-wrap: wrap; gap: var(--q-space-3); align-items: center; }
+  .band-strip { background: var(--q-band); padding: var(--q-space-5); display: flex; flex-wrap: wrap; gap: var(--q-space-3); align-items: center; inline-size: 100%; color: var(--q-on-band); }
+  .band-strip .q-btn--ghost { --_fg: var(--q-on-band); --_bd: var(--q-on-band); --_wipe: var(--q-on-band); --_wipe-fg: var(--q-band); }
+
+  /* ---------- fields ---------- */
+  .form-duo { display: grid; grid-template-columns: 1.2fr .8fr; gap: var(--q-space-7); align-items: start; }
+  .order { display: grid; gap: var(--q-space-4); padding: var(--q-space-6); background: var(--q-paper); }
+  .order .q-input, .order .q-select, .order .q-textarea, .order .q-stepper, .order .q-phone > span { background: var(--q-bg); }
+  .order h3 { margin: 0; font: var(--q-text-h2)/1.35 var(--q-font-display); color: var(--q-heading); font-weight: 400; }
+  .order .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--q-space-4); }
+  .order .sum { display: grid; gap: .4rem; padding-block: var(--q-space-3); border-block: var(--q-hairline) solid var(--q-line-soft); }
+  .order { gap: var(--q-space-6); }
+  .order .q-fieldset + .q-fieldset { padding-block-start: var(--q-space-5); border-block-start: var(--q-hairline) solid var(--q-line-soft); }
+  .order .two { align-items: start; gap: var(--q-space-4); }
+  .order .sum { gap: .55rem; padding-block: var(--q-space-4); }
+  .search-cta { display: flex; align-items: center; gap: 1rem; inline-size: min(100%, 36rem); margin-inline: auto; min-block-size: 3.25rem; padding: 0 1.1rem;
+    border: var(--q-hairline) solid var(--q-line); background: var(--q-paper); color: var(--q-text-muted); cursor: text; text-align: start;
+    font: 1rem/1.3 var(--q-font-ui); transition: border-color var(--q-dur-hover) ease, transform var(--q-dur-press) var(--q-ease-out); }
+  .search-cta > span { flex: 1; }
+  .search-cta .q-ico { color: var(--q-accent); inline-size: 1.2rem; block-size: 1.2rem; }
+  .search-cta kbd { font: .75rem/1 var(--q-font-display-en); padding: .35rem .55rem; border: var(--q-hairline) solid var(--q-line); color: var(--q-text-muted); }
+  @media (hover: hover) and (pointer: fine) { .search-cta:hover { border-color: var(--q-accent); } }
+  .search-cta:active { transform: scale(.99); }
+  @media (max-width: 760px) { .search-cta kbd { display: none; } }
+  .states { display: grid; gap: var(--q-space-5); }
+  .states .q-field.is-focus .q-input { border-color: var(--q-accent); box-shadow: inset 0 0 0 1px var(--q-accent); }
+
+  /* ---------- cards ---------- */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--q-space-6) var(--q-gutter); }
+  .detail { display: grid; grid-template-columns: 1fr 1fr; gap: var(--q-space-7); margin-block-start: var(--q-space-8); align-items: start; }
+  .detail h3 { margin: 0 0 var(--q-space-3); }
+  .mini { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--q-gutter); }
+
+  /* ---------- header section ---------- */
+  .hdr-demo { border: var(--q-hairline) solid var(--q-line); }
+  .hdr-demo .q-header { position: static; }
+  .hdr-demo .q-header nav { display: flex !important; gap: 1.5rem; }
+  .hdr-demo .hdr-cap { padding: var(--q-space-4); background: var(--q-paper); display: flex; flex-wrap: wrap; gap: var(--q-space-3); justify-content: space-between; align-items: center; border-block-start: var(--q-hairline) solid var(--q-line-soft); }
+
+  /* ---------- icons ---------- */
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); border-block-start: var(--q-hairline) solid var(--q-line-soft); }
+  .icons figure { margin: 0; display: grid; justify-items: center; gap: .6rem; padding: var(--q-space-5) var(--q-space-2); border-block-end: var(--q-hairline) solid var(--q-line-soft); color: var(--q-accent); }
+  .icons .q-ico { inline-size: 1.75rem; block-size: 1.75rem; transition: transform calc(500ms * var(--q-tempo)) var(--q-ease-expo); }
+  @media (hover: hover) and (pointer: fine) { .icons figure:hover .q-ico { transform: scale(1.18); } }
+  .icons figcaption { font: var(--q-text-small)/1.3 var(--q-font-ui); color: var(--q-text-muted); text-align: center; }
+
+  /* ---------- voice ---------- */
+  .voice { inline-size: 100%; border-collapse: collapse; }
+  .voice th, .voice td { text-align: start; vertical-align: top; padding: var(--q-space-4) var(--q-space-3); border-block-end: var(--q-hairline) solid var(--q-line-soft); }
+  .voice thead th { font: var(--q-text-small)/1.4 var(--q-font-ui); color: var(--q-text-muted); font-weight: 400; }
+  .voice td:first-child { font: var(--q-text-ui)/1.5 var(--q-font-ui); color: var(--q-text-muted); inline-size: 10rem; }
+  .voice .yes { color: var(--q-text); }
+  .voice .no { color: var(--q-text-muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--q-danger) 70%, transparent); }
+  .rules4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--q-space-5); margin-block-end: var(--q-space-7); }
+  .rules4 h3 { margin: 0 0 var(--q-space-2); font: var(--q-text-h3)/1.4 var(--q-font-ui); color: var(--q-heading); font-weight: 400; }
+  .rules4 p { margin: 0; color: var(--q-text-muted); }
+
+  /* ---------- photography ---------- */
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--q-gutter); }
+  .shot { margin: 0; display: grid; gap: var(--q-space-3); align-content: start; }
+  .shot .ph { aspect-ratio: 4 / 5; overflow: clip; background: var(--q-paper); }
+  .shot .ph img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; transition: transform calc(1400ms * var(--q-tempo)) var(--q-ease-expo); }
+  .shot .ph.pack img { object-fit: contain; padding: 10%; mix-blend-mode: multiply; }
+  @media (hover: hover) and (pointer: fine) { .shot:hover .ph img { transform: scale(1.04); } }
+  .shot h3 { margin: 0; font: var(--q-text-h3)/1.4 var(--q-font-ui); color: var(--q-heading); font-weight: 400; }
+  .shot ul { margin: 0; padding-inline-start: 1.1rem; color: var(--q-text-muted); display: grid; gap: .25rem; }
+  .avoid { margin-block-start: var(--q-space-6); padding: var(--q-space-5); background: var(--q-paper); display: grid; gap: var(--q-space-2); }
+  .avoid h3 { margin: 0; font: var(--q-text-ui)/1.4 var(--q-font-ui); color: var(--q-danger); }
+  .avoid p { margin: 0; color: var(--q-text-muted); }
+
+  /* the dock: slow motion + replay everything */
+  .dock { position: fixed; z-index: 950; inset-block-end: calc(var(--q-frame-inset) + .9rem); inset-inline-end: calc(var(--q-frame-inset) + .9rem);
+          display: flex; gap: 1px; padding: 1px; background: color-mix(in srgb, var(--q-ink) 14%, transparent);
+          -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+          box-shadow: 0 10px 30px -12px rgba(42, 21, 18, .45), inset 0 1px 0 rgba(255, 255, 255, .35); }
+  .dock button { display: inline-flex; align-items: center; gap: .55rem; min-block-size: 44px; padding: 0 1rem; border: 0; cursor: pointer;
+                 font: var(--q-text-small)/1 var(--q-font-ui); color: var(--q-ink); background: color-mix(in srgb, var(--q-paper) 78%, transparent);
+                 transition: background-color 220ms ease, transform var(--q-dur-press) var(--q-ease-out); }
+  .dock button:active { transform: scale(.96); }
+  .dock button[aria-pressed="true"] { background: var(--q-red); color: var(--q-cream-light); }
+  @media (hover: hover) and (pointer: fine) { .dock button:not([aria-pressed="true"]):hover { background: color-mix(in srgb, var(--q-paper) 95%, transparent); } }
+
+  @media (max-width: 1000px) {
+    .cover, .form-duo, .detail { grid-template-columns: 1fr; }
+    .cover figure { justify-self: stretch; max-block-size: 60svh; }
+    .rules4 { grid-template-columns: 1fr 1fr; }
+    .curve { grid-template-columns: 1fr 1fr; } .curve .track { grid-column: 1 / -1; grid-row: 2; }
+  }
+  @media (max-width: 760px) {
+    .lab, .grid { grid-template-columns: 1fr 1fr; gap: var(--q-space-5) .75rem; }
+    .lab { grid-template-columns: 1fr; }
+    .specimen { grid-template-columns: 1fr; } .specimen > dt { padding-block-end: 0; border: 0; }
+    .shots, .rules4 { grid-template-columns: 1fr; }
+    .order { padding: var(--q-space-4); } .order .two { grid-template-columns: 1fr; }
+    .voice td:first-child { display: none; }
+    .hdr-demo .q-header nav { display: none !important; }
+    .dock span { display: none; } .dock button { padding: 0 .85rem; }
+  }
+</style>
+</head>
+<body id="top">
+<!--ICONS-->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8.5h13l-1 12h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.5s-7.5-4.4-7.5-9.8A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.3c0 5.4-7.5 9.8-7.5 9.8z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M20 12H4.5M10 6.5L4.5 12l5.5 5.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.3v.2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20 11.6a8 8 0 0 1-11.7 7.1L4 20l1.3-4.2A8 8 0 1 1 20 11.6z"/><path d="M9.2 8.6c.3 2.7 2.5 4.9 5.2 5.2l.9-1.2-1.6-.9-.8.7a3.6 3.6 0 0 1-2.3-2.3l.7-.8-.9-1.6z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4v.1"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h11v10H3zM14 9.5h3.8l3.2 3.4v3.6h-7"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17.2" cy="17.5" r="1.7"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4.5 11h15v9h-15zM3.5 7.5h17V11h-17zM12 7.5V20"/><path d="M12 7.5C11 4.6 7 4.2 7 6.3c0 1.2 2.5 1.2 5 1.2zm0 0c1-2.9 5-3.3 5-1.2 0 1.2-2.5 1.2-5 1.2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12.5"/><path d="M3 10h18M6.5 15h4"/></symbol>
+  <symbol id="i-diamond" viewBox="0 0 24 24"><path d="M12 3.5l8.5 8.5-8.5 8.5L3.5 12z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.1-5"/><path d="M6.5 3.5v3.8h3.8"/></symbol>
+</svg>
+<!--/ICONS-->
+<div class="frame" aria-hidden="true"></div>
+
+<!-- ================= HEADER (the real component) ================= -->
+<div class="top" data-bidi>
+  <header class="q-header" id="hdr">
+    <div class="q-header__start">
+      <button class="q-icon-btn q-menu-btn" type="button" aria-label="القائمة" data-en-label="Menu" data-open="menu"><svg class="q-ico"><use href="#i-menu"/></svg></button>
+      <nav aria-label="أقسام اللوح" data-en-label="Board sections">
+        <a href="#motion" data-en="Motion">الحركة</a><a href="#buttons" data-en="Buttons">الأزرار</a><a href="#fields" data-en="Fields">الحقول</a><a href="#card" data-en="Product">البطاقة</a><a href="#search-sec" data-en="Search">البحث</a><a href="#icons" data-en="Icons">الأيقونات</a><a href="#voice" data-en="Voice">النبرة</a><a href="#photo" data-en="Photography">التصوير</a>
+      </nav>
+    </div>
+    <a class="q-header__logo" href="#top" aria-label="قلادة، للأعلى" data-en-label="Qilada, to the top"><img src="logo/svg/qilada-lockup-horizontal-notag-red.svg" alt=""></a>
+    <div class="q-header__end">
+      <div class="q-lang" role="group" aria-label="اللغة" data-en-label="Language">
+        <button type="button" lang="ar" aria-pressed="true" data-lang="ar">ع</button><button type="button" lang="en" aria-pressed="false" data-lang="en">EN</button><i aria-hidden="true"></i>
+      </div>
+      <button class="q-icon-btn" type="button" aria-label="السلة" data-en-label="Bag" data-open="bag" id="bagBtn"><svg class="q-ico"><use href="#i-bag"/></svg><span class="q-count" id="bagCount"></span></button>
+    </div>
+  </header>
+</div>
+
+<main class="wrap">
+  <!-- ================= COVER ================= -->
+  <section class="cover" aria-labelledby="t-cover">
+    <div>
+      <div class="q-divider" data-reveal="draw"><span></span></div>
+      <h1 id="t-cover" class="q-display" data-reveal="lines">قطع البناء</h1>
+      <p data-reveal="rise" data-reveal-delay="250">كل قطعة يتبنى منها موقع قلادة: الأزرار، الحقول، بطاقة المنتج، الهيدر، الدرج، الفوتر، وحركة كل وحدة منها. كلها بالعربي والإنكليزي، وكلها تشتغل هنا. جرّبها.</p>
+      <div class="actions" data-reveal="rise" data-reveal-delay="400">
+        <a class="q-btn" href="#motion"><span>شوف الحركات</span></a>
+        <button class="q-btn q-btn--ghost" type="button" data-tempo-toggle><span>الحركة البطيئة ×4</span></button>
+      </div>
+    </div>
+    <figure data-reveal="curtain" data-reveal-delay="150"><img src="img/w-heart.webp" alt="عارضة بقلادة القلب على قميص أحمر" width="1200" height="1500"></figure>
+  </section>
+
+  <!-- ================= MOTION ================= -->
+  <section id="motion" aria-labelledby="t-motion">
+    <div class="head">
+      <h2 id="t-motion" class="q-h1" data-reveal="lines">الحركة</h2>
+      <div class="q-divider" data-reveal="draw" data-reveal-delay="200"><span></span></div>
+      <span class="en" data-reveal="fade" data-reveal-delay="300">Motion</span>
+      <p class="lede" data-reveal="rise" data-reveal-delay="350">ثمان حركات يتكرر منها الموقع كله. كل وحدة تشتغل لمن توصلها، وزر "أعدها" يرجعها. فعّل "بطيء ×4" من الزاوية حتى تشوف كل تفصيلة.</p>
+    </div>
+
+    <div class="lab">
+      <article class="exp">
+        <div class="exp__stage"><p class="q-display s-lines" data-reveal="lines" data-demo>هدية تصير ذكرى، وذكرى تبقى للعمر</p></div>
+        <div class="exp__bar"><div><h3>العنوان يطلع سطر سطر</h3><p>كل سطر يرتفع من خلف قناع. لكل عناوين الأقسام والجمل الكبيرة.</p><time>1000ms · expo · +110ms</time></div><button class="replay" type="button"><svg class="q-ico q-ico--s"><use href="#i-replay"/></svg>أعدها</button></div>
+      </article>
+      <article class="exp">
+        <div class="exp__stage"><div class="s-curtain" data-reveal="curtain" data-demo><img src="img/w-box.webp" alt="قلادة لؤلؤ داخل علبة على حرير أحمر" width="1200" height="1500"></div></div>
+        <div class="exp__bar"><div><h3>الصورة تنفتح مثل ستارة</h3><p>تنكشف من الأسفل، وتهدأ من تكبير خفيف. لصور الواجهات والحملات.</p><time>1400ms · in-out</time></div><button class="replay" type="button"><svg class="q-ico q-ico--s"><use href="#i-replay"/></svg>أعدها</button></div>
+      </article>
+      <article class="exp">
+        <div class="exp__stage"><div class="s-draw"><div class="q-divider" data-reveal="draw" data-demo><span></span></div></div></div>
+        <div class="exp__bar"><div><h3>المعين والخط ◇</h3><p>المعين يدور ويستقر، والخطّان ينرسمان منه للخارج. يفصل بين العنوان والنص.</p><time>900ms · expo</time></div><button class="replay" type="button"><svg class="q-ico q-ico--s"><use href="#i-replay"/></svg>أعدها</button></div>
+      </article>
+      <article class="exp">
+        <div class="exp__stage"><div class="s-grid" data-reveal="stagger" data-demo>
+          <div><img src="img/p-bird.webp" alt=""></div><div><img src="img/p-ring.webp" alt=""></div><div><img src="img/p-infinity.webp" alt=""></div><div><img src="img/p-sun.webp" alt=""></div>
+        </div></div>
+        <div class="exp__bar"><div><h3>الشبكة تتتابع</h3><p>القطع توصل وحدة بعد وحدة، مو كلها سوية. لشبكة المنتجات والقوائم.</p><time>900ms · expo · +80ms</time></div><button class="replay" type="button"><svg class="q-ico q-ico--s"><use href="#i-replay"/></svg>أعدها</button></div>
+      </article>
+      <article class="exp">
+        <div class="exp__stage"><div class="s-press">
+          <button class="q-btn" type="button" data-hover-demo><span>اطلب الآن</span></button>
+          <button class="q-btn q-btn--ghost" type="button" data-hover-demo><span>اكتشف المجموعة</span></button>
+        </div></div>
+        <div class="exp__bar"><div><h3>الزر يمتلئ لمن تأشر عليه</h3><p>اللون يمسح من بداية القراءة، والضغط يصغّره شوية. مرّر الماوس أو اضغط "أعدها".</p><time>560ms · expo · press 160ms</time></div><button class="replay" type="button" data-replay="hover"><svg class="q-ico q-ico--s"><use href="#i-replay"/></svg>أعدها</button></div>
+      </article>
+      <article class="exp">
+        <div class="exp__stage"><a class="q-card s-card" href="#card" data-hover-demo aria-label="قلادة الغزال">
+          <div class="q-card__media"><img class="is-pack" src="img/p-deer.webp" alt=""><img class="is-worn" src="img/e-deer.webp" alt=""></div>
+        </a></div>
+        <div class="exp__bar"><div><h3>القطعة تنلبس</h3><p>لمن تأشر على المنتج، صورته على الأبيض تتبدل بصورته على اللابسة.</p><time>1200ms · expo</time></div><button class="replay" type="button" data-replay="hover"><svg class="q-ico q-ico--s"><use href="#i-replay"/></svg>أعدها</button></div>
+      </article>
+      <article class="exp">
+        <div class="exp__stage red"><button class="q-btn q-btn--on-band" type="button" data-open="bag"><svg class="q-ico q-ico--s"><use href="#i-bag"/></svg><span>افتح السلة</span></button></div>
+        <div class="exp__bar"><div><h3>الدرج ينزلق</h3><p>السلة من جهة، والقائمة من الجهة الثانية، وروابطها توصل وحدة وحدة. Esc أو الضغط برا يسده.</p><time>520ms · drawer · close 340ms</time></div></div>
+      </article>
+      <article class="exp">
+        <div class="exp__stage"><button class="q-btn" type="button" data-add="sun"><svg class="q-ico q-ico--s"><use href="#i-plus"/></svg><span>أضف قلادة الشمس</span></button></div>
+        <div class="exp__bar"><div><h3>إضافة للسلة</h3><p>الزر يحمّل، رقم السلة يتغير بهدوء، ويطلع إشعار من الأسفل ويختفي أسرع مما طلع. افتح السلة وشوف القطعة بيها.</p><time>520ms in · 260ms out</time></div></div>
+      </article>
+    </div>
+
+    <h3 class="sub" data-reveal="rise">منحنيات الحركة</h3>
+    <div class="curves" data-reveal="stagger">
+      <div class="curve"><div><b>expo</b><small>الظهور، الصور، العناوين</small></div><div class="track"><i style="--e:cubic-bezier(0.16,1,0.3,1);--d:1600ms"></i></div><code>0.16, 1, 0.3, 1</code></div>
+      <div class="curve"><div><b>ease-out</b><small>الأزرار والقوائم القصيرة</small></div><div class="track"><i style="--e:cubic-bezier(0.23,1,0.32,1);--d:1600ms"></i></div><code>0.23, 1, 0.32, 1</code></div>
+      <div class="curve"><div><b>in-out</b><small>الستارة، وأي شي يتنقل بالشاشة</small></div><div class="track"><i style="--e:cubic-bezier(0.77,0,0.175,1);--d:1600ms"></i></div><code>0.77, 0, 0.175, 1</code></div>
+      <div class="curve"><div><b>drawer</b><small>الأدراج</small></div><div class="track"><i style="--e:cubic-bezier(0.32,0.72,0,1);--d:1600ms"></i></div><code>0.32, 0.72, 0, 1</code></div>
+    </div>
+    <p class="note" style="margin-block-start:var(--q-space-4)">القاعدة: يتحرك بس الموقع والشفافية والقص (transform, opacity, clip-path). الخروج أسرع من الدخول. مع "تقليل الحركة" بالجهاز يبقى الظهور الهادئ وتنشال الحركة.</p>
+  </section>
+
+  <!-- ================= BUTTONS ================= -->
+  <section id="buttons" aria-labelledby="t-buttons" data-bidi>
+    <div class="head">
+      <h2 id="t-buttons" class="q-h1" data-reveal="lines" data-en="Buttons">الأزرار</h2>
+      <div class="q-divider" data-reveal="draw" data-reveal-delay="200"><span></span></div>
+      <p class="lede" data-reveal="rise" data-reveal-delay="300" data-en="Square, one fill, one line. Press any of them; switch the language from the top bar to see English.">مربعة، لون واحد، خط واحد. اضغط أي واحد، وبدّل اللغة من الشريط العلوي حتى تشوفها بالإنكليزي.</p>
+    </div>
+    <dl class="specimen" data-reveal="rise">
+      <dt data-en="Primary">الأساسي</dt>
+      <dd><button class="q-btn" type="button"><span data-en="Order now">اطلب الآن</span></button><button class="q-btn" type="button" data-add="ring"><svg class="q-ico q-ico--s"><use href="#i-plus"/></svg><span data-en="Add to bag">أضف للسلة</span></button></dd>
+      <dt data-en="Secondary">الثانوي</dt>
+      <dd><button class="q-btn q-btn--ghost" type="button"><span data-en="Discover the collection">اكتشف المجموعة</span></button><a class="q-btn q-btn--ghost" href="#fields"><svg class="q-ico q-ico--s"><use href="#i-whatsapp"/></svg><span data-en="Chat on WhatsApp">تواصل بالواتساب</span></a></dd>
+      <dt data-en="Text link">الرابط</dt>
+      <dd><a class="q-link" href="#card"><span data-en="See every necklace">شوف كل القلادات</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-arrow"/></svg></a><a class="q-link" href="#photo"><span data-en="The Qilada story">قصة قلادة</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-arrow"/></svg></a></dd>
+      <dt data-en="Icon">أيقونة</dt>
+      <dd><button class="q-icon-btn" type="button" aria-label="البحث" data-en-label="Search" style="color:var(--q-accent)"><svg class="q-ico"><use href="#i-search"/></svg></button><button class="q-icon-btn" type="button" aria-label="المفضلة" data-en-label="Wishlist" style="color:var(--q-accent)"><svg class="q-ico"><use href="#i-heart"/></svg></button><button class="q-icon-btn" type="button" aria-label="الحساب" data-en-label="Account" style="color:var(--q-accent)"><svg class="q-ico"><use href="#i-user"/></svg></button></dd>
+      <dt data-en="States">الحالات</dt>
+      <dd><button class="q-btn" type="button" aria-busy="true"><span data-en="Sending">يرسل الطلب</span></button><button class="q-btn" type="button" disabled><span data-en="Sold out">نفدت</span></button><button class="q-btn" type="button" data-load><span data-en="Confirm order">ثبّت الطلب</span></button></dd>
+      <dt data-en="On red">على الأحمر</dt>
+      <dd><div class="band-strip"><button class="q-btn q-btn--on-band" type="button"><span data-en="Book a fitting">احجز موعد</span></button><button class="q-btn q-btn--ghost" type="button"><span data-en="Gift guide">دليل الهدايا</span></button></div></dd>
+    </dl>
+  </section>
+
+  <!-- ================= FIELDS ================= -->
+  <section id="fields" aria-labelledby="t-fields" data-bidi>
+    <div class="head">
+      <h2 id="t-fields" class="q-h1" data-reveal="lines" data-en="Fields">الحقول</h2>
+      <div class="q-divider" data-reveal="draw" data-reveal-delay="200"><span></span></div>
+      <p class="lede" data-reveal="rise" data-reveal-delay="300" data-en="The order form as it will work: try sending it empty, then fill it in.">فورم الطلب مثل ما راح يشتغل: جرّب ترسله فارغ، وبعدين املأه.</p>
+    </div>
+    <div class="form-duo">
+      <form class="order" id="order" novalidate data-reveal="rise">
+        <h3 data-en="Your order">طلبك</h3>
+
+        <fieldset class="q-fieldset">
+          <legend data-en="Who receives it">المستلم</legend>
+          <div class="two">
+            <div class="q-field"><label for="f-name" data-en="Full name">الاسم الكامل</label><input class="q-input" id="f-name" name="name" autocomplete="name" maxlength="60" placeholder="مثلاً: زينب علي" data-en-placeholder="e.g. Zainab Ali" required aria-describedby="e-name"><p class="q-error" id="e-name"><svg class="q-ico q-ico--s"><use href="#i-alert"/></svg><span data-en="Write the name so we know who the piece is for.">اكتب الاسم حتى نعرف لمن القطعة.</span></p></div>
+            <div class="q-field"><label for="f-phone" data-en="Phone (WhatsApp)">رقم الهاتف (واتساب)</label><input class="q-input" type="tel" id="f-phone" name="phone" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="07XX XXX XXXX" required aria-describedby="e-phone"><p class="q-error" id="e-phone"><svg class="q-ico q-ico--s"><use href="#i-alert"/></svg><span data-en="Write the full number: 11 digits starting with 07.">اكتب الرقم كامل: 11 رقم يبدي بـ 07.</span></p></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="q-fieldset">
+          <legend data-en="Where we deliver">التوصيل</legend>
+          <div class="two">
+            <div class="q-field"><label for="f-gov" data-en="Governorate">المحافظة</label><select class="q-select" id="f-gov" name="gov" required aria-describedby="e-gov"><option value="" data-en="Choose">اختر المحافظة</option></select><p class="q-error" id="e-gov"><svg class="q-ico q-ico--s"><use href="#i-alert"/></svg><span data-en="Choose the governorate we deliver to.">اختر المحافظة اللي نوصّل لها.</span></p></div>
+            <div class="q-field"><label for="f-addr" data-en="Area and street">المنطقة والشارع</label><input class="q-input" id="f-addr" name="addr" autocomplete="street-address" maxlength="120" placeholder="المنصور، شارع 14 رمضان" data-en-placeholder="Al-Mansour, 14 Ramadan St." required aria-describedby="e-addr"><p class="q-error" id="e-addr"><svg class="q-ico q-ico--s"><use href="#i-alert"/></svg><span data-en="Write the area and street.">اكتب المنطقة والشارع.</span></p></div>
+          </div>
+          <div class="q-field"><label for="f-land" data-en="Nearest landmark">أقرب نقطة دالة</label><input class="q-input" id="f-land" name="landmark" maxlength="120" placeholder="قرب جامع، مدرسة، أو محل معروف" data-en-placeholder="Near a mosque, school or known shop" required aria-describedby="e-land"><p class="q-error" id="e-land"><svg class="q-ico q-ico--s"><use href="#i-alert"/></svg><span data-en="Add a landmark so the courier finds you easily.">اكتب أقرب نقطة دالة حتى يوصل المندوب بسهولة.</span></p></div>
+        </fieldset>
+
+        <fieldset class="q-fieldset">
+          <legend><span data-en="The gift touch">لمسة الهدية</span><small data-en="Every piece comes gift-wrapped in its box, at no cost.">كل قطعة توصل مغلّفة بعلبتها، مجاناً.</small></legend>
+          <div class="two">
+            <div class="q-field"><label for="f-engrave"><span data-en="Name engraved on the box">الاسم المنقوش على العلبة</span><small class="q-count-chars" id="c-engrave" aria-live="polite">0/20</small></label><input class="q-input" id="f-engrave" name="engrave" maxlength="20" placeholder="مثلاً: زنوبتي" data-en-placeholder="e.g. Zanoobti"><p class="q-hint" data-en="Optional. Up to 20 letters.">اختياري. لحد 20 حرف.</p></div>
+            <div class="q-field"><label for="f-song" data-en="Song for the QR code">اسم الأغنية (رمز QR)</label><input class="q-input" id="f-song" name="song" maxlength="80" placeholder="اسم الأغنية واسم الفنان" data-en-placeholder="Song title and artist"><p class="q-hint" data-en="Optional. We print it as a QR code inside the box; scanning it plays the song.">اختياري. نحطها رمز QR داخل العلبة، وبالمسح تشتغل الأغنية.</p></div>
+          </div>
+          <div class="q-field"><label for="f-notes" data-en="Notes">ملاحظات</label><textarea class="q-textarea" id="f-notes" name="notes" rows="3" maxlength="400" placeholder="وقت يناسبك للتوصيل، أو أي شي تحب نعرفه" data-en-placeholder="A good time to deliver, or anything you'd like us to know"></textarea></div>
+        </fieldset>
+
+        <div class="sum" id="orderSum" aria-live="polite"></div>
+        <button class="q-btn q-btn--block" type="submit"><span data-en="Send the order">أرسل الطلب</span></button>
+        <div class="q-done" id="orderDone" hidden aria-live="polite"></div>
+      </form>
+      <div class="states" data-reveal="stagger">
+        <div class="q-field"><label for="s1" data-en="Default">العادي</label><input class="q-input" id="s1" value="زينب علي"></div>
+        <div class="q-field is-focus"><label for="s2" data-en="Focus">لمن تكتب بيه</label><input class="q-input" id="s2" value="بغداد، المنصور"></div>
+        <div class="q-field is-invalid"><label for="s3" data-en="Error">خطأ</label><input class="q-input" type="tel" id="s3" value="0771 234" aria-invalid="true" aria-describedby="s3e"><p class="q-error" id="s3e"><svg class="q-ico q-ico--s"><use href="#i-alert"/></svg><span data-en="Write the full number: 11 digits starting with 07.">اكتب الرقم كامل: 11 رقم يبدي بـ 07.</span></p></div>
+        <div class="q-field"><label for="s4" data-en="Disabled">مقفول</label><input class="q-input" id="s4" value="4821" disabled></div>
+        <p class="note" data-en="Errors are brick, not the brand red, so a mistake never looks like a heading.">لون الخطأ قرميدي، مو أحمر قلادة، حتى ما ينخلط الخطأ بالعناوين.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRODUCT CARD ================= -->
+  <section id="card" aria-labelledby="t-card" data-bidi>
+    <div class="head">
+      <h2 id="t-card" class="q-h1" data-reveal="lines" data-en="The product card">بطاقة المنتج</h2>
+      <div class="q-divider" data-reveal="draw" data-reveal-delay="200"><span></span></div>
+      <p class="lede" data-reveal="rise" data-reveal-delay="300" data-en="Hover a piece to see it worn; the heart keeps it for later. Names and prices are sample data.">أشّر على القطعة حتى تشوفها ملبوسة، والقلب يحفظها. الأسماء والأسعار تجريبية.</p>
+    </div>
+    <div class="grid" id="grid" data-reveal="stagger"></div>
+
+    <div class="detail">
+      <div>
+        <h3 class="sub" style="margin-block-start:0" data-reveal="rise" data-en="States">الحالات</h3>
+        <div class="mini" data-reveal="stagger">
+          <div class="q-card is-loading" aria-hidden="true"><div class="q-card__media"></div><div class="q-card__body"><span class="q-skel" style="inline-size:60%"></span><span class="q-skel" style="inline-size:35%"></span></div></div>
+          <div class="q-card is-sold"><div class="q-card__media"><img class="is-pack" src="img/p-ring.webp" alt=""></div><div class="q-card__body"><p class="q-card__name" data-en="Spring ring">خاتم الربيع</p><p class="q-price" data-en="Sold out">نفدت، توصل قريباً</p></div></div>
+        </div>
+      </div>
+      <div>
+        <h3 class="sub" style="margin-block-start:0" data-reveal="rise" data-en="Piece details">تفاصيل القطعة</h3>
+        <div class="q-acc" data-reveal="rise">
+          <details open><summary><span data-en="Material and size">الخامة والقياس</span><svg class="q-ico q-ico--s"><use href="#i-plus"/></svg></summary><p class="q-acc__in" data-en="Sterling silver 925 with gold plating. Chain 45 cm with a 5 cm extender.">فضة عيار 925 بطلاء ذهب. السلسلة 45 سم ويّا تمديد 5 سم.</p></details>
+          <details><summary><span data-en="Delivery and deposit">التوصيل والعربون</span><svg class="q-ico q-ico--s"><use href="#i-plus"/></svg></summary><p class="q-acc__in" data-en="Delivery is free, in 1 to 2 days. A 10,000 IQD deposit confirms the order; the rest is paid on delivery.">التوصيل مجاني، خلال يوم أو يومين. عربون 10,000 د.ع يثبّت الطلب، والباقي عند الاستلام.</p></details>
+          <details><summary><span data-en="Care">العناية</span><svg class="q-ico q-ico--s"><use href="#i-plus"/></svg></summary><p class="q-acc__in" data-en="Keep it away from perfume and water, and store it in its box.">بعّدها عن العطر والماي، وخليها بعلبتها.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HEADER ================= -->
+  <section id="header" aria-labelledby="t-header" data-bidi>
+    <div class="head">
+      <h2 id="t-header" class="q-h1" data-reveal="lines" data-en="Header and menu">الهيدر والقائمة</h2>
+      <div class="q-divider" data-reveal="draw" data-reveal-delay="200"><span></span></div>
+      <p class="lede" data-reveal="rise" data-reveal-delay="300" data-en="The bar at the top of this page is the real one. The logo sits in the middle, the bag at the end, and the language switch beside it.">الشريط اللي فوق هذي الصفحة هو نفسه هيدر الموقع: الشعار بالنص، السلة بالطرف، ومبدّل اللغة يمه.</p>
+    </div>
+    <div class="hdr-demo" data-reveal="rise">
+      <header class="q-header is-scrolled" aria-label="نموذج الهيدر على الديسكتوب" data-en-label="Desktop header sample">
+        <div class="q-header__start"><nav aria-label="المجموعات" data-en-label="Collections"><a href="#card" aria-current="page" data-en="Necklaces">قلادات</a><a href="#card" data-en="Rings">خواتم</a><a href="#card" data-en="Earrings">أقراط</a><a href="#card" data-en="Bracelets">أساور</a><a href="#photo" data-en="Our story">قصتنا</a></nav></div>
+        <span class="q-header__logo"><img src="logo/svg/qilada-lockup-horizontal-notag-red.svg" alt="قلادة"></span>
+        <div class="q-header__end"><span class="q-icon-btn" aria-hidden="true"><svg class="q-ico"><use href="#i-search"/></svg></span><span class="q-icon-btn" aria-hidden="true"><svg class="q-ico"><use href="#i-heart"/></svg></span><span class="q-icon-btn" aria-hidden="true"><svg class="q-ico"><use href="#i-bag"/></svg><span class="q-count">2</span></span></div>
+      </header>
+      <div class="hdr-cap"><p class="note" data-en="Desktop: the collections in the bar. Phone: the two-line button opens them in a drawer.">ديسكتوب: المجموعات بالشريط. موبايل: زر الخطين يفتحها بدرج.</p>
+        <div class="actions"><button class="q-btn q-btn--ghost" type="button" data-open="menu"><svg class="q-ico q-ico--s"><use href="#i-menu"/></svg><span data-en="Open the menu">افتح القائمة</span></button><button class="q-btn" type="button" data-open="bag"><svg class="q-ico q-ico--s"><use href="#i-bag"/></svg><span data-en="Open the bag">افتح السلة</span></button></div></div>
+    </div>
+  </section>
+
+  <!-- ================= SEARCH ================= -->
+  <section id="search-sec" aria-labelledby="t-search" data-bidi>
+    <div class="head">
+      <h2 id="t-search" class="q-h1" data-reveal="lines" data-en="Search">البحث</h2>
+      <div class="q-divider" data-reveal="draw" data-reveal-delay="200"><span></span></div>
+      <p class="lede" data-reveal="rise" data-reveal-delay="300" data-en="Search drops from the top bar, and results come as you type, in Arabic or English. Try it.">البحث ينزل من الشريط العلوي، والنتائج تطلع وانت تكتب، بالعربي أو الإنكليزي. جرّبه.</p>
+    </div>
+    <button class="search-cta" type="button" data-open="search" data-reveal="rise"><svg class="q-ico"><use href="#i-search"/></svg><span data-en="Search a piece or a metal">ابحث عن قطعة أو خامة</span><kbd>/</kbd></button>
+  </section>
+
+  <!-- ================= ICONS ================= -->
+  <section id="icons" aria-labelledby="t-icons">
+    <div class="head">
+      <h2 id="t-icons" class="q-h1" data-reveal="lines">الأيقونات</h2>
+      <div class="q-divider" data-reveal="draw" data-reveal-delay="200"><span></span></div>
+      <p class="lede" data-reveal="rise" data-reveal-delay="300">مرسومة لقلادة: خط واحد رفيع، زوايا ناعمة، بنفس سُمك خطوط الإطار. الأسهم تنقلب وحدها بالإنكليزي.</p>
+    </div>
+    <div class="icons" id="iconGrid" data-reveal="stagger"></div>
+  </section>
+
+  <!-- ================= VOICE ================= -->
+  <section id="voice" aria-labelledby="t-voice">
+    <div class="head">
+      <h2 id="t-voice" class="q-h1" data-reveal="lines">نبرة الكتابة</h2>
+      <div class="q-divider" data-reveal="draw" data-reveal-delay="200"><span></span></div>
+      <p class="lede" data-reveal="rise" data-reveal-delay="300">قلادة تحچي مثل صاحب دار يستقبلك: دافي، قليل الكلام، وكل كلمة بمكانها. فصحى سهلة بالعناوين، ولمسة عراقية بالخدمة.</p>
+    </div>
+    <div class="rules4" data-reveal="stagger">
+      <div><h3>قليل يكفي</h3><p>جملة وحدة تكفي. ما نشرح الفخامة، نخليها تبين.</p></div>
+      <div><h3>عن الذكرى، مو عن البيع</h3><p>نحچي عن اللي تنهدى له القطعة والمناسبة، مو عن الخصم.</p></div>
+      <div><h3>الزر يگول شنو يسوي</h3><p>"أضف للسلة"، "أرسل الطلب". ما نكتب "اضغط هنا" ولا "إرسال".</p></div>
+      <div><h3>الخطأ يدل على الحل</h3><p>نگول شنو صار وشلون ينصلح، بدون لوم ولا علامات تعجب.</p></div>
+    </div>
+    <table class="voice" data-reveal="rise">
+      <thead><tr><th>المكان</th><th>نكتب</th><th>ما نكتب</th></tr></thead>
+      <tbody>
+        <tr><td>عنوان مجموعة</td><td class="yes">هدية تصير ذكرى</td><td class="no">أفضل المجوهرات بأقل الأسعار!!</td></tr>
+        <tr><td>وصف قطعة</td><td class="yes">غزال صغير من الفضة، لكل وحدة تسمّيها أهلها "غزالتي".</td><td class="no">قلادة رائعة وجميلة جداً ومميزة، لا تفوتك.</td></tr>
+        <tr><td>زر</td><td class="yes">أرسل الطلب</td><td class="no">إرسال · اضغط هنا</td></tr>
+        <tr><td>خطأ بالفورم</td><td class="yes">الرقم ناقص: 10 أرقام يبدي بـ 7.</td><td class="no">خطأ! المدخلات غير صالحة.</td></tr>
+        <tr><td>سلة فارغة</td><td class="yes">سلتك فارغة. القطعة اللي تحبها تنتظرك بالمجموعات.</td><td class="no">لا توجد عناصر.</td></tr>
+        <tr><td>تأكيد الطلب</td><td class="yes">وصلنا طلبك QL-2412-0087. نراسلك على الواتساب خلال ساعة.</td><td class="no">تمت العملية بنجاح.</td></tr>
+        <tr><td>English</td><td class="yes" lang="en" dir="ltr">A gift that becomes a memory.</td><td class="no" lang="en" dir="ltr">Shop the best deals now!</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ================= PHOTOGRAPHY ================= -->
+  <section id="photo" aria-labelledby="t-photo">
+    <div class="head">
+      <h2 id="t-photo" class="q-h1" data-reveal="lines">توجيه التصوير</h2>
+      <div class="q-divider" data-reveal="draw" data-reveal-delay="200"><span></span></div>
+      <p class="lede" data-reveal="rise" data-reveal-delay="300">ثلاث أنواع صور فقط، وكل نوع إله مكانه بالموقع. هذا اللي نطلبه من المصوّر.</p>
+    </div>
+    <div class="shots" data-reveal="stagger">
+      <figure class="shot"><div class="ph pack"><img src="img/p-infinity.webp" alt="قلادة اللانهاية على خلفية بيضاء" loading="lazy"></div><figcaption><h3>القطعة وحدها</h3><ul><li>خلفية بيضاء صافية، ضوء ناعم بلا ظل قاسي.</li><li>القطعة بالنص، نفس الزاوية لكل المنتجات، مقاس 4:5.</li><li>مكانها: الشبكة والسلة.</li></ul></figcaption></figure>
+      <figure class="shot"><div class="ph"><img src="img/e-sun.webp" alt="عارضة تبتسم وتلبس قلادة شمس اللؤلؤ" loading="lazy"></div><figcaption><h3>القطعة ملبوسة</h3><ul><li>عارضة، ضوء دافي، ملابس بلون واحد (أحمر، خمري، كريمي، بني).</li><li>القطعة أوضح شي بالصورة. الوجه ممكن ينقص.</li><li>مكانها: الصورة الثانية بالبطاقة وصفحة المنتج.</li></ul></figcaption></figure>
+      <figure class="shot"><div class="ph"><img src="img/w-box.webp" alt="قلادة لؤلؤ بعلبتها على حرير أحمر" loading="lazy"></div><figcaption><h3>الهدية</h3><ul><li>العلبة والكيس والكارت، على حرير أو قماش بألوان الهوية.</li><li>لقطة قريبة، وتفصيلة وحدة واضحة.</li><li>مكانها: الواجهة، قصة قلادة، صفحة الهدايا.</li></ul></figcaption></figure>
+    </div>
+    <div class="avoid" data-reveal="rise">
+      <h3>نتجنب</h3>
+      <p>تصوير الموبايل داخل العلبة، الخلفيات المزدحمة، الفلاتر الملونة، الكتابة فوق الصورة، والصور المضغوطة من الواتساب (الأصلي يندز كمستند).</p>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER (the real component) ================= -->
+<footer class="q-footer" data-bidi>
+  <div class="q-footer__grid">
+    <div><p class="q-footer__promise" data-en="Love, memories, details.">حبّ، ذكريات، تفاصيل.</p>
+      <a class="q-btn q-btn--on-band" href="#fields"><svg class="q-ico q-ico--s"><use href="#i-whatsapp"/></svg><span data-en="Chat on WhatsApp">تواصل بالواتساب</span></a></div>
+    <div><h2 data-en="Collections">المجموعات</h2><ul><li><a href="#card" data-en="Necklaces">قلادات</a></li><li><a href="#card" data-en="Rings">خواتم</a></li><li><a href="#card" data-en="Earrings">أقراط</a></li><li><a href="#card" data-en="Bracelets">أساور</a></li></ul></div>
+    <div><h2 data-en="Service">الخدمة</h2><ul><li><a href="#card" data-en="Delivery and deposit">التوصيل والعربون</a></li><li><a href="#card" data-en="Piece care">العناية بالقطع</a></li><li><a href="#fields" data-en="Track an order">تتبّع الطلب</a></li></ul></div>
+    <div><h2 data-en="The house">الدار</h2><ul><li><a href="#photo" data-en="Qilada story">قصة قلادة</a></li><li><a href="#top" data-en="Instagram">إنستغرام</a></li><li><a href="#fields" data-en="Contact us">تواصل ويانا</a></li></ul></div>
+  </div>
+  <div class="q-footer__legal"><span data-en="© 2026 Qilada · Baghdad">© 2026 قلادة · بغداد</span><span data-en="Components board · phase 3 · for review">لوح القطع · المرحلة 3 · نموذج للمراجعة</span></div>
+</footer>
+
+<!-- ================= DRAWERS ================= -->
+<dialog class="q-drawer q-drawer--start" id="menu" aria-labelledby="menu-t" data-bidi>
+  <div class="q-drawer__scrim" data-close></div>
+  <div class="q-drawer__panel">
+    <div class="q-drawer__head"><h2 id="menu-t" data-en="Menu">القائمة</h2><button class="q-icon-btn" type="button" aria-label="سد" data-en-label="Close" data-close><svg class="q-ico"><use href="#i-close"/></svg></button></div>
+    <div class="q-drawer__body"><button class="q-menu-search" type="button" data-menu-search><svg class="q-ico q-ico--s"><use href="#i-search"/></svg><span data-en="Search for a piece">ابحث عن قطعة</span></button><ul class="q-menu-list">
+      <li style="--i:0"><a href="#card" data-close-link><span data-en="Necklaces">قلادات</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:1"><a href="#card" data-close-link><span data-en="Rings">خواتم</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:2"><a href="#card" data-close-link><span data-en="Earrings">أقراط</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:3"><a href="#card" data-close-link><span data-en="Bracelets">أساور</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:4"><a href="#photo" data-close-link><span data-en="Our story">قصتنا</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+    </ul></div>
+    <div class="q-drawer__foot"><a class="q-link" href="#fields" data-close-link><svg class="q-ico q-ico--s"><use href="#i-whatsapp"/></svg><span data-en="WhatsApp 0774 990 0735">واتساب 0774 990 0735</span></a></div>
+  </div>
+</dialog>
+<dialog class="q-drawer q-drawer--end" id="bag" aria-labelledby="bag-t" data-bidi>
+  <div class="q-drawer__scrim" data-close></div>
+  <div class="q-drawer__panel">
+    <div class="q-drawer__head"><h2 id="bag-t"><span data-en="Your bag">سلتك</span> <span class="q-price" id="bagN"></span></h2><button class="q-icon-btn" type="button" aria-label="سد" data-en-label="Close" data-close><svg class="q-ico"><use href="#i-close"/></svg></button></div>
+    <div class="q-drawer__body" id="bagBody"></div>
+    <div class="q-drawer__foot" id="bagFoot"></div>
+  </div>
+</dialog>
+<dialog class="q-drawer q-search" id="search" aria-label="البحث" data-en-label="Search" data-bidi>
+  <div class="q-drawer__scrim" data-close></div>
+  <div class="q-drawer__panel">
+    <div class="q-search__bar">
+      <div class="q-search__field"><svg class="q-ico q-ico--s"><use href="#i-search"/></svg>
+        <input type="search" id="q" autocomplete="off" enterkeyhint="search" aria-label="ابحث عن قطعة" data-en-label="Search for a piece" placeholder="ابحث عن قطعة أو خامة" data-en-placeholder="Search a piece or a metal" aria-controls="qResults"></div>
+      <button class="q-icon-btn" type="button" aria-label="سد" data-en-label="Close" data-close><svg class="q-ico"><use href="#i-close"/></svg></button></div>
+    <div class="q-search__body">
+      <p class="q-search__hint"><span data-en="Try:">جرّب:</span><button type="button" data-q="قلادة" data-en="Necklace">قلادة</button><button type="button" data-q="خاتم" data-en="Ring">خاتم</button><button type="button" data-q="لؤلؤ" data-en="Pearl">لؤلؤ</button><button type="button" data-q="ذهب" data-en="Gold">ذهب</button><button type="button" data-q="غزال" data-en="Deer">غزال</button></p>
+      <p class="q-search__count" id="qCount" aria-live="polite"></p>
+      <div class="q-search__results" id="qResults"></div>
+    </div>
+  </div>
+</dialog>
+
+<div class="q-toast" id="toast" role="status" aria-live="polite"></div>
+<div class="dock" role="group" aria-label="خيارات العرض">
+  <button type="button" data-tempo-toggle aria-pressed="false"><svg class="q-ico q-ico--s"><use href="#i-play"/></svg><span>بطيء ×4</span></button>
+  <button type="button" id="replayAll"><svg class="q-ico q-ico--s"><use href="#i-replay"/></svg><span>أعد كل الحركات</span></button>
+</div>
+
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ---------- sample data (fake until the client sends the catalogue) ---------- */
+  const PRODUCTS = [
+    { k: "bird", ar: "قلادة طير الغصن", en: "Branch bird necklace", mAr: "فضة 925 · مينا ملوّنة", mEn: "Silver 925 · enamel", price: 165000 },
+    { k: "ring", ar: "خاتم الربيع", en: "Spring ring", mAr: "فضة 925 · حجر أخضر", mEn: "Silver 925 · green stone", price: 210000, note: ["قطعة أخيرة", "Last piece"] },
+    { k: "infinity", ar: "قلادة اللانهاية", en: "Infinity necklace", mAr: "فضة 925 · طلاء ذهب", mEn: "Silver 925 · gold plated", price: 95000 },
+    { k: "deer", ar: "قلادة الغزال", en: "Deer necklace", mAr: "فضة 925 · طلاء ذهب", mEn: "Silver 925 · gold plated", price: 120000 },
+    { k: "sun", ar: "قلادة شمس اللؤلؤ", en: "Pearl sun necklace", mAr: "فضة 925 · لؤلؤ", mEn: "Silver 925 · pearl", price: 140000, note: ["جديد", "New"] },
+    { k: "butterfly", ar: "سوار الفراشة", en: "Butterfly bracelet", mAr: "فضة 925 · زركون", mEn: "Silver 925 · zircon", price: 110000 },
+  ];
+  const fmt = (n) => n.toLocaleString("en-US");
+  // built with DOM nodes, so product names from a future CMS can never inject markup
+  const el = (tag, attrs = {}, kids = []) => { const n = document.createElement(tag); for (const [a, v] of Object.entries(attrs)) n.setAttribute(a, v); n.append(...kids); return n; };
+  const ico = (id, cls = "q-ico") => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("class", cls); s.setAttribute("aria-hidden", "true");
+    const u = document.createElementNS("http://www.w3.org/2000/svg", "use"); u.setAttribute("href", "#" + id); s.append(u); return s; };
+  $("#grid").append(...PRODUCTS.map((p) => {
+    const kids = [
+      el("div", { class: "q-card__media" }, [el("img", { class: "is-pack", src: `img/p-${p.k}.webp`, alt: "", loading: "lazy" }), el("img", { class: "is-worn", src: `img/e-${p.k}.webp`, alt: "", loading: "lazy" })]),
+      el("div", { class: "q-card__body" }, [
+        el("h3", { class: "q-card__name" }, [el("a", { href: "#card", "data-en": p.en, style: "color:inherit;text-decoration:none" }, [p.ar])]),
+        el("p", { class: "q-card__meta", "data-en": p.mEn }, [p.mAr]),
+        el("p", { class: "q-price" }, [el("b", {}, [fmt(p.price)]), " ", el("span", { "data-en": "IQD" }, ["د.ع"])]),
+        el("button", { class: "q-link q-card__add", type: "button", "data-add": p.k, "data-en": "Add to bag" }, ["أضف للسلة"]),
+      ]),
+    ];
+    if (p.note) kids.unshift(el("span", { class: "q-card__note", "data-en": p.note[1] }, [p.note[0]]));
+    const wish = el("button", { class: "q-icon-btn q-wish", type: "button", "aria-pressed": "false", "aria-label": "احفظ " + p.ar, "data-en-label": "Save " + p.en }, [ico("i-heart")]);
+    return el("article", { class: "q-card" }, [...kids, wish]);
+  }));
+
+  /* ---------- icons grid ---------- */
+  const ICONS = [["menu", "القائمة"], ["search", "البحث"], ["bag", "السلة"], ["heart", "المفضلة"], ["user", "الحساب"], ["close", "سد"], ["chevron", "التالي"], ["arrow", "سهم"],
+    ["plus", "زيادة"], ["minus", "نقصان"], ["check", "تم"], ["alert", "تنبيه"], ["whatsapp", "واتساب"], ["instagram", "إنستغرام"], ["truck", "التوصيل"], ["gift", "الهدية"],
+    ["pin", "العنوان"], ["card", "الدفع"], ["diamond", "المعين ◇"], ["replay", "إعادة"]];
+  $("#iconGrid").append(...ICONS.map(([k, n]) => el("figure", {}, [ico("i-" + k), el("figcaption", {}, [n])])));
+
+  /* ---------- governorates (19) ---------- */
+  const GOV = [["بغداد", "Baghdad"], ["البصرة", "Basra"], ["نينوى", "Nineveh"], ["أربيل", "Erbil"], ["النجف", "Najaf"], ["كربلاء", "Karbala"], ["ذي قار", "Dhi Qar"], ["بابل", "Babylon"], ["الأنبار", "Anbar"], ["ديالى", "Diyala"],
+    ["كركوك", "Kirkuk"], ["صلاح الدين", "Salah al-Din"], ["واسط", "Wasit"], ["ميسان", "Maysan"], ["المثنى", "Muthanna"], ["القادسية", "Qadisiyah"], ["دهوك", "Duhok"], ["السليمانية", "Sulaymaniyah"], ["حلبجة", "Halabja"]];
+  $("#f-gov").append(...GOV.map(([a, e]) => el("option", { value: e, "data-en": e }, [a])));
+
+  /* ---------- header: a line once the page moves under it ---------- */
+  const hdr = $("#hdr");
+  addEventListener("scroll", () => hdr.classList.toggle("is-scrolled", scrollY > 8), { passive: true });
+
+  /* ---------- toast ---------- */
+  const toast = $("#toast"); let toastT;
+  function say(text) { toast.textContent = text; toast.classList.add("is-on"); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove("is-on"), 2600 * QiladaMotion.tempo); }
+  const isEn = () => document.documentElement.dataset.view === "en";
+
+  /* ---------- drawers on <dialog>: focus is trapped and returned by the browser ---------- */
+  function openDrawer(id) {
+    const d = document.getElementById(id); if (d.open) return;
+    d.showModal(); window.qiladaLenis?.stop();
+    d.dispatchEvent(new Event("qilada:open"));
+    requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add("is-open")));
+  }
+  function closeDrawer(d) {
+    if (!d.open || d.classList.contains("is-closing")) return;
+    d.classList.remove("is-open"); d.classList.add("is-closing");
+    const done = () => { d.classList.remove("is-closing"); d.close(); window.qiladaLenis?.start(); };
+    const panel = $(".q-drawer__panel", d);
+    let fired = false; panel.addEventListener("transitionend", (e) => { if (e.target === panel && !fired) { fired = true; done(); } }, { once: false });
+    setTimeout(() => { if (!fired) { fired = true; done(); } }, 600 * QiladaMotion.tempo);
+  }
+  document.addEventListener("click", (e) => {
+    const o = e.target.closest("[data-open]"); if (o) { openDrawer(o.dataset.open); return; }
+    const c = e.target.closest("[data-close], [data-close-link]"); if (c) closeDrawer(c.closest("dialog"));
+  });
+  // search lives inside the menu: the menu steps aside at once and the search panel takes its place
+  document.addEventListener("click", (e) => { if (!e.target.closest("[data-menu-search]")) return;
+    const m = $("#menu"); m.classList.remove("is-open", "is-closing"); m.close(); openDrawer("search"); });
+  $$("dialog.q-drawer").forEach((d) => d.addEventListener("cancel", (e) => { e.preventDefault(); closeDrawer(d); }));
+
+  /* ---------- the bag: one list, shown in the drawer, the badge and the order form ---------- */
+  const cart = new Map([["deer", 1]]);           // starts with one piece so the bag is never a blank demo
+  const DEPOSIT = 10000;
+  const byK = (k) => PRODUCTS.find((p) => p.k === k);
+  const name = (p) => (isEn() ? p.en : p.ar);
+  const cur = () => (isEn() ? "IQD" : "د.ع");
+  const priceNode = (n) => el("span", { class: "q-price" }, [el("b", {}, [fmt(n)]), " " + cur()]);
+  const total = () => [...cart].reduce((s, [k, q]) => s + byK(k).price * q, 0);
+  const pieces = () => [...cart.values()].reduce((s, q) => s + q, 0);
+  const count = $("#bagCount");
+
+  function stepper(k, q) {
+    const out = el("output", { "aria-live": "polite" }, [el("span", {}, [String(q)])]);
+    const b = (d, icon, ar, en) => { const x = el("button", { class: "q-icon-btn", type: "button", "aria-label": isEn() ? en : ar }, [ico(icon, "q-ico q-ico--s")]);
+      x.addEventListener("click", () => setQty(k, (cart.get(k) || 0) + d, d)); return x; };
+    return el("div", { class: "q-stepper", role: "group", "aria-label": isEn() ? "Quantity" : "العدد" }, [b(-1, "i-minus", "أنقص", "Decrease"), out, b(1, "i-plus", "زيد", "Increase")]);
+  }
+  let editing = false;
+  function lineItem(k, q) {
+    const p = byK(k);
+    const rm = el("button", { class: "q-remove", type: "button" }, [isEn() ? "Remove" : "شيلها"]);
+    rm.addEventListener("click", () => { const row = rm.closest(".q-line-item"); row.classList.add("is-leaving"); setTimeout(() => setQty(k, 0), 260 * QiladaMotion.tempo); });
+    return el("div", { class: "q-line-item", "data-k": k }, [
+      el("div", { class: "q-card__media" }, [el("img", { class: "is-pack", src: `img/p-${k}.webp`, alt: "" })]),
+      el("div", { class: "q-line-info" }, [
+        el("div", { class: "q-line-top" }, [el("h3", {}, [name(p)]), priceNode(p.price * q)]),
+        el("p", {}, [isEn() ? p.mEn : p.mAr]),
+        el("p", { class: "q-line-qty" }, [isEn() ? `Quantity: ${q}` : `العدد: ${q}`]),
+        el("div", { class: "q-line-ctl" }, [stepper(k, q), rm])]),
+    ]);
+  }
+  function renderBag() {
+    const n = pieces();
+    count.textContent = n || "";
+    $("#bagN").textContent = n ? `(${n})` : "";
+    const body = $("#bagBody"), foot = $("#bagFoot");
+    if (!n) {
+      editing = false; body.classList.remove("is-editing");
+      body.replaceChildren(el("div", { class: "q-empty" }, [ico("i-bag"), el("p", {}, [isEn() ? "Your bag is empty. The piece you love is waiting in the collections." : "سلتك فارغة. القطعة اللي تحبها تنتظرك بالمجموعات."]),
+        el("a", { class: "q-btn q-btn--ghost", href: "#card", "data-close-link": "" }, [el("span", {}, [isEn() ? "See the pieces" : "شوف القطع"])])]));
+      foot.replaceChildren(); foot.hidden = true; return;
+    }
+    foot.hidden = false;
+    body.classList.toggle("is-editing", editing);
+    const edit = el("button", { class: "q-edit", type: "button", "aria-pressed": String(editing) },
+      [...(editing ? [ico("i-check", "q-ico q-ico--s")] : []), el("span", {}, [editing ? (isEn() ? "Done" : "تمّ") : (isEn() ? "Edit the order" : "تعديل الطلب")])]);
+    edit.addEventListener("click", () => { editing = !editing; renderBag(); $("#bagBody .q-edit")?.focus(); });
+    const t = total();
+    body.replaceChildren(
+      el("div", { class: "q-bag-head" }, [el("span", {}, [isEn() ? `${n} ${n > 1 ? "pieces" : "piece"}` : `${n} ${n > 1 ? "قطع" : "قطعة"}`]), edit]),
+      ...[...cart].map(([k, q]) => lineItem(k, q)),
+      el("div", { class: "q-bag-sum" }, [
+        el("div", { class: "q-row is-muted" }, [el("span", {}, [isEn() ? "Gift wrapping and box" : "التغليف والعلبة"]), el("span", {}, [isEn() ? "Included" : "مشمول"])]),
+        el("div", { class: "q-row is-muted" }, [el("span", {}, [isEn() ? "Delivery" : "التوصيل"]), el("span", {}, [isEn() ? "Free" : "مجاني"])])]),
+      el("p", { class: "q-bag-note" }, [ico("i-gift", "q-ico q-ico--s"), el("span", {}, [isEn() ? "Add the engraved name and the song QR code in the order form." : "الاسم المنقوش ورمز الأغنية تضيفهم بفورم الطلب."])]));
+    foot.replaceChildren(
+      el("div", { class: "q-row q-bag-total" }, [el("span", {}, [isEn() ? "Total" : "المجموع"]), priceNode(t)]),
+      el("div", { class: "q-row is-muted" }, [el("span", {}, [isEn() ? "Deposit to confirm" : "العربون لتثبيت الطلب"]), priceNode(DEPOSIT)]),
+      el("a", { class: "q-btn q-btn--block", href: "#fields", "data-close-link": "" }, [el("span", {}, [isEn() ? "Complete the order" : "أكمل الطلب"])]));
+  }
+  function renderSummary() {
+    const box = $("#orderSum"), rows = [...cart].map(([k, q]) => { const p = byK(k);
+      return el("div", { class: "q-row" }, [el("span", {}, [name(p) + (q > 1 ? ` × ${q}` : "")]), priceNode(p.price * q)]); });
+    if (!rows.length) rows.push(el("p", { class: "note" }, [isEn() ? "Your bag is empty: add a piece first." : "السلة فارغة: أضف قطعة أول."]));
+    const t = total();
+    box.replaceChildren(...rows,
+      el("div", { class: "q-row is-muted" }, [el("span", {}, [isEn() ? "Gift wrapping and box" : "التغليف والعلبة"]), el("span", {}, [isEn() ? "Included" : "مشمول"])]),
+      el("div", { class: "q-row is-muted" }, [el("span", {}, [isEn() ? "Delivery" : "التوصيل"]), el("span", {}, [isEn() ? "Free" : "مجاني"])]),
+      el("div", { class: "q-row" }, [el("strong", { style: "font-weight:400" }, [isEn() ? "Total" : "المجموع"]), priceNode(t)]),
+      el("div", { class: "q-row is-muted" }, [el("span", {}, [isEn() ? "Deposit now (Mastercard or Zain Cash)" : "العربون الآن (ماستر أو زين كاش)"]), priceNode(t ? DEPOSIT : 0)]),
+      el("div", { class: "q-row is-muted" }, [el("span", {}, [isEn() ? "On delivery" : "عند الاستلام"]), priceNode(Math.max(0, t - DEPOSIT))]));
+  }
+  function setQty(k, q, dir = 0) {
+    q = Math.max(0, Math.min(9, q));
+    if (q) cart.set(k, q); else cart.delete(k);
+    renderBag(); renderSummary();
+    if (dir && q) { const s = $(`#bagBody [data-k="${k}"] output span`); if (s && !reduce.matches) s.animate([{ transform: `translateY(${dir * 60}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 320 * QiladaMotion.tempo, easing: "cubic-bezier(0.16,1,0.3,1)" }); }
+  }
+  function busy(btn, ms) { btn.setAttribute("aria-busy", "true"); return new Promise((r) => setTimeout(() => { btn.removeAttribute("aria-busy"); r(); }, ms * QiladaMotion.tempo)); }
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-add]"); if (!b || b.getAttribute("aria-busy") === "true") return;
+    e.preventDefault();
+    await busy(b, 650);
+    const k = b.dataset.add; setQty(k, (cart.get(k) || 0) + 1);
+    count.classList.remove("is-bump"); void count.offsetWidth; count.classList.add("is-bump");
+    say(isEn() ? `Added to your bag: ${byK(k).en}` : `انضافت للسلة: ${byK(k).ar}`);
+  });
+  $$("[data-load]").forEach((b) => b.addEventListener("click", async () => { if (b.getAttribute("aria-busy") === "true") return; await busy(b, 1600); say(isEn() ? "Order confirmed" : "انثبت الطلب"); }));
+
+  /* ---------- wishlist heart ---------- */
+  document.addEventListener("click", (e) => {
+    const w = e.target.closest(".q-wish"); if (!w) return;
+    const on = w.getAttribute("aria-pressed") !== "true"; w.setAttribute("aria-pressed", String(on));
+    say(on ? (isEn() ? "Saved to your wishlist" : "انحفظت بالمفضلة") : (isEn() ? "Removed from your wishlist" : "انشالت من المفضلة"));
+  });
+
+  /* ---------- order form: validate on submit, then each field as it is fixed ---------- */
+  const form = $("#order");
+  const digits = (v) => v.replace(/[\s\-()]/g, "").replace(/^\+?964/, "0").replace(/^00964/, "0");
+  const checks = {
+    "f-name": (v) => v.trim().length >= 2,
+    "f-phone": (v) => /^07\d{9}$/.test(digits(v)),
+    "f-gov": (v) => !!v,
+    "f-addr": (v) => v.trim().length >= 3,
+    "f-land": (v) => v.trim().length >= 3,
+  };
+  function check(id) { const f = document.getElementById(id), ok = checks[id](f.value), w = f.closest(".q-field");
+    w.classList.toggle("is-invalid", !ok); f.setAttribute("aria-invalid", String(!ok)); return ok; }
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const bad = Object.keys(checks).filter((id) => { const w = document.getElementById(id).closest(".q-field"); w.classList.remove("is-invalid"); void w.offsetWidth; return !check(id); });
+    if (bad.length) { document.getElementById(bad[0]).focus(); return; }
+    if (!pieces()) { say(isEn() ? "Your bag is empty: add a piece first." : "السلة فارغة: أضف قطعة أول."); return; }
+    await busy($("[type=submit]", form), 1200);
+    showDone(String(1000 + Math.floor(Math.random() * 9000)));
+  });
+  Object.keys(checks).forEach((id) => document.getElementById(id).addEventListener(id === "f-gov" ? "change" : "input", () => { if (document.getElementById(id).closest(".q-field").classList.contains("is-invalid")) check(id); }));
+  /* the order number: four digits, big, with a copy button */
+  function showDone(no) {
+    const box = $("#orderDone");
+    const copy = el("button", { class: "q-copy", type: "button" }, [ico("i-check", "q-ico q-ico--s"), el("span", {}, [isEn() ? "Copy" : "انسخ"])]);
+    copy.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(no); copy.classList.add("is-done"); copy.lastChild.textContent = isEn() ? "Copied" : "انتسخ"; }
+      catch { const r = document.createRange(); r.selectNodeContents($("#orderNo")); getSelection().removeAllRanges(); getSelection().addRange(r); copy.lastChild.textContent = isEn() ? "Selected: press copy" : "تحدّد: اضغط نسخ"; }
+      setTimeout(() => { copy.classList.remove("is-done"); copy.lastChild.textContent = isEn() ? "Copy" : "انسخ"; }, 2200);
+    });
+    box.replaceChildren(
+      el("p", { class: "q-done__t" }, [isEn() ? "We received your order" : "وصلنا طلبك"]),
+      el("div", { class: "q-done__no" }, [el("span", {}, [isEn() ? "Order number" : "رقم الطلب"]), el("b", { id: "orderNo", dir: "ltr" }, [no]), copy]),
+      el("p", { class: "q-hint" }, [isEn() ? "Keep it. We'll message you on WhatsApp within the hour." : "احتفظ بيه. نراسلك على الواتساب خلال ساعة."]));
+    box.hidden = false;
+    if (!reduce.matches) box.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 360 * QiladaMotion.tempo, easing: "cubic-bezier(0.23,1,0.32,1)" });
+  }
+  const engrave = $("#f-engrave"); engrave.addEventListener("input", () => { $("#c-engrave").textContent = `${engrave.value.length}/20`; });
+
+  /* ---------- search: normalised Arabic (أ إ آ → ا، ة → ه، ى → ي، no "ال"), English too ---------- */
+  const CAT = { bird: ["قلادات", "necklace"], infinity: ["قلادات", "necklace"], deer: ["قلادات", "necklace"], sun: ["قلادات", "necklace"], ring: ["خواتم", "ring"], butterfly: ["أساور", "bracelet"] };
+  const TAGS = { bird: "طير عصفور غصن bird branch enamel", ring: "ربيع اخضر زمرد spring green", infinity: "لانهايه حب infinity love gold ذهب", deer: "غزال غزالتي deer gazelle ghazal gold ذهب",
+    sun: "شمس لولو لؤلؤ sun pearl", butterfly: "فراشه زركون butterfly zircon" };
+  const norm = (s) => s.toLowerCase().normalize("NFKD").replace(/[\u064B-\u065F\u0670]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ؤ/g, "و").trim();
+  const hay = Object.fromEntries(PRODUCTS.map((p) => [p.k, norm([p.ar, p.en, p.mAr, p.mEn, ...CAT[p.k], TAGS[p.k]].join(" ")).replace(/(^|\s)ال/g, "$1")]));
+  const qIn = $("#q"), qRes = $("#qResults"), qCount = $("#qCount");
+  function searchCard(p) {
+    const media = el("div", { class: "q-card__media" }, [el("img", { class: "is-pack", src: `img/p-${p.k}.webp`, alt: "" })]);
+    const add = el("button", { class: "q-link q-card__add", type: "button", "data-add": p.k }, [isEn() ? "Add to bag" : "أضف للسلة"]);
+    return el("article", { class: "q-hit" }, [media, el("div", {}, [el("h3", {}, [name(p)]), el("p", {}, [isEn() ? p.mEn : p.mAr])]), el("div", {}, [priceNode(p.price), add])]);
+  }
+  function runSearch() {
+    const terms = norm(qIn.value).split(/\s+/).filter(Boolean).map((w) => w.replace(/^ال/, ""));
+    const hits = terms.length ? PRODUCTS.filter((p) => terms.every((w) => hay[p.k].includes(w))) : PRODUCTS;
+    qRes.replaceChildren(...hits.map(searchCard));
+    if (!terms.length) qCount.textContent = isEn() ? "Every piece" : "كل القطع";
+    else if (hits.length) qCount.textContent = isEn() ? `${hits.length} piece${hits.length > 1 ? "s" : ""} for “${qIn.value.trim()}”` : `${hits.length} ${hits.length > 2 && hits.length < 11 ? "قطع" : "قطعة"} لـ «${qIn.value.trim()}»`;
+    else qCount.textContent = isEn() ? `Nothing for “${qIn.value.trim()}”. Try necklace, ring or pearl.` : `ما لكينا شي لـ «${qIn.value.trim()}». جرّب: قلادة، خاتم، أو لؤلؤ.`;
+    if (!reduce.matches) [...qRes.children].forEach((c, i) => c.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }],
+      { duration: 320 * QiladaMotion.tempo, delay: i * 35 * QiladaMotion.tempo, easing: "cubic-bezier(0.16,1,0.3,1)", fill: "backwards" }));
+  }
+  let qT; qIn.addEventListener("input", () => { clearTimeout(qT); qT = setTimeout(runSearch, 120); });
+  $$("[data-q]").forEach((b) => b.addEventListener("click", () => { qIn.value = isEn() ? b.dataset.en : b.dataset.q; runSearch(); qIn.focus(); }));
+  $("#search").addEventListener("qilada:open", () => { runSearch(); setTimeout(() => qIn.focus(), 60); });
+  // "/" opens search from anywhere (not while typing in a field)
+  addEventListener("keydown", (e) => { if (e.key === "/" && !e.target.closest("input, textarea, select, [contenteditable]")) { e.preventDefault(); openDrawer("search"); } });
+
+  /* ---------- header: the links hide behind the menu button if they would touch the logo ---------- */
+  function fitNav() {
+    const nav = $("nav", hdr); hdr.classList.remove("is-compact");
+    if (getComputedStyle(nav).display === "none") return;
+    const logo = $(".q-header__logo", hdr).getBoundingClientRect(), n = nav.getBoundingClientRect();
+    const gap = 40, rtl = getComputedStyle(hdr).direction === "rtl";
+    if (rtl ? n.left < logo.right + gap : n.right > logo.left - gap) hdr.classList.add("is-compact");
+  }
+
+  /* ---------- language: flips every [data-bidi] zone (the copy lives in data-en) ---------- */
+  const lang = $(".q-lang"), mark = $("i", lang);
+  function placeMark() { const b = $("[aria-pressed=true]", lang), r = b.getBoundingClientRect(), l = lang.getBoundingClientRect();
+    mark.style.inlineSize = r.width + "px"; mark.style.transform = `translateX(${r.left - l.left - 3}px)`; }
+  function setLang(l) {
+    document.documentElement.dataset.view = l;
+    $$("[data-bidi]").forEach((z) => { z.lang = l; z.dir = l === "en" ? "ltr" : "rtl"; });
+    $$("[data-bidi] [data-en], [data-bidi][data-en]").forEach((n) => { if (n.dataset.ar == null) n.dataset.ar = n.textContent; n.textContent = l === "en" ? n.dataset.en : n.dataset.ar; });
+    $$("[data-en-label]").forEach((n) => { if (n.dataset.arLabel == null) n.dataset.arLabel = n.getAttribute("aria-label"); n.setAttribute("aria-label", l === "en" ? n.dataset.enLabel : n.dataset.arLabel); });
+    $$("[data-en-placeholder]").forEach((n) => { if (n.dataset.arPh == null) n.dataset.arPh = n.placeholder; n.placeholder = l === "en" ? n.dataset.enPlaceholder : n.dataset.arPh; });
+    $$("button", lang).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+    renderBag(); renderSummary(); if ($("#search").open) runSearch();
+    requestAnimationFrame(() => { placeMark(); fitNav(); });
+  }
+  lang.addEventListener("click", (e) => { const b = e.target.closest("[data-lang]"); if (b) setLang(b.dataset.lang); });
+  addEventListener("resize", () => { placeMark(); fitNav(); }); document.fonts.ready.then(() => { placeMark(); fitNav(); }); placeMark(); fitNav();
+  renderBag(); renderSummary();
+  // links can open the board in English or with a panel open: ?lang=en  ?open=search|bag|menu
+  const qs = new URLSearchParams(location.search);
+  if (qs.get("lang") === "en") setLang("en");
+  if (["search", "bag", "menu"].includes(qs.get("open"))) addEventListener("load", () => openDrawer(qs.get("open")));
+
+  /* ---------- motion lab: replay buttons ---------- */
+  function hoverDemo(stage) {
+    $$("[data-hover-demo]", stage).forEach((n, i) => {
+      setTimeout(() => n.classList.add("is-hover"), (250 + i * 350) * QiladaMotion.tempo);
+      setTimeout(() => n.classList.remove("is-hover"), (1900 + i * 350) * QiladaMotion.tempo);
+    });
+  }
+  $$(".exp").forEach((exp) => {
+    const btn = $(".replay", exp), stage = $(".exp__stage", exp); if (!btn) return;
+    btn.addEventListener("click", () => { btn.classList.remove("spin"); void btn.offsetWidth; btn.classList.add("spin");
+      if (btn.dataset.replay === "hover") hoverDemo(stage); else $$("[data-demo]", stage).forEach(QiladaMotion.replay); });
+    // the hover demos also play once by themselves when they come into view
+    if (btn.dataset.replay === "hover") new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); hoverDemo(stage); } }, { threshold: .6 }).observe(stage);
+  });
+  $("#replayAll").addEventListener("click", () => {
+    const vis = $$("[data-reveal]").filter((n) => { const r = n.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
+    vis.forEach(QiladaMotion.replay); $$(".exp__stage").filter((s) => { const r = s.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }).forEach(hoverDemo);
+  });
+
+  /* ---------- slow motion ×4 for review ---------- */
+  $$("[data-tempo-toggle]").forEach((b) => b.addEventListener("click", () => {
+    const slow = QiladaMotion.tempo === 1; QiladaMotion.setTempo(slow ? 4 : 1);
+    $$("[data-tempo-toggle]").forEach((x) => { x.setAttribute("aria-pressed", String(slow)); });
+    say(slow ? "الحركة صارت أبطأ أربع مرات" : "رجعت الحركة لسرعتها");
+  }));
+
+  /* ---------- smooth scroll ---------- */
+  addEventListener("DOMContentLoaded", () => {
+    if (!window.Lenis || reduce.matches) return;
+    window.qiladaLenis = new Lenis({ autoRaf: true, lerp: 0.085, wheelMultiplier: 0.9, anchors: { offset: -80 }, stopInertiaOnNavigate: true });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+/* Qilada web fonts — subset woff2, built by tools/build_fonts.py
+   Ohoud and Najwa: licensed by Huthaifa from their designers for this project (confirmed 2026-12-10).
+   Jost and Cormorant Garamond: SIL OFL 1.1.
+   Arabic files carry Arabic only; digits and Latin fall through to Jost (decision: Latin digits 123). */
+
+@font-face {
+  font-family: "Qilada Ohoud Mob";            /* Arabic headings, long kashida */
+  src: url("ohoud-mob-arabic.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+25CC;
+}
+@font-face {
+  font-family: "Qilada Ohoud";                /* Arabic UI: menus, buttons, prices, small titles */
+  src: url("ohoud-arabic.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+25CC;
+}
+@font-face {
+  font-family: "Qilada Najwa";                /* Arabic body text */
+  src: url("najwa-arabic.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+25CC;
+}
+@font-face {
+  font-family: "Qilada Jost";                 /* Latin display, UI, all digits */
+  src: url("jost-latin-var.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Qilada Cormorant";            /* Latin body */
+  src: url("cormorant-latin-var.woff2") format("woff2");
+  font-weight: 300 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Qilada Cormorant";
+  src: url("cormorant-italic-latin-var.woff2") format("woff2");
+  font-weight: 300 700; font-style: italic; font-display: swap;
+}

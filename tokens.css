@@ -1,0 +1,170 @@
+/* ============================================================
+   QILADA — web tokens (phase 2)
+   Colors measured from the logo, identity slides and packaging.
+   Contrast: see replica/brand.md (tools/contrast.py).
+   ============================================================ */
+@import url("fonts/fonts.css");
+
+:root {
+  /* ---------- color: brand ---------- */
+  --q-red:          #830206;  /* Qilada red: logo ground, primary button, brand moments */
+  --q-red-deep:     #5E0105;  /* pressed / footer band */
+  --q-plum:         #6E2639;  /* packaging burgundy: secondary brand surface */
+  --q-cream:        #F1E0C4;  /* page background (identity slides) */
+  --q-cream-light:  #F6E7CA;  /* the mark's cream: text and mark on red */
+  --q-paper:        #FAF3E6;  /* raised surfaces: product tiles, drawers, inputs */
+  --q-champagne:    #DFC3A4;  /* ribbon: hairlines and details on red */
+  --q-gold:         #9C7536;  /* ◇ and hairlines on cream. Large text only (3.2:1) */
+
+  /* ---------- color: text ---------- */
+  --q-ink:          #2A1512;  /* body text, 13.3:1 on cream */
+  --q-ink-soft:     #6A4A3E;  /* secondary text, 6.1:1 on cream */
+
+  /* ---------- color: roles ---------- */
+  --q-bg:           var(--q-cream);
+  --q-surface:      var(--q-paper);
+  --q-text:         var(--q-ink);
+  --q-text-muted:   var(--q-ink-soft);
+  --q-heading:      var(--q-red);
+  --q-accent:       var(--q-red);
+  --q-on-accent:    var(--q-cream-light);
+  --q-line:         color-mix(in srgb, var(--q-red) 28%, transparent);   /* slide frame */
+  --q-line-soft:    color-mix(in srgb, var(--q-ink) 12%, transparent);
+  --q-focus:        var(--q-red);
+  --q-accent-strong: var(--q-red-deep);   /* hover / pressed of the accent */
+  --q-band:         var(--q-red);         /* brand bands: footer, stages, chosen tiles */
+  --q-on-band:      var(--q-cream-light);
+  --q-on-band-soft: var(--q-champagne);
+  --q-ok:           #1F5E3A;              /* "passes" tag */
+  --q-note:         var(--q-gold);        /* "large text only" tag */
+
+  /* ---------- type: families ---------- */
+  --q-font-display: "Qilada Ohoud Mob", "Qilada Jost", system-ui, sans-serif;  /* AR headings */
+  --q-font-ui:      "Qilada Ohoud", "Qilada Jost", system-ui, sans-serif;      /* AR menus, buttons, prices */
+  --q-font-body:    "Qilada Najwa", "Qilada Jost", system-ui, sans-serif;      /* AR body */
+  --q-font-display-en: "Qilada Jost", system-ui, sans-serif;
+  --q-font-body-en: "Qilada Cormorant", Georgia, serif;
+
+  /* ---------- type: scale (mobile → desktop, fluid 375–1440) ---------- */
+  --q-text-display: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);   /* 40 → 72  hero line */
+  --q-text-h1:      clamp(1.75rem, 1.5rem + 1.1vw, 2.5rem);/* 28 → 40  page title */
+  --q-text-h2:      clamp(1.5rem, 1.35rem + 0.6vw, 2rem);  /* 24 → 32  block title */
+  --q-text-h3:      1.25rem;                               /* 20  product name AR */
+  --q-text-body:    1.0625rem;                             /* 17  AR body (Najwa runs small) */
+  --q-text-body-en: 1.1875rem;                             /* 19  Cormorant (small x-height) */
+  --q-text-ui:      0.9375rem;                             /* 15  menus, buttons AR */
+  --q-text-small:   0.8125rem;                             /* 13  meta, legal */
+  --q-text-eyebrow: 0.75rem;                               /* 12  spaced EN labels */
+
+  --q-leading-display: 1.25;
+  --q-leading-heading: 1.35;
+  --q-leading-body-ar: 1.85;   /* Arabic needs more room: rule 13 */
+  --q-leading-body-en: 1.5;
+  --q-tracking-eyebrow: 0.42em;/* "Q I L A D A" spacing from the slides */
+  --q-tracking-ui-en:   0.12em;
+  --q-measure: 34rem;          /* ~60–70 chars; luxury rule: short lines */
+
+  /* ---------- space: 8px base ---------- */
+  --q-space-1: 0.25rem; --q-space-2: 0.5rem; --q-space-3: 1rem; --q-space-4: 1.5rem;
+  --q-space-5: 2rem;    --q-space-6: 3rem;   --q-space-7: 4rem; --q-space-8: 6rem; --q-space-9: 8rem;
+  --q-section: clamp(4rem, 3rem + 5vw, 8rem);
+  --q-gutter:  clamp(1rem, 0.5rem + 2vw, 2rem);
+  --q-max:     80rem;        /* 1280 */
+
+  /* ---------- shape ---------- */
+  --q-radius: 0;             /* the house is square: thin frames, no pills */
+  --q-hairline: 1px;
+  --q-frame-inset: clamp(0.75rem, 0.5rem + 1vw, 1.5rem); /* the slide frame */
+
+  /* ---------- form + state (phase 3) ---------- */
+  --q-border-input: #8C6B5C;   /* field borders: 3.7:1 on cream, 4.35:1 on paper (UI needs 3) */
+  --q-danger:       #B4321A;   /* errors: brick, kept apart from the brand's wine red. 4.75:1 on cream */
+  --q-success:      #1F5E3A;
+  --q-shadow-float: 0 24px 48px -24px rgba(42, 21, 18, .45);   /* only for what truly floats */
+
+  /* ---------- layout (phase 3) ---------- */
+  --q-header-h: clamp(3.75rem, 3.4rem + 1vw, 4.5rem);   /* 60 → 72 */
+  --q-cols: 4;                 /* 4 phone · 8 tablet · 12 desktop (see media rules below) */
+  --q-z-frame: 800; --q-z-header: 850; --q-z-scrim: 900; --q-z-drawer: 910; --q-z-toast: 960; --q-z-signature: 1000;
+
+  /* ---------- motion (phase 3) ----------
+     --q-tempo slows every duration at once: 1 = real speed, 4 = slow-motion review. */
+  --q-tempo: 1;
+  --q-ease-out:    cubic-bezier(0.23, 1, 0.32, 1);     /* UI under 600ms */
+  --q-ease-expo:   cubic-bezier(0.16, 1, 0.3, 1);      /* reveals, line rises, openings */
+  --q-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);    /* wipes, things that travel while visible */
+  --q-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);     /* drawers and sheets */
+  --q-ease-exit:   cubic-bezier(0.55, 0.055, 0.675, 0.19); /* leaving for good, short */
+  --q-dur-press:   calc(160ms * var(--q-tempo));
+  --q-dur-hover:   calc(200ms * var(--q-tempo));
+  --q-dur-ui:      calc(240ms * var(--q-tempo));
+  --q-dur-drawer:  calc(520ms * var(--q-tempo));
+  --q-dur-reveal:  calc(900ms * var(--q-tempo));
+  --q-dur-line:    calc(1000ms * var(--q-tempo));
+  --q-dur-image:   calc(1400ms * var(--q-tempo));
+  --q-dur-image-hover: calc(900ms * var(--q-tempo));
+  --q-stagger-line: 110ms;
+  --q-stagger-item: 80ms;
+  --q-rise: 28px;
+}
+@media (min-width: 700px)  { :root { --q-cols: 8; } }
+@media (min-width: 1100px) { :root { --q-cols: 12; } }
+
+/* ---------- inverse palette (an option): red ground, cream type and marks ----------
+   <html data-palette="inverse">. Only roles change; the brand colours themselves stay the same. */
+:root[data-palette="inverse"] {
+  --q-bg:           var(--q-red);
+  --q-surface:      var(--q-red-deep);
+  --q-text:         var(--q-cream-light);
+  --q-text-muted:   var(--q-champagne);
+  --q-heading:      var(--q-cream-light);
+  --q-accent:       var(--q-cream-light);
+  --q-on-accent:    var(--q-red);
+  --q-accent-strong: var(--q-paper);
+  --q-line:         color-mix(in srgb, var(--q-champagne) 42%, transparent);
+  --q-line-soft:    color-mix(in srgb, var(--q-cream-light) 16%, transparent);
+  --q-focus:        var(--q-cream-light);
+  --q-band:         var(--q-red-deep);
+  --q-ok:           #BFE6C9;
+  --q-note:         var(--q-champagne);
+  --q-border-input: var(--q-champagne);
+  --q-danger:       #FFC9B8;
+  --q-success:      #BFE6C9;
+  color-scheme: dark;
+}
+:root[data-palette="inverse"] .q-divider { color: var(--q-champagne); }
+
+/* reduced motion: fades stay (short), travel goes */
+@media (prefers-reduced-motion: reduce) {
+  :root { --q-rise: 0px; --q-dur-reveal: 300ms; --q-dur-line: 300ms; --q-dur-image: 300ms; --q-dur-drawer: 200ms; --q-dur-image-hover: 0ms; }
+}
+
+/* ---------- base: Arabic first ---------- */
+html[lang="ar"] { direction: rtl; }
+body {
+  background: var(--q-bg); color: var(--q-text);
+  font-family: var(--q-font-body); font-size: var(--q-text-body); line-height: var(--q-leading-body-ar);
+  font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+[lang="en"] { font-family: var(--q-font-body-en); font-size: var(--q-text-body-en); line-height: var(--q-leading-body-en); }
+
+.q-display { font-family: var(--q-font-display); font-size: var(--q-text-display); line-height: var(--q-leading-display); color: var(--q-heading); font-weight: 400; letter-spacing: 0; }
+.q-h1 { font-family: var(--q-font-display); font-size: var(--q-text-h1); line-height: var(--q-leading-heading); color: var(--q-heading); font-weight: 400; }
+.q-h2 { font-family: var(--q-font-display); font-size: var(--q-text-h2); line-height: var(--q-leading-heading); color: var(--q-heading); font-weight: 400; }
+.q-h3 { font-family: var(--q-font-ui); font-size: var(--q-text-h3); line-height: 1.5; color: var(--q-text); }
+.q-ui { font-family: var(--q-font-ui); font-size: var(--q-text-ui); letter-spacing: 0; }
+/* spaced Latin label (masthead "Q I L A D A", bilingual tags). Never stacked as a kicker above a heading. */
+.q-eyebrow { font-family: var(--q-font-display-en); font-size: var(--q-text-eyebrow); letter-spacing: var(--q-tracking-eyebrow); text-transform: uppercase; font-weight: 400; color: var(--q-heading); }
+.q-price { font-family: var(--q-font-ui); font-variant-numeric: tabular-nums lining-nums; }
+[lang="en"] .q-display, [lang="en"] .q-h1, [lang="en"] .q-h2 { font-family: var(--q-font-display-en); font-weight: 400; letter-spacing: 0.04em; }
+
+/* the slides' divider: line ◇ line */
+.q-divider { display: flex; align-items: center; justify-content: center; gap: 0.75rem; color: var(--q-gold); }
+.q-divider::before, .q-divider::after { content: ""; inline-size: 3.5rem; block-size: var(--q-hairline); background: currentColor; opacity: .7; }
+.q-divider > span { inline-size: .45rem; block-size: .45rem; border: var(--q-hairline) solid currentColor; transform: rotate(45deg); }
+
+/* packshots shot on white sit on cream: white turns into the tile color */
+.q-packshot { background: var(--q-paper); }
+.q-packshot img { mix-blend-mode: multiply; }
+
+:focus-visible { outline: 2px solid var(--q-focus); outline-offset: 3px; }
