@@ -1,0 +1,272 @@
+/* ============================================================
+   QILADA — site chrome (phase 4)
+   What every page shares, lifted from the approved components board:
+   header, menu + search + bag + wishlist drawers, toast, language, touch feedback, smooth scroll.
+   Load at the end of <body>, after the page markup:  <script src="site.js"></script>
+   The page talks to it through window.Qilada (products, el(), card(), say(), openDrawer(), isEn()).
+   Every node is built with createElement/textContent: product data from a future CMS can never inject markup.
+   ============================================================ */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const tempo = () => (window.QiladaMotion ? QiladaMotion.tempo : 1);
+  const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+                  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode: keep it for this visit only */ } } };
+
+  /* ---------- sample catalogue (fake until the client sends the real one) ---------- */
+  const PRODUCTS = [
+    { k: "deer", ar: "قلادة الغزال", en: "Deer necklace", mAr: "فضة 925 · طلاء ذهب", mEn: "Silver 925 · gold plated", price: 120000, cat: "necklaces" },
+    { k: "sun", ar: "قلادة شمس اللؤلؤ", en: "Pearl sun necklace", mAr: "فضة 925 · لؤلؤ", mEn: "Silver 925 · pearl", price: 140000, cat: "necklaces", note: ["جديد", "New"] },
+    { k: "infinity", ar: "قلادة اللانهاية", en: "Infinity necklace", mAr: "فضة 925 · طلاء ذهب", mEn: "Silver 925 · gold plated", price: 95000, cat: "necklaces" },
+    { k: "ring", ar: "خاتم الربيع", en: "Spring ring", mAr: "فضة 925 · حجر أخضر", mEn: "Silver 925 · green stone", price: 210000, cat: "rings", note: ["قطعة أخيرة", "Last piece"] },
+    { k: "bird", ar: "قلادة طير الغصن", en: "Branch bird necklace", mAr: "فضة 925 · مينا ملوّنة", mEn: "Silver 925 · enamel", price: 165000, cat: "necklaces" },
+    { k: "butterfly", ar: "سوار الفراشة", en: "Butterfly bracelet", mAr: "فضة 925 · زركون", mEn: "Silver 925 · zircon", price: 110000, cat: "bracelets" },
+  ];
+  const ORDER_URL = document.body.dataset.orderUrl || "components.html#fields";
+  const DEPOSIT = 10000;
+  const fmt = (n) => n.toLocaleString("en-US");
+  const isEn = () => document.documentElement.lang === "en";
+  const T = (ar, en) => (isEn() ? en : ar);
+  const byK = (k) => PRODUCTS.find((p) => p.k === k);
+  const name = (p) => T(p.ar, p.en);
+
+  const el = (tag, attrs = {}, kids = []) => { const n = document.createElement(tag); for (const [a, v] of Object.entries(attrs)) n.setAttribute(a, v); n.append(...kids); return n; };
+  const ico = (id, cls = "q-ico") => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("class", cls); s.setAttribute("aria-hidden", "true");
+    const u = document.createElementNS("http://www.w3.org/2000/svg", "use"); u.setAttribute("href", "#" + id); s.append(u); return s; };
+  const priceNode = (n) => el("span", { class: "q-price" }, [el("b", {}, [fmt(n)]), " " + T("د.ع", "IQD")]);
+
+  /* a product card (phase 3 .q-card): packshot, worn photo on hover/tap, heart, add to bag */
+  function card(p, { worn = `img/e-${p.k}.webp`, href = "#" } = {}) {
+    const kids = [
+      el("div", { class: "q-card__media" }, [el("img", { class: "is-pack", src: `img/p-${p.k}.webp`, alt: "", loading: "lazy", width: "720", height: "900" }),
+                                              el("img", { class: "is-worn", src: worn, alt: "", loading: "lazy", width: "720", height: "900" })]),
+      el("div", { class: "q-card__body" }, [
+        el("h3", { class: "q-card__name" }, [el("a", { href, "data-en": p.en }, [p.ar])]),
+        el("p", { class: "q-card__meta", "data-en": p.mEn }, [p.mAr]),
+        el("p", { class: "q-price" }, [el("b", {}, [fmt(p.price)]), " ", el("span", { "data-en": "IQD" }, ["د.ع"])]),
+        el("button", { class: "q-link q-card__add", type: "button", "data-add": p.k, "data-en": "Add to bag" }, ["أضف للسلة"]),
+      ]),
+    ];
+    if (p.note) kids.unshift(el("span", { class: "q-card__note", "data-en": p.note[1] }, [p.note[0]]));
+    const wish = el("button", { class: "q-icon-btn q-wish", type: "button", "data-k": p.k, "aria-pressed": String(wishSet.has(p.k)), "aria-label": "احفظ " + p.ar, "data-en-label": "Save " + p.en }, [ico("i-heart")]);
+    return el("article", { class: "q-card", "data-k": p.k }, [...kids, wish]);
+  }
+
+  /* ---------- toast ---------- */
+  const toast = $("#toast"); let toastT;
+  function say(text) { toast.textContent = text; toast.classList.add("is-on"); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove("is-on"), 2600 * tempo()); }
+
+  /* ---------- header: a hairline once the page moves under it ---------- */
+  const hdr = $("#hdr");
+  const onScroll = () => hdr.classList.toggle("is-scrolled", scrollY > 8);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  /* ---------- drawers on <dialog>: the browser traps and returns focus ---------- */
+  function openDrawer(id) {
+    const d = document.getElementById(id); if (!d || d.open) return;
+    d.showModal(); window.qiladaLenis?.stop();
+    d.dispatchEvent(new Event("qilada:open"));
+    requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add("is-open")));
+  }
+  function closeDrawer(d) {
+    if (!d || !d.open || d.classList.contains("is-closing")) return;
+    d.classList.remove("is-open"); d.classList.add("is-closing");
+    let fired = false;
+    const done = () => { if (fired) return; fired = true; d.classList.remove("is-closing"); d.close(); window.qiladaLenis?.start(); };
+    const panel = $(".q-drawer__panel", d);
+    panel.addEventListener("transitionend", (e) => { if (e.target === panel) done(); });
+    setTimeout(done, 600 * tempo());
+  }
+  document.addEventListener("click", (e) => {
+    const o = e.target.closest("[data-open]"); if (o) { openDrawer(o.dataset.open); return; }
+    const c = e.target.closest("[data-close], [data-close-link]"); if (c) closeDrawer(c.closest("dialog"));
+  });
+  // search lives inside the menu: the menu steps aside at once and the next panel takes its place
+  document.addEventListener("click", (e) => { const g = e.target.closest("[data-menu-go]"); if (!g) return;
+    const m = $("#menu"); m.classList.remove("is-open", "is-closing"); m.close(); openDrawer(g.dataset.menuGo); });
+  $$("dialog.q-drawer").forEach((d) => d.addEventListener("cancel", (e) => { e.preventDefault(); closeDrawer(d); }));
+
+  /* ---------- the bag (kept for the visit and the next one) ---------- */
+  const cart = new Map((store.get("q-bag") || []).filter(([k]) => byK(k)));
+  const wishSet = new Set((store.get("q-wish") || []).filter((k) => byK(k)));
+  const count = $("#bagCount");
+  const total = () => [...cart].reduce((s, [k, q]) => s + byK(k).price * q, 0);
+  const pieces = () => [...cart.values()].reduce((s, q) => s + q, 0);
+  let editing = false;
+
+  function stepper(k, q) {
+    const out = el("output", { "aria-live": "polite" }, [el("span", {}, [String(q)])]);
+    const b = (d, icon, ar, en) => { const x = el("button", { class: "q-icon-btn", type: "button", "aria-label": T(ar, en) }, [ico(icon, "q-ico q-ico--s")]);
+      x.addEventListener("click", () => setQty(k, (cart.get(k) || 0) + d, d)); return x; };
+    return el("div", { class: "q-stepper", role: "group", "aria-label": T("العدد", "Quantity") }, [b(-1, "i-minus", "أنقص", "Decrease"), out, b(1, "i-plus", "زيد", "Increase")]);
+  }
+  function lineItem(k, q) {
+    const p = byK(k);
+    const rm = el("button", { class: "q-remove", type: "button" }, [T("شيلها", "Remove")]);
+    rm.addEventListener("click", () => { rm.closest(".q-line-item").classList.add("is-leaving"); setTimeout(() => setQty(k, 0), 260 * tempo()); });
+    return el("div", { class: "q-line-item", "data-k": k }, [
+      el("div", { class: "q-card__media" }, [el("img", { class: "is-pack", src: `img/p-${k}.webp`, alt: "" })]),
+      el("div", { class: "q-line-info" }, [
+        el("div", { class: "q-line-top" }, [el("h3", {}, [name(p)]), priceNode(p.price * q)]),
+        el("p", {}, [T(p.mAr, p.mEn)]),
+        el("p", { class: "q-line-qty" }, [T(`العدد: ${q}`, `Quantity: ${q}`)]),
+        el("div", { class: "q-line-ctl" }, [stepper(k, q), rm])]),
+    ]);
+  }
+  function emptyState(icon, ar, en) {
+    return el("div", { class: "q-empty" }, [ico(icon), el("p", {}, [T(ar, en)]),
+      el("a", { class: "q-btn q-btn--ghost", href: "#pieces", "data-close-link": "" }, [el("span", {}, [T("شوف القطع", "See the pieces")])])]);
+  }
+  function renderBag() {
+    const n = pieces();
+    count.textContent = n || ""; $("#bagN").textContent = n ? `(${n})` : "";
+    const body = $("#bagBody"), foot = $("#bagFoot");
+    if (!n) {
+      editing = false; body.classList.remove("is-editing");
+      body.replaceChildren(emptyState("i-bag", "سلتك فارغة. القطعة اللي تحبها تنتظرك بالمجموعات.", "Your bag is empty. The piece you love is waiting in the collections."));
+      foot.replaceChildren(); foot.hidden = true; return;
+    }
+    foot.hidden = false; body.classList.toggle("is-editing", editing);
+    const edit = el("button", { class: "q-edit", type: "button", "aria-pressed": String(editing) },
+      [...(editing ? [ico("i-check", "q-ico q-ico--s")] : []), el("span", {}, [editing ? T("تمّ", "Done") : T("تعديل الطلب", "Edit the order")])]);
+    edit.addEventListener("click", () => { editing = !editing; renderBag(); $("#bagBody .q-edit")?.focus(); });
+    body.replaceChildren(
+      el("div", { class: "q-bag-head" }, [el("span", {}, [isEn() ? `${n} ${n > 1 ? "pieces" : "piece"}` : `${n} ${n > 1 ? "قطع" : "قطعة"}`]), edit]),
+      ...[...cart].map(([k, q]) => lineItem(k, q)),
+      el("div", { class: "q-bag-sum" }, [
+        el("div", { class: "q-row is-muted" }, [el("span", {}, [T("التغليف والعلبة", "Gift wrapping and box")]), el("span", {}, [T("مشمول", "Included")])]),
+        el("div", { class: "q-row is-muted" }, [el("span", {}, [T("التوصيل", "Delivery")]), el("span", {}, [T("مجاني", "Free")])])]),
+      el("p", { class: "q-bag-note" }, [ico("i-gift", "q-ico q-ico--s"), el("span", {}, [T("الاسم المطرّز ورمز الأغنية تضيفهم بفورم الطلب.", "Add the stitched name and the song QR code in the order form.")])]));
+    foot.replaceChildren(
+      el("div", { class: "q-row q-bag-total" }, [el("span", {}, [T("المجموع", "Total")]), priceNode(total())]),
+      el("div", { class: "q-row is-muted" }, [el("span", {}, [T("العربون لتثبيت الطلب", "Deposit to confirm")]), priceNode(DEPOSIT)]),
+      el("a", { class: "q-btn q-btn--block", href: ORDER_URL }, [el("span", {}, [T("أكمل الطلب", "Complete the order")])]));
+  }
+  function setQty(k, q, dir = 0) {
+    q = Math.max(0, Math.min(9, q));
+    if (q) cart.set(k, q); else cart.delete(k);
+    store.set("q-bag", [...cart]); renderBag();
+    if (dir && q && !reduce.matches) { const s = $(`#bagBody [data-k="${k}"] output span`);
+      s?.animate([{ transform: `translateY(${dir * 60}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 320 * tempo(), easing: "cubic-bezier(0.16,1,0.3,1)" }); }
+  }
+  const busy = (btn, ms) => { btn.setAttribute("aria-busy", "true"); return new Promise((r) => setTimeout(() => { btn.removeAttribute("aria-busy"); r(); }, ms * tempo())); };
+  const bump = (c) => { c.classList.remove("is-bump"); void c.offsetWidth; c.classList.add("is-bump"); };
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-add]"); if (!b || b.getAttribute("aria-busy") === "true") return;
+    e.preventDefault(); await busy(b, 650);
+    const k = b.dataset.add; setQty(k, (cart.get(k) || 0) + 1); bump(count);
+    say(T(`انضافت للسلة: ${byK(k).ar}`, `Added to your bag: ${byK(k).en}`));
+  });
+
+  /* ---------- wishlist ---------- */
+  function syncHearts() { $$(".q-wish[data-k]").forEach((w) => w.setAttribute("aria-pressed", String(wishSet.has(w.dataset.k)))); }
+  function renderWish() {
+    const n = wishSet.size;
+    $("#wishCount").textContent = n || ""; $("#wishN").textContent = n ? `(${n})` : ""; $("#wishMenuN").textContent = n || "";
+    const body = $("#wishBody");
+    if (!n) { body.replaceChildren(emptyState("i-heart", "ما حفظت شي بعد. اضغط القلب على أي قطعة حتى تنحفظ هنا.", "Nothing saved yet. Tap the heart on any piece to keep it here.")); return; }
+    body.replaceChildren(...[...wishSet].map((k) => { const p = byK(k);
+      const rm = el("button", { class: "q-remove", type: "button" }, [T("شيلها", "Remove")]);
+      rm.addEventListener("click", () => { wishSet.delete(k); store.set("q-wish", [...wishSet]); syncHearts(); renderWish(); });
+      return el("div", { class: "q-line-item" }, [
+        el("div", { class: "q-card__media" }, [el("img", { class: "is-pack", src: `img/p-${k}.webp`, alt: "" })]),
+        el("div", { class: "q-line-info" }, [el("div", { class: "q-line-top" }, [el("h3", {}, [name(p)]), priceNode(p.price)]), el("p", {}, [T(p.mAr, p.mEn)]),
+          el("div", { class: "q-wish-ctl" }, [el("button", { class: "q-link q-card__add", type: "button", "data-add": k }, [T("أضف للسلة", "Add to bag")]), rm])])]); }));
+  }
+  document.addEventListener("click", (e) => {
+    const w = e.target.closest(".q-wish"); if (!w) return;
+    const k = w.dataset.k, on = !wishSet.has(k); on ? wishSet.add(k) : wishSet.delete(k);
+    store.set("q-wish", [...wishSet]); syncHearts(); renderWish(); bump($("#wishCount"));
+    say(on ? T("انحفظت بالمفضلة", "Saved to your wishlist") : T("انشالت من المفضلة", "Removed from your wishlist"));
+  });
+
+  /* ---------- touch: show on a tap what the mouse shows on hover ---------- */
+  const coarse = matchMedia("(hover: none), (pointer: coarse)");
+  document.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse") return;
+    const b = e.target.closest(".q-btn, .q-link, .q-icon-btn, .q-edit, .q-menu-list a, .q-menu-list button, .q-menu-search, [data-press]"); if (!b) return;
+    b.classList.add("is-pressed");
+    const off = () => setTimeout(() => b.classList.remove("is-pressed"), 380 * tempo());
+    addEventListener("pointerup", off, { once: true }); addEventListener("pointercancel", off, { once: true });
+  }, { passive: true });
+  document.addEventListener("click", (e) => {
+    if (!coarse.matches) return;
+    const c = e.target.closest(".q-card"); if (!c || c.classList.contains("is-sold") || e.target.closest("button")) return;
+    if (!c.classList.contains("is-touched")) { e.preventDefault(); $$(".q-card.is-touched").forEach((x) => x.classList.remove("is-touched")); c.classList.add("is-touched"); }
+  }, true);
+
+  /* ---------- search: normalised Arabic (أ إ آ → ا، ة → ه، ى → ي، no "ال"), English too ---------- */
+  const CAT = { necklaces: ["قلادات", "necklace"], rings: ["خواتم", "ring"], bracelets: ["أساور", "bracelet"], earrings: ["أقراط", "earring"] };
+  const TAGS = { bird: "طير عصفور غصن bird branch enamel", ring: "ربيع اخضر زمرد spring green", infinity: "لانهايه حب infinity love gold ذهب", deer: "غزال غزالتي deer gazelle ghazal gold ذهب",
+    sun: "شمس لولو لؤلؤ sun pearl", butterfly: "فراشه زركون butterfly zircon" };
+  const norm = (s) => s.toLowerCase().normalize("NFKD").replace(/[ً-ٰٟ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ؤ/g, "و").trim();
+  const hay = Object.fromEntries(PRODUCTS.map((p) => [p.k, norm([p.ar, p.en, p.mAr, p.mEn, ...CAT[p.cat], TAGS[p.k] || ""].join(" ")).replace(/(^|\s)ال/g, "$1")]));
+  const qIn = $("#q"), qRes = $("#qResults"), qCount = $("#qCount");
+  function runSearch() {
+    const raw = qIn.value.trim(), terms = norm(raw).split(/\s+/).filter(Boolean).map((w) => w.replace(/^ال/, ""));
+    const hits = terms.length ? PRODUCTS.filter((p) => terms.every((w) => hay[p.k].includes(w))) : PRODUCTS;
+    qRes.replaceChildren(...hits.map((p) => el("article", { class: "q-hit" }, [
+      el("div", { class: "q-card__media" }, [el("img", { class: "is-pack", src: `img/p-${p.k}.webp`, alt: "" })]),
+      el("div", {}, [el("h3", {}, [name(p)]), el("p", {}, [T(p.mAr, p.mEn)])]),
+      el("div", {}, [priceNode(p.price), el("button", { class: "q-link q-card__add", type: "button", "data-add": p.k }, [T("أضف للسلة", "Add to bag")])])])));
+    if (!terms.length) qCount.textContent = T("كل القطع", "Every piece");
+    else if (hits.length) qCount.textContent = isEn() ? `${hits.length} piece${hits.length > 1 ? "s" : ""} for “${raw}”` : `${hits.length} ${hits.length > 2 && hits.length < 11 ? "قطع" : "قطعة"} لـ «${raw}»`;
+    else qCount.textContent = T(`ما لكينا شي لـ «${raw}». جرّب: قلادة، خاتم، أو لؤلؤ.`, `Nothing for “${raw}”. Try necklace, ring or pearl.`);
+    if (!reduce.matches) [...qRes.children].forEach((c, i) => c.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }],
+      { duration: 320 * tempo(), delay: i * 35 * tempo(), easing: "cubic-bezier(0.16,1,0.3,1)", fill: "backwards" }));
+  }
+  let qT; qIn.addEventListener("input", () => { clearTimeout(qT); qT = setTimeout(runSearch, 120); });
+  $$("[data-q]").forEach((b) => b.addEventListener("click", () => { qIn.value = isEn() ? b.dataset.en : b.dataset.q; runSearch(); qIn.focus(); }));
+  $("#search").addEventListener("qilada:open", () => { runSearch(); setTimeout(() => qIn.focus(), 60); });
+  addEventListener("keydown", (e) => { if (e.key === "/" && !e.target.closest("input, textarea, select, [contenteditable]")) { e.preventDefault(); openDrawer("search"); } });
+
+  /* ---------- header: links hide behind ☰ if they would come within 40px of the logo ---------- */
+  function fitNav() {
+    const nav = $("nav", hdr); if (!nav) return; hdr.classList.remove("is-compact");
+    if (getComputedStyle(nav).display === "none") return;
+    const logo = $(".q-header__logo", hdr).getBoundingClientRect(), n = nav.getBoundingClientRect();
+    if (getComputedStyle(hdr).direction === "rtl" ? n.left < logo.right + 40 : n.right > logo.left - 40) hdr.classList.add("is-compact");
+  }
+
+  /* ---------- language: the copy lives in data-en; the choice is remembered ---------- */
+  const lang = $(".q-lang"), mark = $("i", lang);
+  function placeMark() { const b = $("[aria-pressed=true]", lang), r = b.getBoundingClientRect(), l = lang.getBoundingClientRect(); if (!l.width) return;
+    mark.style.inlineSize = r.width + "px"; mark.style.transform = `translateX(${r.left - l.left - 3}px)`; }
+  function setLang(l, remember = true) {
+    const h = document.documentElement; h.lang = l; h.dir = l === "en" ? "ltr" : "rtl"; h.dataset.view = l;
+    $$("[data-en]").forEach((n) => { if (n.dataset.ar == null) n.dataset.ar = n.textContent; n.textContent = l === "en" ? n.dataset.en : n.dataset.ar; });
+    $$("[data-en-label]").forEach((n) => { if (n.dataset.arLabel == null) n.dataset.arLabel = n.getAttribute("aria-label"); n.setAttribute("aria-label", l === "en" ? n.dataset.enLabel : n.dataset.arLabel); });
+    $$("[data-en-placeholder]").forEach((n) => { if (n.dataset.arPh == null) n.dataset.arPh = n.placeholder; n.placeholder = l === "en" ? n.dataset.enPlaceholder : n.dataset.arPh; });
+    $$("[data-en-alt]").forEach((n) => { if (n.dataset.arAlt == null) n.dataset.arAlt = n.alt; n.alt = l === "en" ? n.dataset.enAlt : n.dataset.arAlt; });
+    if (document.body.dataset.titleEn) { document.body.dataset.titleAr ??= document.title; document.title = l === "en" ? document.body.dataset.titleEn : document.body.dataset.titleAr; }
+    $$("button", lang).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+    if (remember) store.set("q-lang", l);
+    renderBag(); renderWish(); if ($("#search").open) runSearch();
+    document.dispatchEvent(new CustomEvent("qilada:lang", { detail: l }));
+    requestAnimationFrame(() => { placeMark(); fitNav(); });
+  }
+  const phone = matchMedia("(max-width: 599px)");
+  function placeLang() { (phone.matches ? $("#langMenu") : $("#langTop")).append(lang); requestAnimationFrame(placeMark); }
+  phone.addEventListener("change", placeLang); placeLang();
+  $("#menu").addEventListener("qilada:open", () => requestAnimationFrame(() => requestAnimationFrame(placeMark)));
+  lang.addEventListener("click", (e) => { const b = e.target.closest("[data-lang]"); if (b) setLang(b.dataset.lang); });
+  addEventListener("resize", () => { placeMark(); fitNav(); });
+  document.fonts.ready.then(() => { placeMark(); fitNav(); });
+
+  /* ---------- smooth scroll ---------- */
+  function startLenis() {
+    if (!window.Lenis || reduce.matches || window.qiladaLenis) return;
+    window.qiladaLenis = new Lenis({ autoRaf: true, lerp: 0.085, wheelMultiplier: 0.9, anchors: { offset: -80 }, stopInertiaOnNavigate: true });
+  }
+  if (document.readyState === "complete") startLenis(); else addEventListener("load", startLenis);
+
+  window.Qilada = { PRODUCTS, el, ico, fmt, card, say, openDrawer, closeDrawer, isEn, T, priceNode, syncHearts, setLang, reduce, store };
+  // the page builds its own content first (window.qiladaPage, defined before this file), then the language is applied to all of it
+  window.qiladaPage?.(window.Qilada);
+
+  const qs = new URLSearchParams(location.search);
+  const startLang = qs.get("lang") || store.get("q-lang");
+  if (startLang === "en") setLang("en", !!qs.get("lang")); else { renderBag(); renderWish(); }
+  requestAnimationFrame(() => { placeMark(); fitNav(); });
+  if (["search", "bag", "menu", "wishD"].includes(qs.get("open"))) addEventListener("load", () => openDrawer(qs.get("open")));
+})();

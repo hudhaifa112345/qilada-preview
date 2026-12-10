@@ -1,0 +1,29 @@
+/* Qilada signature motion. Shown only while <html> has .q-sig-on (first visit). */
+.q-sig {
+  position: fixed; inset: 0; z-index: 1000;
+  display: none; place-items: center;
+  background: var(--q-red, #830206);
+  color: var(--q-cream-light, #F6E7CA);
+}
+.q-sig-on .q-sig { display: grid; }
+.q-sig__stage { display: grid; justify-items: center; gap: clamp(1rem, 3vmin, 1.75rem); transform-origin: 50% 40%; }
+.q-sig__art { inline-size: clamp(15rem, 46vmin, 27rem); block-size: auto; overflow: visible; }
+.q-sig__art path {
+  fill: currentColor; fill-opacity: 0;
+  stroke: currentColor; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round;
+  stroke-dasharray: 1 99999;   /* hidden until the script measures each line */
+}
+.q-sig__name {
+  margin: 0; margin-inline-end: -0.6em; opacity: 0;
+  font: 400 clamp(0.75rem, 0.6rem + 0.5vmin, 0.95rem)/1 var(--q-font-display-en, sans-serif);
+  letter-spacing: 0.6em; color: var(--q-champagne, #DFC3A4);
+}
+.q-sig__skip {
+  position: absolute; inset-block-end: max(1.5rem, env(safe-area-inset-bottom)); inset-inline: 0; margin-inline: auto;
+  inline-size: max-content; padding: .75rem 1rem; min-block-size: 44px;
+  background: none; border: 0; color: inherit; opacity: .6; cursor: pointer;
+  font: 400 .7rem/1 var(--q-font-display-en, sans-serif); letter-spacing: .32em; text-transform: uppercase;
+  transition: opacity var(--q-dur-ui, 240ms) ease;
+}
+.q-sig__skip:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .q-sig__skip:hover { opacity: 1; } }
