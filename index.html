@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>قلادة — حبّ، ذكريات، تفاصيل</title>
-<link rel="stylesheet" href="site.da97c75a.css">
+<link rel="stylesheet" href="site.96026a12.css">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="قلادة دار مجوهرات عراقية: قطع من الفضة تُنقش بالاسم، وتوصل بعلبة هدية لكل محافظات العراق.">
 <meta name="theme-color" content="#5E0105">
@@ -274,7 +274,7 @@
     <div class="pfilter" id="pieceFilter" role="group" aria-label="اعرض حسب المجموعة" data-en-label="Show by collection" data-reveal="fade" data-reveal-delay="200"></div>
     <div class="pieces" id="pieceGrid" data-reveal="stagger" aria-live="polite"></div>
     <p class="pieces__empty" id="pieceEmpty" hidden><span data-en="The pieces of this collection arrive with the full site. Ask us about them on WhatsApp, and we will send you their pictures.">قطع هاي المجموعة تنضاف ويا الموقع الكامل. اسألنا عنها بالواتساب ونرسلك صورها.</span> <a href="https://wa.me/9647749900735" target="_blank" rel="noopener noreferrer" data-en="Ask on WhatsApp">اسأل بالواتساب</a></p>
-    <div class="sec__more"><a class="q-btn" href="#collections"><span data-en="See every piece">شوف كل القطع</span></a></div>
+    <div class="sec__more"><a class="q-btn" href="collection.html"><span data-en="See every piece">شوف كل القطع</span></a></div>
   </section>
 
   <!-- ================= 5. HOW TO ORDER (red) ================= -->
@@ -306,6 +306,7 @@
       <figure class="story__photo" data-reveal="curtain"><div class="frame-photo"><img src="img/home/story-sm.webp" srcset="img/home/story-sm.webp 600w, img/home/story.webp 1000w" sizes="(min-width: 1000px) 26rem, 82vw" decoding="async" alt="قلادة القلب على رقبة جدة" data-en-alt="The heart necklace worn by a grandmother" width="1000" height="1250" fetchpriority="low"></div></figure>
       <div class="story__text">
         <h2 class="sec__t" id="t-story" data-reveal="lines" data-en="The shape changed, the heart stayed">تغيّر الشكل، وبقي القلب</h2>
+        <span class="story__rule" aria-hidden="true"></span>
         <p data-reveal="rise" data-reveal-delay="150" data-en="Qilada began in a small room, with one pair of hands and a notebook of drawings. Today it is a workshop and a team that reaches all of Iraq. We chose the swan because it chooses its partner and stays true to it for life; and when two swans meet, they draw a heart.">بدأت قلادة من غرفة صغيرة، بيدٍ واحدة ودفتر رسومات. واليوم صارت ورشة وفريق يوصل لكل العراق. اخترنا البجعة رمزاً، لأنها تختار رفيقها وتبقى وفيّة له العمر كله، وحين تتقابل بجعتان ترسمان قلباً.</p>
         <p class="story__sign" data-reveal="fade" data-reveal-delay="250" data-en="Ammar Al-Zubaidi, founder of Qilada">عمار الزبيدي، مؤسس قلادة</p>
         <ul class="values" data-reveal="stagger" data-reveal-delay="300">
@@ -319,21 +320,27 @@
   </section>
 </main>
 
-<!-- ================= FOOTER (phase 3 component) ================= -->
-<!-- footer: short on purpose. One line, one row of links, one way to reach us, one legal line -->
+<!-- ================= FOOTER: the last word, a tap-able index, one way to reach us (base.css .ft) ================= -->
 <footer class="q-footer ft">
   <div class="ft__top">
-    <p class="ft__promise" data-en="Love, memories, details.">حبّ، ذكريات، تفاصيل.</p>
-    <nav class="ft__links" aria-label="روابط الصفحة" data-en-label="Page links">
-      <a href="#collections" data-en="Collections">المجموعات</a>
-      <a href="#box" data-en="The name on the box">الاسم على العلبة</a>
-      <a href="#order" data-en="Delivery and deposit">التوصيل والعربون</a>
-      <a href="#story" data-en="Our story">قصتنا</a>
-    </nav>
-    <div class="ft__reach">
-      <a class="q-btn q-btn--on-band" href="https://wa.me/9647749900735" target="_blank" rel="noopener noreferrer"><svg class="q-ico q-ico--s"><use href="#i-whatsapp"/></svg><span data-en="Chat on WhatsApp">تواصل بالواتساب</span></a>
-      <a class="ft__ig" href="https://www.instagram.com/qilada.iq" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام قلادة" data-en-label="Qilada on Instagram"><svg class="q-ico"><use href="#i-instagram"/></svg></a>
+    <div class="ft__brand">
+      <p class="ft__promise" data-en="Love, memories, details.">حبّ، ذكريات، تفاصيل.</p>
+      <div class="ft__reach">
+        <a class="q-btn q-btn--on-band" href="https://wa.me/9647749900735" target="_blank" rel="noopener noreferrer"><svg class="q-ico q-ico--s"><use href="#i-whatsapp"/></svg><span data-en="Chat on WhatsApp">تواصل بالواتساب</span></a>
+        <a class="ft__ig" href="https://www.instagram.com/qilada.iq" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام قلادة" data-en-label="Qilada on Instagram"><svg class="q-ico"><use href="#i-instagram"/></svg></a>
+      </div>
     </div>
+    <nav class="ft__index" aria-labelledby="ft-idx">
+      <h2 class="ft__label" id="ft-idx" data-en="Go to">انتقل إلى</h2>
+      <ul class="ft__links">
+        <li><a href="#collections"><span data-en="Collections">المجموعات</span><svg class="q-ico q-ico--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="#box"><span data-en="Name on the box">الاسم على العلبة</span><svg class="q-ico q-ico--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="#pieces"><span data-en="Most gifted">الأكثر إهداءً</span><svg class="q-ico q-ico--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="#order"><span data-en="Delivery and deposit">التوصيل والعربون</span><svg class="q-ico q-ico--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="#story"><span data-en="Our story">قصتنا</span><svg class="q-ico q-ico--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="collection.html"><span data-en="Every piece">كل القطع</span><svg class="q-ico q-ico--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      </ul>
+    </nav>
   </div>
   <div class="q-footer__legal"><span data-en="© 2026 Qilada · Baghdad">© 2026 قلادة · بغداد</span><span data-en="Crafted in 925 silver · Delivered across Iraq">صياغة فضة 925 · توصيل لكل العراق</span></div>
 </footer>
@@ -344,10 +351,10 @@
   <div class="q-drawer__panel">
     <div class="q-drawer__head"><h2 id="menu-t" data-en="Menu">القائمة</h2><button class="q-icon-btn" type="button" aria-label="سد" data-en-label="Close" data-close><svg class="q-ico"><use href="#i-close"/></svg></button></div>
     <div class="q-drawer__body"><button class="q-menu-search" type="button" data-menu-go="search"><svg class="q-ico"><use href="#i-search"/></svg><span data-en="Search for a piece or a metal">ابحث عن قطعة أو خامة</span><kbd>/</kbd></button><ul class="q-menu-list">
-      <li style="--i:0"><a href="#pieces" data-cat="necklaces" data-close-link><span data-en="Necklaces">قلادات</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
-      <li style="--i:1"><a href="#pieces" data-cat="rings" data-close-link><span data-en="Rings">خواتم</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
-      <li style="--i:2"><a href="#pieces" data-cat="earrings" data-close-link><span data-en="Earrings">أقراط</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
-      <li style="--i:3"><a href="#pieces" data-cat="bracelets" data-close-link><span data-en="Bracelets">أساور</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:0"><a href="collection.html?c=necklaces"><span data-en="Necklaces">قلادات</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:1"><a href="collection.html?c=rings"><span data-en="Rings">خواتم</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:2"><a href="collection.html?c=earrings"><span data-en="Earrings">أقراط</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:3"><a href="collection.html?c=bracelets"><span data-en="Bracelets">أساور</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
       <li style="--i:4"><a href="#box" data-close-link><span data-en="Their name on the box">اسم من تحب على العلبة</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
       <li style="--i:5"><a href="#story" data-close-link><span data-en="Our story">قصتنا</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
       <li style="--i:6"><button type="button" data-menu-go="wishD"><span data-en="Wishlist">المفضلة</span><span class="q-menu-n" id="wishMenuN"></span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></button></li>
@@ -388,7 +395,7 @@
 </dialog>
 <div class="q-toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="home.js?v=f08eb2da"></script>
-<script src="site.js?v=c41a7ca0"></script>
+<script src="home.js?v=460aca75"></script>
+<script src="site.js?v=b9c955fa"></script>
 </body>
 </html>

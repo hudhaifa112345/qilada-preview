@@ -40,6 +40,21 @@
     { k: "bird", ar: "قلادة طير الغصن", en: "Branch bird necklace", mAr: "فضة 925 · مينا ملوّنة", mEn: "Silver 925 · enamel", price: 165000, cat: "necklaces" },
     { k: "butterfly", ar: "سوار الفراشة", en: "Butterfly bracelet", mAr: "فضة 925 · زركون", mEn: "Silver 925 · zircon", price: 110000, cat: "bracelets" },
   ];
+  /* the collections: one list for every page (home strip, collection page, menu). lAr/lEn: the short line; iAr/iEn: the collection page's opening line */
+  const CATS = [
+    { k: "necklaces", img: "cat-necklaces", ar: "قلادات", en: "Necklaces", lAr: "أسماء، قلوب، أجنحة وشموس صغيرة.", lEn: "Names, hearts, wings and small suns.",
+      iAr: "أسماء وقلوب وأجنحة وشموس صغيرة، تنلبس كل يوم وتبقى قريبة من القلب.", iEn: "Names, hearts, wings and small suns, to wear every day, close to the heart." },
+    { k: "rings", img: "cat-rings", ar: "خواتم", en: "Rings", lAr: "للخطوبة والزفاف، وللوعد.", lEn: "For the engagement and the promise.",
+      iAr: "للخطوبة والزفاف وللوعد: فضة تحفظ الكلمة اللي انقالت.", iEn: "For the engagement, the wedding and the promise: silver that keeps the word once said." },
+    { k: "earrings", img: "cat-earrings", ar: "أقراط", en: "Earrings", lAr: "قطع صغيرة تلمع ويا الضحكة.", lEn: "Small pieces that catch a smile.",
+      iAr: "قطع صغيرة تلمع ويا الضحكة، خفيفة على الأذن وتنلبس من الصبح لليل.", iEn: "Small pieces that catch a smile, light enough to wear from morning to night." },
+    { k: "bracelets", img: "cat-bracelets", ar: "أساور", en: "Bracelets", lAr: "لليد اللي تمسك يدك.", lEn: "For the hand that holds yours.",
+      iAr: "لليد اللي تمسك يدك: خيط من فضة، ولمعة زركون.", iEn: "For the hand that holds yours: a thread of silver and a glint of zircon." },
+    { k: "gifts", img: "cat-gifts", ar: "هدايا جاهزة", en: "Gift sets", lAr: "قطعة وعلبة وكارت، جاهزة تنهدى.", lEn: "A piece, its box and a card.",
+      iAr: "قطعة وعلبة وكارت، جاهزة تنهدى من غير ما تحتار.", iEn: "A piece, its box and a card, ready to give without a second thought." },
+  ];
+  // how many pieces, said the way people say it; a collection still empty in the sample says "soon", never "0"
+  const countText = (n) => (n ? [n === 1 ? "قطعة وحدة" : n === 2 ? "قطعتين" : n <= 10 ? `${n} قطع` : `${n} قطعة`, `${n} piece${n > 1 ? "s" : ""}`] : ["قريباً", "Soon"]);
   const ORDER_URL = document.body.dataset.orderUrl || "components.html#fields";
   const DEPOSIT = 10000;
   const fmt = (n) => n.toLocaleString("en-US");
@@ -294,7 +309,7 @@
   if (document.readyState === "complete") bootLenis(); else addEventListener("load", bootLenis);
   window.qiladaLater = { later, loadScript };
 
-  window.Qilada = { PRODUCTS, el, ico, fmt, card, say, openDrawer, closeDrawer, isEn, T, priceNode, syncHearts, setLang, reduce, store };
+  window.Qilada = { PRODUCTS, CATS, countText, el, ico, fmt, card, say, openDrawer, closeDrawer, isEn, T, priceNode, syncHearts, setLang, reduce, store };
   // the page builds its own content first (window.qiladaPage, defined before this file), then the language is applied to all of it
   window.qiladaPage?.(window.Qilada);
 

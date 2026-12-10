@@ -43,15 +43,10 @@ window.qiladaPage = (Q) => {
   }
 
   /* ================= 2. COLLECTIONS STRIP ================= */
-  const CATS = [
-    { img: "cat-necklaces", ar: "قلادات", en: "Necklaces", nAr: "8 قطع", nEn: "8 pieces", lAr: "أسماء، قلوب، أجنحة وشموس صغيرة.", lEn: "Names, hearts, wings and small suns." },
-    { img: "cat-rings", ar: "خواتم", en: "Rings", nAr: "4 قطع", nEn: "4 pieces", lAr: "للخطوبة والزفاف، وللوعد.", lEn: "For the engagement and the promise." },
-    { img: "cat-earrings", ar: "أقراط", en: "Earrings", nAr: "قطعتين", nEn: "2 pieces", lAr: "قطع صغيرة تلمع ويا الضحكة.", lEn: "Small pieces that catch a smile." },
-    { img: "cat-bracelets", ar: "أساور", en: "Bracelets", nAr: "3 قطع", nEn: "3 pieces", lAr: "لليد اللي تمسك يدك.", lEn: "For the hand that holds yours." },
-    { img: "cat-gifts", ar: "هدايا جاهزة", en: "Gift sets", nAr: "3 أطقم", nEn: "3 sets", lAr: "قطعة وعلبة وكارت، جاهزة تنهدى.", lEn: "A piece, its box and a card." },
-  ];
+  // the shared list (site.js), with each count taken from the pieces themselves, so the strip and the collection page always agree
+  const CATS = Q.CATS.map((c) => { const [nAr, nEn] = Q.countText(Q.PRODUCTS.filter((p) => p.cat === c.k).length); return { ...c, nAr, nEn }; });
   const slider = $("#catSlider"), track = $("#catTrack"), bar = $("#catBar");
-  track.append(...CATS.map((c) => el("a", { class: "cat", href: "#pieces", "data-cat": c.img.replace("cat-", ""), draggable: "false" }, [
+  track.append(...CATS.map((c) => el("a", { class: "cat", href: `collection.html?c=${c.img.replace("cat-", "")}`, "data-cat-card": c.img.replace("cat-", ""), draggable: "false" }, [
     el("div", { class: "cat__media" }, [el("img", { src: `img/home/${c.img}.webp`, alt: "", width: "800", height: "1000", loading: "lazy", draggable: "false" })]),
     el("div", { class: "cat__row" }, [el("h3", { "data-en": c.en }, [c.ar]), el("span", { class: "cat__n", "data-en": c.nEn }, [c.nAr])]),
     el("p", { "data-en": c.lEn }, [c.lAr]),
@@ -183,7 +178,7 @@ window.qiladaPage = (Q) => {
   }
   showCat("all", false);
   filt.addEventListener("click", (e) => { const b = e.target.closest("[data-filter]"); if (b) showCat(b.dataset.filter); });
-  // a link with data-cat filters the grid while site.js scrolls to #pieces; a drag on the strip stops its click before it gets here
+  // a link with data-cat filters the grid while site.js scrolls to #pieces (the strip's cards open the collection page instead)
   document.addEventListener("click", (e) => { const a = e.target.closest?.("a[data-cat]"); if (a) showCat(a.dataset.cat); });
 
   /* the winter snow: loaded last, once the page is up and the phone is idle, so it never slows the first view */

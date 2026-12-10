@@ -1,0 +1,149 @@
+/* ============================================================
+   QILADA — base for every page (phase 4): reset, page tiers, header, section grounds, filter chips, piece cards, footer.
+   Load after tokens.css and components.css, before the page's own stylesheet (home.css, collection.css).
+   ============================================================ */
+* { box-sizing: border-box; min-inline-size: 0; }
+html, body { overflow-x: clip; max-inline-size: 100%; overscroll-behavior-x: none; }
+html { scroll-padding-top: calc(var(--q-header-h) + .5rem); scrollbar-gutter: stable; background: var(--q-red-deep); }
+/* one ground under everything: the footer's deep wine. Every band paints its own colour, so the page never shows cream past the last one
+   (a phone's pull past the end, a short page, the browser bar tinted by the page) */
+body { margin: 0; touch-action: pan-y pinch-zoom; background: var(--q-red-deep); }
+html[lang="en"] body { font-family: var(--q-font-body-en); font-size: var(--q-text-body-en); line-height: var(--q-leading-body-en); }
+img { max-inline-size: 100%; display: block; }
+figure { margin: 0; }
+a { color: inherit; }
+.skip { position: fixed; z-index: 2000; inset-block-start: .5rem; inset-inline-start: .5rem; padding: .75rem 1rem; background: var(--q-cream-light); color: var(--q-red);
+  font: var(--q-text-ui)/1 var(--q-font-ui); text-decoration: none; transform: translateY(-160%); transition: transform var(--q-dur-ui) var(--q-ease-out); }
+.skip:focus-visible { transform: none; }
+
+:root {
+  --pad: clamp(1.25rem, .6rem + 3vw, 3rem);           /* one pair of side margins */
+  --sec-y: clamp(4.5rem, 3.2rem + 5vw, 8rem);
+  --beige: var(--q-cream); --red: var(--q-red); --gold: #B48A45; --gold-soft: #E9CF9F;
+  /* one ladder of sizes for the whole site, each step clearly apart from the next:
+     the house name (hero) > a section title > a block title (collection, step, table) > the lead line > body > small print */
+  --t-h2: clamp(2rem, 1.45rem + 2.3vw, 3rem);           /* 32 → 48  section titles */
+  --t-h3: clamp(1.3125rem, 1.2rem + .45vw, 1.5rem);     /* 21 → 24  a collection, a step, the ledger */
+  --t-lead: clamp(1.0625rem, 1rem + .3vw, 1.1875rem);   /* 17 → 19  the line under a title */
+  --t-small: .875rem;                                    /* 14  counts, signatures, notes */
+  --muted: var(--q-ink-soft);
+}
+.sec--red { --muted: rgba(246, 231, 202, .8); }
+
+/* Lenis (self-hosted in vendor/, loaded after the page): its few rules live here, so no stylesheet from another server blocks the first paint */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: hidden; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-autoToggle { transition-property: overflow; transition-duration: 1ms; transition-behavior: allow-discrete; }
+
+/* ================= header: see-through over the rug, deep red the moment the page moves ================= */
+.top { position: fixed; inset-block-start: 0; inset-inline: 0; z-index: var(--q-z-header); }
+/* one dark dress all the way down (home.js); only the ground comes in, fast, so cream words always sit on red */
+.q-header { --hdr-fade: calc(200ms * var(--q-tempo)) cubic-bezier(.4, 0, .2, 1);
+  transition: background-color var(--hdr-fade), color var(--hdr-fade), border-color var(--hdr-fade), -webkit-backdrop-filter var(--hdr-fade), backdrop-filter var(--hdr-fade) !important; }
+.q-header :is(a, button, svg, .q-lang, .q-count) { transition: color var(--hdr-fade), background-color var(--hdr-fade), border-color var(--hdr-fade), fill var(--hdr-fade), stroke var(--hdr-fade), transform var(--q-dur-ui) var(--q-ease-out); }
+.q-header .q-lang i { transition: background-color var(--hdr-fade), transform calc(480ms * var(--q-tempo)) var(--q-ease-expo); }
+.q-header__logo { display: grid; }
+.q-header__logo img { grid-area: 1 / 1; transition: opacity var(--hdr-fade); }
+.q-header .logo-light { opacity: 0; }
+.q-header.is-on-dark { --q-bg: transparent; --q-accent: var(--q-cream-light); --q-text: var(--q-cream-light); --q-on-accent: var(--q-red); --q-line: rgba(246, 231, 202, .45);
+  --q-focus: var(--q-cream-light); background: transparent; color: var(--q-cream-light); border-color: transparent !important; }
+.q-header.is-on-dark .logo-light { opacity: 1; }
+/* once the page moves, the bar gets its own deep-red ground: its links never sit on the hero's words or photo */
+.q-header.is-on-dark.is-scrolled { background: rgba(70, 0, 3, .95); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border-block-end: 1px solid rgba(233, 207, 159, .2) !important; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .q-header.is-on-dark.is-scrolled { background: rgb(70, 0, 3); } }
+.q-header.is-on-dark .logo-dark { opacity: 0; }
+.q-header.is-on-dark .q-lang button[aria-pressed="false"] { color: var(--q-cream-light); }
+@media (prefers-reduced-motion: reduce) { .q-header, .q-header * { transition-duration: 1ms !important; } }
+.q-header nav a { white-space: nowrap; }
+
+/* ================= sections: plain grounds, red and beige in turn ================= */
+.sec { position: relative; padding: var(--sec-y) var(--pad); }
+.sec--beige { background: var(--beige); color: var(--q-ink); }
+.sec--red { background: var(--red); color: var(--q-cream-light); }
+.sec__head { max-inline-size: 36rem; margin: 0 auto clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem); text-align: center; display: grid; justify-items: center; gap: .75rem; }
+.sec__head::after { content: ""; order: 3; inline-size: 7.5rem; block-size: 12px; margin-block-start: .35rem; background: url("patterns/divider.svg") center / contain no-repeat; }
+.sec__t { margin: 0; font: 400 var(--t-h2)/1.35 var(--q-font-display); color: inherit; text-wrap: balance; }
+.sec--beige .sec__t { color: var(--red); }
+[lang="en"] .sec__t { font-family: var(--q-font-display-en); font-weight: 300; line-height: 1.12; }
+.sec__sub { margin: 0; max-inline-size: 32rem; font-size: var(--t-lead); line-height: 1.85; color: var(--muted); text-wrap: pretty; }
+[lang="en"] .sec__sub { line-height: 1.5; }
+.sec__more { display: flex; justify-content: center; margin-block-start: clamp(2.25rem, 1.8rem + 2vw, 3.25rem); }
+.frame-photo { position: relative; overflow: hidden; aspect-ratio: 4 / 5; }
+.frame-photo img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+
+/* ================= 4. FROM THE HOUSE: white cards, one size ================= */
+/* the collection chips: a quiet row of words, the chosen one underlined in red; it scrolls sideways on a phone */
+.pfilter { display: flex; gap: .4rem 1.6rem; justify-content: center; flex-wrap: wrap; max-inline-size: 60rem; margin: 0 auto clamp(1.5rem, 1rem + 1.5vw, 2.25rem); padding-inline: var(--pad); }
+.pfilter__chip { flex: none; position: relative; padding: .55rem 0; border: 0; background: none; color: var(--q-ink-soft); font: .9375rem/1.4 var(--q-font-ui); cursor: pointer; white-space: nowrap;
+  transition: color var(--q-dur-hover, 200ms) ease; -webkit-tap-highlight-color: transparent; }
+.pfilter__chip::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: .2rem; block-size: 1px; background: var(--red); transform: scaleX(0); transition: transform calc(500ms * var(--q-tempo)) var(--q-ease-out); }
+.pfilter__chip[aria-pressed="true"] { color: var(--red); }
+.pfilter__chip[aria-pressed="true"]::after { transform: scaleX(1); }
+@media (hover: hover) and (pointer: fine) { .pfilter__chip:hover { color: var(--red); } }
+.pfilter__chip:focus-visible { outline: 1px solid var(--red); outline-offset: 3px; }
+[lang="en"] .pfilter__chip { font-family: var(--q-font-display-en); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
+@media (max-width: 699px) { .pfilter { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; gap: 1.25rem; } .pfilter::-webkit-scrollbar { display: none; } }
+.pieces__empty { max-inline-size: 30rem; margin: .5rem auto 0; padding: 2.5rem 1.5rem; text-align: center; color: var(--q-ink-soft); line-height: 1.8; border-block: 1px solid color-mix(in srgb, var(--red) 25%, transparent); }
+.pieces__empty a { color: var(--red); text-underline-offset: .3em; }
+.pieces { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; max-inline-size: 60rem; margin-inline: auto; }
+.pieces .q-card { background: #fff; padding: 0 0 1rem; gap: .85rem; color: var(--q-ink); }
+.pieces .q-card__media { background: #fff; }
+.pieces .q-card__media .is-pack { mix-blend-mode: normal; }
+.pieces .q-card__body { padding-inline: .6rem; gap: .2rem; }
+.pieces .q-card__name { font-size: .9375rem; }
+.pieces .q-card__name a { color: inherit; text-decoration: none; }
+.pieces .q-card__meta { font-size: .75rem; }
+.pieces .q-card .q-price { margin: .2rem 0 0; }
+/* "add to bag": a whole, clear button (the partial underline read as broken) */
+.pieces .q-card__add { display: flex; justify-content: center; text-align: center; justify-self: stretch; margin-block-start: .6rem; min-block-size: 2.5rem; padding: 0 .5rem; border: 1px solid var(--red); color: var(--red); background: transparent;
+  font: .875rem/1 var(--q-font-ui); text-decoration: none; transition: background-color var(--q-dur-hover) ease, color var(--q-dur-hover) ease, transform var(--q-dur-press) var(--q-ease-out); }
+.pieces .q-card__add::before, .pieces .q-card__add::after { content: none !important; display: none !important; }
+.pieces .q-card__add:active, .pieces .q-card__add.is-pressed { transform: scale(.97); background: var(--red); color: var(--q-cream-light); }
+@media (hover: hover) and (pointer: fine) { .pieces .q-card__add:hover { background: var(--red); color: var(--q-cream-light); } }
+[lang="en"] .pieces .q-card__add { font-family: var(--q-font-display-en); letter-spacing: .08em; font-size: .75rem; text-transform: uppercase; }
+.pieces .q-card__note { color: var(--red); }
+@media (min-width: 700px) { .pieces { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; } .pieces .q-card__name { font-size: 1.0625rem; } }
+
+/* ================= footer: the house's last word, then an index you can tap.
+   Deep wine, the same ground as the page under it, so the last band runs into the end of the screen with no seam.
+   Each index entry is a row with an arrow and a hairline, a whole 48px target: it reads as a way to go, not as a sentence ================= */
+.ft { background: var(--q-red-deep); padding-block: clamp(3.25rem, 2.4rem + 3.5vw, 5rem) max(1.5rem, env(safe-area-inset-bottom)); }
+.ft__top { max-inline-size: 64rem; margin-inline: auto; display: grid; gap: 2.5rem; }
+.ft__brand { display: grid; justify-items: center; gap: 1.5rem; text-align: center; }
+.ft__promise { margin: 0; font: 400 clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem)/1.4 var(--q-font-display); color: var(--q-cream-light); }
+[lang="en"] .ft__promise { font-family: var(--q-font-display-en); font-weight: 300; line-height: 1.2; }
+.ft__reach { display: flex; align-items: center; gap: .75rem; max-inline-size: 100%; }
+.ft__reach .q-btn { white-space: nowrap; min-inline-size: 0; padding-inline: 1.25rem; }
+@media (max-width: 599px) { [lang="en"] .ft__reach .q-btn { letter-spacing: .05em; padding-inline: 1rem; } }
+.ft__ig { flex: none; display: grid; place-items: center; inline-size: 3rem; block-size: 3rem; border: 1px solid rgba(246, 231, 202, .4); color: inherit;
+  transition: border-color var(--q-dur-hover) ease, background-color var(--q-dur-hover) ease; }
+@media (hover: hover) and (pointer: fine) { .ft__ig:hover { border-color: var(--q-cream-light); } }
+.ft__index { display: grid; gap: .75rem; }
+.ft__label { margin: 0; font: 400 var(--t-small)/1.5 var(--q-font-ui); color: var(--gold-soft); }
+[lang="en"] .ft__label { font-family: var(--q-font-display-en); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; }
+.ft__links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem;
+  border-block-start: 1px solid rgba(246, 231, 202, .2); }
+.ft__links li { border-block-end: 1px solid rgba(246, 231, 202, .2); }
+.ft__links a { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-block-size: 3.25rem; padding-block: .5rem;
+  color: var(--q-cream-light); text-decoration: none; font: 400 1rem/1.4 var(--q-font-ui); -webkit-tap-highlight-color: transparent;
+  transition: color var(--q-dur-hover) ease; }
+.ft__links a .q-ico { flex: none; inline-size: 1.1rem; block-size: 1.1rem; color: var(--gold-soft); transition: transform calc(450ms * var(--q-tempo)) var(--q-ease-expo); }
+[lang="en"] .ft__links a { font-family: var(--q-font-display-en); font-size: .8125rem; letter-spacing: .1em; text-transform: uppercase; }
+.ft__links a:active { color: var(--gold-soft); }
+.ft__links a:active .q-ico { transform: translateX(-5px); } [dir="ltr"] .ft__links a:active .q-ico { transform: translateX(5px) scaleX(-1); }
+@media (hover: hover) and (pointer: fine) { .ft__links a:hover { color: var(--gold-soft); }
+  .ft__links a:hover .q-ico { transform: translateX(-5px); } [dir="ltr"] .ft__links a:hover .q-ico { transform: translateX(5px) scaleX(-1); } }
+.ft__links a:focus-visible { outline: 1px solid var(--gold-soft); outline-offset: 2px; }
+.ft__links a[aria-current="page"] { color: var(--gold-soft); }
+.ft .q-footer__legal { max-inline-size: 64rem; margin: 2.25rem auto 0; padding-block-start: 0; border-block-start: 0; justify-content: center; text-align: center; column-gap: .5rem; row-gap: .15rem; color: rgba(246, 231, 202, .7); }
+.ft .q-footer__legal span + span::before { content: "· "; }
+@media (max-width: 599px) { .ft .q-footer__legal { flex-direction: column; align-items: center; } .ft .q-footer__legal span + span::before { content: none; } }
+@media (min-width: 700px) { .ft__links { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1000px) {   /* the promise and the ways to reach us at the start, the index across from them */
+  .ft__top { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); column-gap: clamp(3rem, 6vw, 6rem); align-items: center; }
+  .ft__brand { justify-items: start; text-align: start; }
+  .ft .q-footer__legal { justify-content: space-between; }
+  .ft .q-footer__legal span + span::before { content: none; }
+}
