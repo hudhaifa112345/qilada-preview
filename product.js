@@ -102,7 +102,7 @@ window.qiladaPage = (Q) => {
   $("#pShip").replaceChildren(...ROWS([
     [["التجهيز", "Ready in"], ["يوم أو يومين بعد العربون", "One or two days after the deposit"]],
     [["التوصيل", "Delivery"], ["مجاني لكل المحافظات", "Free to every governorate"]],
-    [["الدفع", "Payment"], [`عربون ${fmt(Q.bag.DEPOSIT)} د.ع، والباقي عند الاستلام`, `A ${fmt(Q.bag.DEPOSIT)} IQD deposit, the rest on delivery`]],
+    [["الدفع", "Payment"], [`عربون ${fmt(Q.bag.DEPOSIT)} د.ع لكل قطعة، والباقي عند الاستلام`, `A ${fmt(Q.bag.DEPOSIT)} IQD deposit for each piece, the rest on delivery`]],
   ]));
 
   /* ---------- more pieces ---------- */

@@ -70,7 +70,7 @@
   // how many pieces, said the way people say it; a collection still empty in the sample says "soon", never "0"
   const countText = (n) => (n ? [n === 1 ? "قطعة وحدة" : n === 2 ? "قطعتين" : n <= 10 ? `${n} قطع` : `${n} قطعة`, `${n} piece${n > 1 ? "s" : ""}`] : ["قريباً", "Soon"]);
   const ORDER_URL = "bag.html";   // the bag page: the delivery details are asked for there, once, for every piece
-  const DEPOSIT = 10000;
+  const DEPOSIT = 10000;   // for every piece (Huthaifa, 2026-12-11): 3 pieces = 30,000
   const fmt = (n) => n.toLocaleString("en-US");
   const isEn = () => document.documentElement.lang === "en";
   const T = (ar, en) => (isEn() ? en : ar);
@@ -192,7 +192,7 @@
       el("p", { class: "q-bag-note" }, [ico("i-gift", "q-ico q-ico--s"), el("span", {}, [T("النقش والأغنية لكل قطعة، ومعلومات التوصيل، تكتبهم بصفحة السلة.", "Each piece's engraving and song, and the delivery details, go in on the bag page.")])]));
     foot.replaceChildren(
       el("div", { class: "q-row q-bag-total" }, [el("span", {}, [T("المجموع", "Total")]), priceNode(total())]),
-      el("div", { class: "q-row is-muted" }, [el("span", {}, [T("العربون لتثبيت الطلب", "Deposit to confirm")]), priceNode(DEPOSIT)]),
+      el("div", { class: "q-row is-muted" }, [el("span", {}, [T(`العربون (${fmt(DEPOSIT)} لكل قطعة)`, `Deposit (${fmt(DEPOSIT)} a piece)`)]), priceNode(DEPOSIT * n)]),
       el("a", { class: "q-btn q-btn--block", href: ORDER_URL }, [el("span", {}, [T("أتمم الطلب", "Complete the order")])]));
     document.dispatchEvent(new Event("qilada:bag"));
   }
@@ -407,7 +407,7 @@
 
   // the bag page reads and changes the same bag the drawer shows
   const bag = { list: () => [...cart], add: (k) => setQty(k, (cart.get(k) || 0) + 1), set: (k, q) => setQty(k, q), has: (k) => cart.has(k),
-    total, pieces, pers, setPers, clear: () => { cart.clear(); store.set("q-bag", []); renderBag(); }, DEPOSIT };
+    total, pieces, deposit: () => DEPOSIT * pieces(), pers, setPers, clear: () => { cart.clear(); store.set("q-bag", []); renderBag(); }, DEPOSIT };
 
   window.Qilada = { PRODUCTS, CATS, countText, hscroll, bendLid, fitLid, saveOrder, bag, el, ico, fmt, card, say, openDrawer, closeDrawer, isEn, T, priceNode, syncHearts, setLang, reduce, store };
   // the page builds its own content first (window.qiladaPage, defined before this file), then the language is applied to all of it

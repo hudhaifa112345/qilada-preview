@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>سلتك — قلادة</title>
-<link rel="stylesheet" href="site.fc7f953b.css">
+<link rel="stylesheet" href="site.3244010a.css">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="سلتك في قلادة: القطع اللي اخترتها، النقش والأغنية لكل قطعة، ومعلومات التوصيل. والطلب يوصلنا بالواتساب.">
 <meta name="robots" content="noindex">
@@ -252,22 +252,23 @@
               <option value="ذي قار" data-en="Dhi Qar">ذي قار</option>
               <option value="المثنى" data-en="Muthanna">المثنى</option>
             </select><p class="pfield__err" id="oGov-e"></p></div>
-          <div class="pfield"><label for="oAddr" data-en="Address (area, street, house)">العنوان (المنطقة، الشارع، البيت)</label>
-            <input id="oAddr" name="addr" required minlength="3" maxlength="120" autocomplete="street-address" enterkeyhint="next"><p class="pfield__err" id="oAddr-e"></p></div>
+          <div class="pfield"><label for="oAddr" data-en="Area">المنطقة</label>
+            <input id="oAddr" name="addr" required minlength="2" maxlength="60" autocomplete="address-level2" enterkeyhint="next" placeholder="مثلاً: الكرادة، أو المنصور" data-en-placeholder="e.g. Karrada, or Mansour"><p class="pfield__err" id="oAddr-e"></p></div>
           <div class="pfield"><label for="oNear" data-en="Nearest landmark">أقرب نقطة دالة</label>
             <input id="oNear" name="near" required minlength="2" maxlength="80" enterkeyhint="next" placeholder="مثلاً: قرب جامع ... أو مدرسة ..." data-en-placeholder="e.g. next to a mosque, a school, a shop"><p class="pfield__err" id="oNear-e"></p></div>
         </fieldset>
       </div>
 
       <aside class="psum" aria-labelledby="t-sum">
-        <h2 class="psum__t" id="t-sum" data-en="The account">الحساب</h2>
-        <dl class="psum__rows" id="sRows"></dl>
+        <h2 class="psum__t" id="t-sum" data-en="Your order's account">حساب طلبك</h2>
+        <!-- built by bag.js: the pieces (each with a small remove button), the total, then what is paid now and what at the door -->
+        <div class="bacc" id="sRows"></div>
         <button class="q-btn q-btn--block psum__go" type="submit"><span data-en="Complete the order">أتمم الطلب</span></button>
         <div class="bhow">
           <h3 class="bhow__t" data-en="How the order goes">شلون يمشي الطلب</h3>
           <ol class="pflow">
             <li><b data-en="You send the order on WhatsApp">ترسل الطلب بالواتساب</b><span data-en="After “Complete the order”, one tap sends us its number and every detail.">بعد «أتمم الطلب»، بضغطة وحدة يوصلنا رقم الطلب وكل تفاصيله.</span></li>
-            <li><b data-en="We ask for the deposit">نطلب منك العربون</b><span data-en="A Qilada team member replies, asks for a 10,000 IQD deposit and tells you how to send it: Mastercard, Zain Cash, Asia Hawala or Athir.">موظف من قلادة يرد عليك، ويطلب عربون 10,000 د.ع ويكلك شلون تحوّله: ماستر كارد، زين كاش، آسيا حوالة، أو أثير.</span></li>
+            <li><b data-en="We ask for the deposit">نطلب منك العربون</b><span data-en="A Qilada team member replies, asks for the deposit (10,000 IQD for each piece) and tells you how to send it: Mastercard, Zain Cash, Asia Hawala or Athir.">موظف من قلادة يرد عليك، ويطلب العربون (10,000 د.ع لكل قطعة) ويكلك شلون تحوّله: ماستر كارد، زين كاش، آسيا حوالة، أو أثير.</span></li>
             <li><b data-en="We engrave and deliver">ننقش ونوصّل</b><span data-en="Once it arrives we confirm your order and start; the rest is paid on delivery.">أول ما يوصل نثبّت طلبك ونبدي، والباقي تدفعه عند الاستلام.</span></li>
           </ol>
           <p class="bhow__why" data-en="Why a deposit? The piece is made in your name: once engraved, we cannot sell it to anyone else.">ليش العربون؟ لأن القطعة تنسوى باسمكم، وبعد النقش ما نكدر نبيعها لشخص ثاني.</p>
@@ -344,7 +345,7 @@
 </dialog>
 <div class="q-toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="bag.js?v=3150a7b0"></script>
-<script src="site.js?v=4723ef55"></script>
+<script src="bag.js?v=30d9ecce"></script>
+<script src="site.js?v=d527bae6"></script>
 </body>
 </html>
