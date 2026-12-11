@@ -185,6 +185,7 @@ background: var(--_bg); color: var(--_fg); font: var(--q-text-ui)/1 var(--q-font
 -webkit-tap-highlight-color: transparent; user-select: none;
 transition: transform var(--q-dur-press) var(--q-ease-out), color var(--q-dur-hover) ease;
 }
+.q-btn:lang(ar) { word-spacing: .18em; }
 .q-btn:lang(en), [lang="en"] .q-btn { font-family: var(--q-font-display-en); letter-spacing: var(--q-tracking-ui-en); text-transform: uppercase; font-size: .8125rem; }
 .q-btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--_wipe);
 clip-path: inset(0 0 0 100%); transition: clip-path calc(560ms * var(--q-tempo)) var(--q-ease-expo); }

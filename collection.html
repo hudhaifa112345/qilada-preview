@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>المجموعات — قلادة</title>
-<link rel="stylesheet" href="site.eb949c28.css">
+<link rel="stylesheet" href="site.bf96b13f.css">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="مجموعات قلادة: قلادات وخواتم وأقراط وأساور من فضة 925، تصل كل قطعة في علبتها إلى كل محافظات العراق.">
 <meta name="theme-color" content="#5E0105">
@@ -117,6 +117,11 @@
     const d = +(el.dataset.revealDelay || 0);
     el.classList.add("q-in");
     (recipes[kind] || recipes.rise)(el, d);
+    // a safety: if the browser is not painting frames (a tab opened in the background, a slow phone, a screenshot tool),
+    // the animations would hold the words hidden until the next scroll. Whatever has not finished in time is set to its end at once.
+    const all = run.get(el) || [];
+    const latest = all.reduce((m, a) => Math.max(m, (a.effect?.getTiming().delay || 0) + (+a.effect?.getTiming().duration || 0)), 0);
+    setTimeout(() => (run.get(el) || []).forEach((a) => { if (a.playState !== "finished" && a.playState !== "idle") a.finish(); }), latest + 250);
   }
   function cancel(el) { (run.get(el) || []).forEach((a) => a.cancel()); run.set(el, []); restore(el); }
   function replay(el) { cancel(el); el.classList.remove("q-in"); void el.offsetWidth; reveal(el); }
@@ -266,7 +271,7 @@
       <p class="ft__promise" data-en="Love, memories, details.">حبّ، ذكريات، تفاصيل.</p>
       <div class="ft__reach">
         <a class="q-btn q-btn--on-band" href="https://wa.me/9647749900735" target="_blank" rel="noopener noreferrer"><svg class="q-ico q-ico--s"><use href="#i-whatsapp"/></svg><span data-en="Chat on WhatsApp">تواصل عبر واتساب</span></a>
-        <a class="ft__ig" href="https://www.instagram.com/qilada.iq" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام قلادة" data-en-label="Qilada on Instagram"><svg class="q-ico"><use href="#i-instagram"/></svg></a>
+        <a class="ft__ig" href="https://www.instagram.com/qilada.iq" target="_blank" rel="noopener noreferrer" aria-label="حساب قلادة على إنستغرام" data-en-label="Qilada's account on Instagram"><svg class="q-ico"><use href="#i-instagram"/></svg></a>
       </div>
     </div>
   </div>

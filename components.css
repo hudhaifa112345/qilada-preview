@@ -35,6 +35,8 @@ body { caret-color: var(--q-accent); }
   -webkit-tap-highlight-color: transparent; user-select: none;
   transition: transform var(--q-dur-press) var(--q-ease-out), color var(--q-dur-hover) ease;
 }
+/* Ohoud sets its words close together; a little air between them on every Arabic button ("تواصل عبر واتساب" read as one word) */
+.q-btn:lang(ar) { word-spacing: .18em; }
 .q-btn:lang(en), [lang="en"] .q-btn { font-family: var(--q-font-display-en); letter-spacing: var(--q-tracking-ui-en); text-transform: uppercase; font-size: .8125rem; }
 /* hover: a fill wipes in from the reading start (right in Arabic, left in English) */
 .q-btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--_wipe);

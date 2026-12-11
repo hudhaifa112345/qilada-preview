@@ -103,6 +103,11 @@
     const d = +(el.dataset.revealDelay || 0);
     el.classList.add("q-in");
     (recipes[kind] || recipes.rise)(el, d);
+    // a safety: if the browser is not painting frames (a tab opened in the background, a slow phone, a screenshot tool),
+    // the animations would hold the words hidden until the next scroll. Whatever has not finished in time is set to its end at once.
+    const all = run.get(el) || [];
+    const latest = all.reduce((m, a) => Math.max(m, (a.effect?.getTiming().delay || 0) + (+a.effect?.getTiming().duration || 0)), 0);
+    setTimeout(() => (run.get(el) || []).forEach((a) => { if (a.playState !== "finished" && a.playState !== "idle") a.finish(); }), latest + 250);
   }
   function cancel(el) { (run.get(el) || []).forEach((a) => a.cancel()); run.set(el, []); restore(el); }
   function replay(el) { cancel(el); el.classList.remove("q-in"); void el.offsetWidth; reveal(el); }
