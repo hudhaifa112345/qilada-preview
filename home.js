@@ -46,8 +46,8 @@ window.qiladaPage = (Q) => {
   // the shared list (site.js), with each count taken from the pieces themselves, so the strip and the collection page always agree
   const CATS = Q.CATS.map((c) => { const [nAr, nEn] = Q.countText(Q.PRODUCTS.filter((p) => p.cat === c.k).length); return { ...c, nAr, nEn }; });
   const slider = $("#catSlider"), track = $("#catTrack"), bar = $("#catBar");
-  track.append(...CATS.map((c) => el("a", { class: "cat", href: `collection.html?c=${c.img.replace("cat-", "")}`, "data-cat-card": c.img.replace("cat-", ""), draggable: "false" }, [
-    el("div", { class: "cat__media" }, [el("img", { src: `img/home/${c.img}.webp`, alt: "", width: "800", height: "1000", loading: "lazy", draggable: "false" })]),
+  track.append(...CATS.map((c) => el("a", { class: "cat", href: Q.link.collection(c.k), "data-cat-card": c.k, draggable: "false" }, [
+    el("div", { class: "cat__media" }, [el("img", { src: Q.catImg(c), alt: "", width: "800", height: "1000", loading: "lazy", draggable: "false" })]),
     el("div", { class: "cat__row" }, [el("h3", { "data-en": c.en }, [c.ar]), el("span", { class: "cat__n", "data-en": c.nEn }, [c.nAr])]),
     el("p", { "data-en": c.lEn }, [c.lAr]),
   ])));
@@ -134,7 +134,8 @@ window.qiladaPage = (Q) => {
   /* ================= 4. PIECES ================= */
   // the grid opens on the most gifted; a collection card (or a chip, or a menu/footer link) narrows it to that collection
   const grid = $("#pieceGrid"), filt = $("#pieceFilter"), empty = $("#pieceEmpty");
-  const GIFTED = ["deer", "sun", "infinity", "ring", "bird", "butterfly"];
+  // most gifted first: the real site keeps the order set in the dashboard; the preview, the sample order
+  const GIFTED = Q.SERVED ? Q.PRODUCTS.map((p) => p.k) : ["deer", "sun", "infinity", "ring", "bird", "butterfly"];
   const cards = Object.fromEntries(Q.PRODUCTS.map((p) => [p.k, Q.card(p)]));
   const chip = (k, ar, en) => el("button", { type: "button", class: "pfilter__chip", "data-filter": k, "aria-pressed": "false" }, [el("span", { "data-en": en }, [ar])]);
   Q.hscroll(filt);
@@ -144,7 +145,7 @@ window.qiladaPage = (Q) => {
   let current = "";
   function showCat(k, animate = true) {
     if (k === current) return; current = k;
-    const list = k === "all" ? GIFTED.map((g) => cards[g]) : Q.PRODUCTS.filter((p) => p.cat === k).map((p) => cards[p.k]);
+    const list = k === "all" ? GIFTED.map((g) => cards[g]).filter(Boolean) : Q.PRODUCTS.filter((p) => p.cat === k).map((p) => cards[p.k]);
     grid.replaceChildren(...list);
     grid.hidden = !list.length; empty.hidden = !!list.length;
     $$("[data-filter]", filt).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === k)));

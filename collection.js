@@ -19,7 +19,7 @@ window.qiladaPage = (Q) => {
   const LIST = [ALL, ...Q.CATS];
   const byKey = (k) => LIST.find((c) => c.k === k) || ALL;
   const piecesOf = (c) => (c.k === "all" ? Q.PRODUCTS : Q.PRODUCTS.filter((p) => p.cat === c.k));
-  const GIFTED = ["deer", "sun", "infinity", "ring", "bird", "butterfly"];   // most gifted first (sample order)
+  const GIFTED = Q.SERVED ? Q.PRODUCTS.map((p) => p.k) : ["deer", "sun", "infinity", "ring", "bird", "butterfly"];   // most gifted first (the dashboard's order; sample order in the preview)
   const SORTS = {
     gifted: (a, b) => GIFTED.indexOf(a.k) - GIFTED.indexOf(b.k),
     new: (a, b) => (b.note?.[1] === "New") - (a.note?.[1] === "New") || GIFTED.indexOf(a.k) - GIFTED.indexOf(b.k),
@@ -33,7 +33,14 @@ window.qiladaPage = (Q) => {
     $$("[data-en]", root).forEach((n) => { if (n.dataset.ar == null) n.dataset.ar = n.textContent; n.textContent = T(n.dataset.ar, n.dataset.en); });
     $$("[data-en-label]", root).forEach((n) => { if (n.dataset.arLabel == null) n.dataset.arLabel = n.getAttribute("aria-label"); n.setAttribute("aria-label", T(n.dataset.arLabel, n.dataset.enLabel)); });
   }
-  const url = (k) => (k === "all" ? "collection.html" : `collection.html?c=${k}`);
+  const url = (k) => Q.link.collection(k);
+  // which collection a link opens: /collections/rings on the real site, collection.html?c=rings in the preview; null = not a collection link
+  const keyOf = (href) => {
+    const u = new URL(href, location.href);
+    if (u.origin !== location.origin) return null;
+    if (Q.SERVED) { const m = u.pathname.match(/^(?:\/en)?\/collections(?:\/([a-z0-9-]+))?\/?$/); return m ? m[1] || "all" : null; }
+    return (u.pathname.split("/").pop() || "") === "collection.html" ? u.searchParams.get("c") || "all" : null;
+  };
 
   /* ---------- the tabs: built once, each with its count ---------- */
   const tabs = $("#ctabs");
@@ -49,7 +56,7 @@ window.qiladaPage = (Q) => {
   function renderOther(cur) {
     other.replaceChildren(...LIST.filter((c) => c.k !== cur.k).map((c) => { const [nAr, nEn] = Q.countText(piecesOf(c).length);
       return el("a", { class: "ocard", href: url(c.k), "data-c": c.k }, [
-        el("div", { class: "ocard__media" }, [el("img", { src: `img/home/${c.img}.webp`, alt: c.ar, "data-en-alt": c.en, width: "800", height: "1000", loading: "lazy", decoding: "async" })]),
+        el("div", { class: "ocard__media" }, [el("img", { src: Q.catImg(c), alt: c.ar, "data-en-alt": c.en, width: "800", height: "1000", loading: "lazy", decoding: "async" })]),
         el("div", { class: "ocard__row" }, [el("h3", { "data-en": c.en }, [c.ar]), el("span", { class: "ocard__n", "data-en": nEn }, [nAr])])]); }));
   }
 
@@ -61,17 +68,17 @@ window.qiladaPage = (Q) => {
 
   function editorial(c) {   // the collection's worn picture, with its line
     return el("figure", { class: "cedit" }, [
-      el("img", { src: `img/home/${c.img}.webp`, alt: `مجموعة ${c.ar}، ملبوسة`, "data-en-alt": `The ${c.en} collection, worn`, width: "800", height: "1000", loading: "lazy", decoding: "async" }),
+      el("img", { src: Q.catImg(c), alt: `مجموعة ${c.ar}، ملبوسة`, "data-en-alt": `The ${c.en} collection, worn`, width: "800", height: "1000", loading: "lazy", decoding: "async" }),
       el("figcaption", {}, [tr(el("q"), c.lAr, c.lEn), tr(el("span"), c.k === "all" ? "قلادة" : `مجموعة ${c.ar}`, c.k === "all" ? "Qilada" : `The ${c.en} collection`)])]);
   }
   function emptyState(c) {
     const others = Q.CATS.filter((x) => x.k !== c.k && piecesOf(x).length);
     return [
-      el("figure", { class: "cempty__photo" }, [el("img", { src: `img/home/${c.img}.webp`, alt: `مجموعة ${c.ar}`, "data-en-alt": `The ${c.en} collection`, width: "800", height: "1000", loading: "lazy", decoding: "async" })]),
+      el("figure", { class: "cempty__photo" }, [el("img", { src: Q.catImg(c), alt: `مجموعة ${c.ar}`, "data-en-alt": `The ${c.en} collection`, width: "800", height: "1000", loading: "lazy", decoding: "async" })]),
       el("div", { class: "cempty__text" }, [
         tr(el("h2", { class: "cempty__t" }), `${c.ar} تُضاف قريباً`, `${c.en}, coming soon`),
         tr(el("p"), "تُضاف قطع هذه المجموعة مع اكتمال الموقع. اسألنا عنها عبر واتساب، ونرسل إليك صورها وأسعارها.", "The pieces of this collection arrive with the full site. Ask us about them on WhatsApp, and we will send you their pictures and prices."),
-        el("a", { class: "q-btn", href: "https://wa.me/9647749900735", target: "_blank", rel: "noopener noreferrer" }, [Q.ico("i-whatsapp", "q-ico q-ico--s"), tr(el("span"), "اسألنا عبر واتساب", "Ask on WhatsApp")]),
+        el("a", { class: "q-btn", href: `https://wa.me/${Q.WA}`, target: "_blank", rel: "noopener noreferrer" }, [Q.ico("i-whatsapp", "q-ico q-ico--s"), tr(el("span"), "اسألنا عبر واتساب", "Ask on WhatsApp")]),
         el("div", { class: "cempty__go" }, others.map((x) => tr(el("a", { href: url(x.k), "data-c": x.k }), `${x.ar}`, `See ${x.en.toLowerCase()}`)))])];
   }
 
@@ -120,9 +127,9 @@ window.qiladaPage = (Q) => {
 
   // any link to a collection, from the tabs, the menu, the empty state or the other collections: switch in place, then bring the pieces up
   document.addEventListener("click", (e) => {
-    const a = e.target.closest?.('a[href^="collection.html"]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const a = e.target.closest?.("a[href]"); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const k = keyOf(a.getAttribute("href")); if (k == null) return;
     e.preventDefault();
-    const k = new URL(a.href, location.href).searchParams.get("c") || "all";
     const inDrawer = a.closest("dialog");
     if (inDrawer) Q.closeDrawer(inDrawer);
     if (k === cur.k) return;
@@ -130,10 +137,10 @@ window.qiladaPage = (Q) => {
     const open = () => { show(k, { push: true }); window.qiladaLenis ? window.qiladaLenis.scrollTo(0, { immediate: true, force: true }) : scrollTo(0, 0); };
     inDrawer ? setTimeout(open, 360) : open();
   });
-  addEventListener("popstate", () => show(new URLSearchParams(location.search).get("c") || "all"));
+  addEventListener("popstate", () => show(keyOf(location.href) || "all"));
   sortSel.addEventListener("change", () => { sort = sortSel.value in SORTS ? sortSel.value : "gifted"; show(cur.k); });
 
-  show(new URLSearchParams(location.search).get("c") || "all", { animate: false });
+  show(Q.PAGE_KEY || "all", { animate: false });
 
   /* the winter snow over the opening band, loaded last (same as the home page) */
   const bootSnow = () => { const L = window.qiladaLater; if (!L || reduce.matches) return;

@@ -9,7 +9,7 @@ window.qiladaPage = (Q) => {
   const $ = (s, r = document) => r.querySelector(s);
   const { T } = Q;
   $("#hdr").classList.add("is-on-dark");
-  const WA = "9647749900735", MAX = 600;
+  const WA = Q.WA, MAX = 600;
 
   /* the snow over the opening (same as the other pages) */
   const bootSnow = () => { const L = window.qiladaLater; if (!L || Q.reduce.matches) return;

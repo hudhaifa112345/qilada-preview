@@ -11,7 +11,7 @@ window.qiladaPage = (Q) => {
   const { el, T, fmt } = Q;
   $("#hdr").classList.add("is-on-dark");
 
-  const key = new URLSearchParams(location.search).get("p");
+  const key = Q.PAGE_KEY;
   const p = Q.PRODUCTS.find((x) => x.k === key);
   const tr = (n, ar, en) => { n.dataset.ar = ar; n.dataset.en = en; n.textContent = T(ar, en); return n; };
 
@@ -20,7 +20,7 @@ window.qiladaPage = (Q) => {
     $("#piece .pwrap").replaceChildren(el("div", { class: "pmissing" }, [
       tr(el("h1", { class: "pinfo__t" }), "لم نجد هذه القطعة", "We could not find this piece"),
       tr(el("p"), "ربما صار الرابط قديماً؛ قطعنا كلّها من هنا.", "The link may be old. See all our pieces here."),
-      el("a", { class: "q-btn", href: "collection.html" }, [tr(el("span"), "القطع كلّها", "See every piece")])]));
+      el("a", { class: "q-btn", href: Q.link.collection() }, [tr(el("span"), "القطع كلّها", "See every piece")])]));
     renderRelated(null);
     return;
   }
@@ -31,7 +31,7 @@ window.qiladaPage = (Q) => {
   /* ---------- where you are: home / the piece's collection / the piece ---------- */
   const cat = Q.CATS.find((c) => c.k === p.cat);
   const crumb = (href, ar, en) => el("li", {}, [href ? tr(el("a", { href }), ar, en) : tr(el("span", { "aria-current": "page" }), ar, en)]);
-  $("#pCrumb").replaceChildren(crumb("home.html", "الرئيسية", "Home"), ...(cat ? [crumb(`collection.html?c=${cat.k}`, cat.ar, cat.en)] : []), crumb(null, p.ar, p.en));
+  $("#pCrumb").replaceChildren(crumb(Q.link.home(), "الرئيسية", "Home"), ...(cat ? [crumb(Q.link.collection(cat.k), cat.ar, cat.en)] : []), crumb(null, p.ar, p.en));
 
   /* ---------- name, price, and the metal in one short line ---------- */
   tr($("#p-title"), p.ar, p.en);
@@ -43,8 +43,14 @@ window.qiladaPage = (Q) => {
 
   /* ---------- the pictures: the piece alone, then worn ---------- */
   const track = $("#pTrack"), dots = $("#pDots");
-  const SHOTS = [{ src: `img/p-${p.k}.webp`, cls: "is-pack", ar: "القطعة", en: "The piece", altAr: p.ar, altEn: p.en },
-                 { src: `img/e-${p.k}.webp`, cls: "is-worn", ar: "ملبوسة", en: "Worn", altAr: `${p.ar} ملبوسة`, altEn: `${p.en}, worn` }];
+  // the real site: every photo the dashboard holds for the piece, in its order; the preview: the piece alone, then worn
+  const ROLE = { packshot: ["is-pack", "القطعة", "The piece"], on_model: ["is-worn", "ملبوسة", "Worn"], detail: ["is-detail", "تفصيل", "Detail"],
+                 packaging: ["is-box", "في علبتها", "In its box"], editorial: ["is-mood", "", ""] };
+  const SHOTS = p.media?.length
+    ? p.media.map((m) => { const [cls, ar, en] = ROLE[m.role] || ROLE.packshot;
+        return { src: m.src, cls, ar: ar || p.ar, en: en || p.en, altAr: m.altAr || p.ar, altEn: m.altEn || p.en }; })
+    : [{ src: Q.pack(p), cls: "is-pack", ar: "القطعة", en: "The piece", altAr: p.ar, altEn: p.en },
+       { src: Q.worn(p), cls: "is-worn", ar: "ملبوسة", en: "Worn", altAr: `${p.ar} ملبوسة`, altEn: `${p.en}, worn` }];
   track.append(...SHOTS.map((s, i) => el("figure", { class: `pgal__slide ${s.cls}` }, [
     el("img", { src: s.src, alt: s.altAr, "data-en-alt": s.altEn, width: "720", height: "900", ...(i ? { loading: "lazy" } : { fetchpriority: "high" }), decoding: "async", draggable: "false" }),
     tr(el("figcaption"), s.ar, s.en)])));

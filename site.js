@@ -44,9 +44,26 @@
   const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
                   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode: keep it for this visit only */ } } };
 
+  /* ---------- the real site or the design preview ----------
+     The real site (Astro, phase 6) puts its data in <script id="q-data">: the catalogue from the database, the WhatsApp number,
+     the deposit, the page's language and its routes. The design preview (GitHub Pages) has none, and keeps the sample below
+     and its .html files. Every link and picture path goes through these helpers, so the same file serves both. */
+  const SERVED = (() => { try { return JSON.parse(document.getElementById("q-data")?.textContent || "null"); } catch { return null; } })();
+  const A = (p) => (SERVED ? "/" + p : p);   // an asset: absolute on the real site (its pages sit in folders), relative in the preview
+  const LP = SERVED?.lang === "en" ? "/en" : "";
+  const link = {
+    home: () => (SERVED ? LP || "/" : "home.html"),
+    collection: (k) => (SERVED ? `${LP}/collections${k && k !== "all" ? "/" + k : ""}` : k && k !== "all" ? `collection.html?c=${k}` : "collection.html"),
+    piece: (k) => (SERVED ? `${LP}/p/${k}` : `product.html?p=${k}`),
+    bag: () => (SERVED ? `${LP}/bag` : "bag.html"),
+  };
+  // which page this is, and the piece or collection it shows ("" on the collection page = every piece)
+  const PAGE = SERVED?.page || ({ "": "home", "index.html": "home", "home.html": "home", "collection.html": "collection", "product.html": "product", "bag.html": "bag", "story.html": "story", "contact.html": "contact", "message.html": "message" })[location.pathname.split("/").pop()] || "";
+  const PAGE_KEY = SERVED ? SERVED.slug || "" : new URLSearchParams(location.search).get(PAGE === "product" ? "p" : "c") || "";
+
   /* ---------- sample catalogue (fake until the client sends the real one). Prices 59,000 to 69,000 for now (Huthaifa, 2026-12-11).
      plate: each piece's own plating (not every piece is rhodium); to be confirmed piece by piece with the client ---------- */
-  const PRODUCTS = [
+  const PRODUCTS = SERVED?.products || [
     { k: "deer", ar: "قلادة الغزال", en: "Deer necklace", mAr: "فضة 925 · لون ذهبي", mEn: "Silver 925 · golden finish", price: 65000, plate: ["طلاء ذهبي", "Gold plating"], cat: "necklaces" },
     { k: "sun", ar: "قلادة شمس اللؤلؤ", en: "Pearl sun necklace", mAr: "فضة 925 · لؤلؤ", mEn: "Silver 925 · pearl", price: 69000, plate: ["طلاء ذهبي", "Gold plating"], cat: "necklaces", note: ["جديد", "New"] },
     { k: "infinity", ar: "قلادة اللانهاية", en: "Infinity necklace", mAr: "فضة 925 · لون ذهبي", mEn: "Silver 925 · golden finish", price: 59000, plate: ["طلاء ذهبي", "Gold plating"], cat: "necklaces" },
@@ -55,7 +72,7 @@
     { k: "butterfly", ar: "سوار الفراشة", en: "Butterfly bracelet", mAr: "فضة 925 · زركون", mEn: "Silver 925 · zircon", price: 62000, plate: ["طلاء ذهبي", "Gold plating"], cat: "bracelets" },
   ];
   /* the collections: one list for every page (home strip, collection page, menu). lAr/lEn: the short line; iAr/iEn: the collection page's opening line */
-  const CATS = [
+  const CATS = SERVED?.cats || [
     { k: "necklaces", img: "cat-necklaces", ar: "قلادات", en: "Necklaces", lAr: "قلوب، وفراشات، وشموس، وأسماء.", lEn: "Hearts, butterflies, suns and names.",
       iAr: "قلادات فضة عيار 925 بأشكال ناعمة، تُلبس كل يوم، وتليق هديةً.", iEn: "925 silver necklaces in soft shapes, to wear every day or to give." },
     { k: "rings", img: "cat-rings", ar: "خواتم", en: "Rings", lAr: "للخطوبة والزواج، أو هديةً لعزيز.", lEn: "For the engagement, the wedding, or a gift.",
@@ -69,13 +86,16 @@
   ];
   // how many pieces, said the way people say it; a collection still empty in the sample says "soon", never "0"
   const countText = (n) => (n ? [n === 1 ? "قطعة واحدة" : n === 2 ? "قطعتين" : n <= 10 ? `${n} قطع` : `${n} قطعة`, `${n} piece${n > 1 ? "s" : ""}`] : ["قريباً", "Soon"]);
-  const ORDER_URL = "bag.html";   // the bag page: the delivery details are asked for there, once, for every piece
-  const DEPOSIT = 10000;   // for every piece (Huthaifa, 2026-12-11): 3 pieces = 30,000
+  const ORDER_URL = link.bag();   // the bag page: the delivery details are asked for there, once, for every piece
+  const DEPOSIT = SERVED?.deposit ?? 10000;   // for every piece (Huthaifa, 2026-12-11): 3 pieces = 30,000
   const fmt = (n) => n.toLocaleString("en-US");
   const isEn = () => document.documentElement.lang === "en";
   const T = (ar, en) => (isEn() ? en : ar);
   const byK = (k) => PRODUCTS.find((p) => p.k === k);
   const name = (p) => T(p.ar, p.en);
+  // a piece's two photos: from the database on the real site, the sample files in the preview
+  const pack = (p) => p?.img || A(`img/p-${p?.k}.webp`), worn = (p) => p?.worn || A(`img/e-${p?.k}.webp`);
+  const catImg = (c) => c.src || A(`img/home/${c.img}.webp`);
 
   const el = (tag, attrs = {}, kids = []) => { const n = document.createElement(tag); for (const [a, v] of Object.entries(attrs)) n.setAttribute(a, v); n.append(...kids); return n; };
   const ico = (id, cls = "q-ico") => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("class", cls); s.setAttribute("aria-hidden", "true");
@@ -83,10 +103,10 @@
   const priceNode = (n) => el("span", { class: "q-price" }, [el("b", {}, [fmt(n)]), " " + T("د.ع", "IQD")]);
 
   /* a product card (phase 3 .q-card): packshot, worn photo on hover/tap, heart, add to bag */
-  function card(p, { worn = `img/e-${p.k}.webp`, href = `product.html?p=${p.k}` } = {}) {
+  function card(p, { worn: wornSrc = worn(p), href = link.piece(p.k) } = {}) {
     const kids = [
-      el("div", { class: "q-card__media" }, [el("img", { class: "is-pack", src: `img/p-${p.k}.webp`, alt: p.ar, "data-en-alt": p.en, loading: "lazy", width: "720", height: "900" }),
-                                              el("img", { class: "is-worn", src: worn, alt: `${p.ar} ملبوسة`, "data-en-alt": `${p.en}, worn`, loading: "lazy", width: "720", height: "900" })]),
+      el("div", { class: "q-card__media" }, [el("img", { class: "is-pack", src: pack(p), alt: p.ar, "data-en-alt": p.en, loading: "lazy", width: "720", height: "900" }),
+                                              el("img", { class: "is-worn", src: wornSrc, alt: `${p.ar} ملبوسة`, "data-en-alt": `${p.en}, worn`, loading: "lazy", width: "720", height: "900" })]),
       el("div", { class: "q-card__body" }, [
         el("h3", { class: "q-card__name" }, [el("a", { href, "data-en": p.en }, [p.ar])]),
         el("p", { class: "q-card__meta", "data-en": p.mEn }, [p.mAr]),
@@ -168,7 +188,7 @@
     const rm = el("button", { class: "q-remove", type: "button" }, [T("إزالة", "Remove")]);
     rm.addEventListener("click", () => { rm.closest(".q-line-item").classList.add("is-leaving"); setTimeout(() => setQty(k, 0), 260 * tempo()); });
     return el("div", { class: "q-line-item", "data-k": k }, [
-      el("div", { class: "q-card__media" }, [el("img", { class: "is-pack", src: `img/p-${k}.webp`, alt: name(p) })]),
+      el("div", { class: "q-card__media" }, [el("img", { class: "is-pack", src: pack(p), alt: name(p) })]),
       el("div", { class: "q-line-info" }, [
         el("div", { class: "q-line-top" }, [el("h3", {}, [name(p)]), priceNode(p.price * q)]),
         el("p", {}, [T(p.mAr, p.mEn)]),
@@ -183,8 +203,8 @@
   }
   /* "see the pieces" always leads to the collection; on the collection itself it only closes the drawer */
   function browseLink() {
-    const a = el("a", { class: "q-btn q-btn--ghost", href: "collection.html", "data-close-link": "" }, [el("span", {}, [T("تصفّح القطع", "See the pieces")])]);
-    a.addEventListener("click", (e) => { if ((location.pathname.split("/").pop() || "") === "collection.html" && !location.search) e.preventDefault(); });
+    const a = el("a", { class: "q-btn q-btn--ghost", href: link.collection(), "data-close-link": "" }, [el("span", {}, [T("تصفّح القطع", "See the pieces")])]);
+    a.addEventListener("click", (e) => { if (PAGE === "collection" && !PAGE_KEY) e.preventDefault(); });
     return a;
   }
   /* each piece's own touch: the name or phrase engraved on its box, and the song for its QR code.
@@ -237,7 +257,7 @@
     const a = from.getBoundingClientRect(), z = to.getBoundingClientRect();
     if (!z.width) return Promise.resolve();
     const S = 72, x0 = a.left + a.width / 2 - S / 2, y0 = a.top + a.height / 2 - S / 2, x1 = z.left + z.width / 2 - S / 2, y1 = z.top + z.height / 2 - S / 2;
-    const tile = el("div", { class: "q-fly", "aria-hidden": "true" }, [el("img", { src: `img/p-${k}.webp`, alt: "", width: "720", height: "900" })]);
+    const tile = el("div", { class: "q-fly", "aria-hidden": "true" }, [el("img", { src: pack(byK(k)), alt: "", width: "720", height: "900" })]);
     document.body.append(tile);
     // a quadratic arc: it rises first, then swings across into the icon (the icon sits at the top, so the arc never leaves the screen)
     const cx = x0 + (x1 - x0) * .15, cy = Math.max(8, y1 + (y0 - y1) * .1);
@@ -263,8 +283,11 @@
   }
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-add]"); if (!b || b.getAttribute("aria-busy") === "true") return;
-    e.preventDefault(); await busy(b, 220);
+    e.preventDefault();
     const k = b.dataset.add;
+    // a piece the dashboard marked sold out stays on show, but does not go into the bag
+    if (byK(k)?.soldOut) { say(T(`نفدت هذه القطعة: ${byK(k).ar}`, `This piece has sold out: ${byK(k).en}`)); return; }
+    await busy(b, 220);
     await flyToBag(b, k);
     setQty(k, (cart.get(k) || 0) + 1); bump(count);
     say(T(`أُضيفت إلى السلة: ${byK(k).ar}`, `Added to your bag: ${byK(k).en}`));
@@ -272,7 +295,7 @@
 
   /* ---------- wishlist ---------- */
   function syncHearts() { $$(".q-wish[data-k]").forEach((w) => w.setAttribute("aria-pressed", String(wishSet.has(w.dataset.k)))); }
-  const WA_NO = "9647749900735";
+  const WA_NO = SERVED?.wa || "9647749900735";
   function renderWish() {
     const n = wishSet.size;
     $("#wishCount").textContent = n || ""; $("#wishN").textContent = n ? `(${n})` : ""; const wm = $("#wishMenuN"); if (wm) wm.textContent = n || "";
@@ -280,13 +303,13 @@
     let foot = $("#wishFoot"); if (!foot) { foot = el("div", { class: "q-drawer__foot q-wish-foot", id: "wishFoot" }); panel.append(foot); }
     if (!n) { body.replaceChildren(emptyState("i-heart", "لم تحفظ شيئاً بعد؛ القلب على أي قطعة يحفظها هنا.", "Nothing saved yet. Tap the heart on any piece to keep it here."));
       foot.replaceChildren(); foot.hidden = true; return; }
-    body.replaceChildren(...[...wishSet].map((k) => { const p = byK(k), href = `product.html?p=${k}`;
+    body.replaceChildren(...[...wishSet].map((k) => { const p = byK(k), href = link.piece(k);
       // remove: a small quiet ×, kept apart from "add to bag" so it is not pressed by mistake
       const rm = el("button", { class: "q-wish-rm", type: "button", "aria-label": T(`أزل ${p.ar} من المفضلة`, `Remove ${p.en} from your wishlist`) }, [ico("i-close", "q-ico q-ico--s")]);
       rm.addEventListener("click", () => { wishSet.delete(k); store.set("q-wish", [...wishSet]); syncHearts(); renderWish(); say(T("أُزيلت من المفضلة", "Removed from your wishlist")); });
       // the picture and the name open the piece (to see it, or to set its engraving and song)
       return el("div", { class: "q-line-item q-wish-item" }, [
-        el("a", { class: "q-card__media q-wish-media", href, tabindex: "-1", "aria-hidden": "true" }, [el("img", { class: "is-pack", src: `img/p-${k}.webp`, alt: "", width: "720", height: "900", loading: "lazy" })]),
+        el("a", { class: "q-card__media q-wish-media", href, tabindex: "-1", "aria-hidden": "true" }, [el("img", { class: "is-pack", src: pack(p), alt: "", width: "720", height: "900", loading: "lazy" })]),
         el("div", { class: "q-line-info" }, [el("div", { class: "q-line-top" }, [el("h3", {}, [el("a", { class: "q-wish-name", href }, [name(p)])]), rm]),
           el("p", {}, [T(p.mAr, p.mEn)]), priceNode(p.price),
           el("button", { class: "q-btn q-btn--ghost q-wish-add", type: "button", "data-add": k }, [el("span", {}, [T("أضف للسلة", "Add to bag")])])])]); }));
@@ -317,14 +340,19 @@
     $$("[data-cat-count]").forEach((n) => { n.textContent = countText(PRODUCTS.filter((p) => p.cat === n.dataset.catCount).length)[isEn() ? 1 : 0]; });
   }
   (() => {
-    const page = location.pathname.split("/").pop() || "index.html", c = new URLSearchParams(location.search).get("c") || "all";
+    const page = location.pathname.split("/").pop() || "index.html", c = PAGE_KEY || "all";
+    const trim = (x) => x.replace(/\/$/, "") || "/";
     $$("#menu a[href]").forEach((a) => {
       const u = new URL(a.getAttribute("href"), location.href);
-      if (u.hash || (u.pathname.split("/").pop() || "index.html") !== page) return;
-      if (a.dataset.menuCat && a.dataset.menuCat !== c) return;
+      if (u.hash) return;
+      if (SERVED) { if (trim(u.pathname) !== trim(location.pathname)) return; }   // the real site: the path names the collection
+      else {
+        if ((u.pathname.split("/").pop() || "index.html") !== page) return;
+        if (a.dataset.menuCat && a.dataset.menuCat !== c) return;
+      }
       a.setAttribute("aria-current", "page");
     });
-    if (page === "collection.html") setAcc(true);   // on the collection page the collections stand open
+    if (PAGE === "collection") setAcc(true);   // on the collection page the collections stand open
   })();
   menuCounts();
 
@@ -356,13 +384,13 @@
   const TAGS = { bird: "طير عصفور غصن bird branch enamel", ring: "ربيع اخضر زمرد spring green", infinity: "لانهايه حب infinity love", deer: "غزال غزالتي deer gazelle ghazal",
     sun: "شمس لولو لؤلؤ sun pearl", butterfly: "فراشه زركون butterfly zircon" };
   const norm = (s) => s.toLowerCase().normalize("NFKD").replace(/[ً-ٰٟ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ؤ/g, "و").trim();
-  const hay = Object.fromEntries(PRODUCTS.map((p) => [p.k, norm([p.ar, p.en, p.mAr, p.mEn, ...CAT[p.cat], TAGS[p.k] || "", "فضه silver"].join(" ")).replace(/(^|\s)ال/g, "$1")]));
+  const hay = Object.fromEntries(PRODUCTS.map((p) => [p.k, norm([p.ar, p.en, p.mAr, p.mEn, ...(CAT[p.cat] || []), p.tags || TAGS[p.k] || "", "فضه silver"].join(" ")).replace(/(^|\s)ال/g, "$1")]));
   const qIn = $("#q"), qRes = $("#qResults"), qCount = $("#qCount");
   function runSearch() {
     const raw = qIn.value.trim(), terms = norm(raw).split(/\s+/).filter(Boolean).map((w) => w.replace(/^ال/, ""));
     const hits = terms.length ? PRODUCTS.filter((p) => terms.every((w) => hay[p.k].includes(w))) : PRODUCTS;
     qRes.replaceChildren(...hits.map((p) => el("article", { class: "q-hit" }, [
-      el("div", { class: "q-card__media" }, [el("img", { class: "is-pack", src: `img/p-${p.k}.webp`, alt: "" })]),
+      el("div", { class: "q-card__media" }, [el("img", { class: "is-pack", src: pack(p), alt: "" })]),
       el("div", {}, [el("h3", {}, [name(p)]), el("p", {}, [T(p.mAr, p.mEn)])]),
       el("div", {}, [priceNode(p.price), el("button", { class: "q-link q-card__add", type: "button", "data-add": p.k }, [T("أضف للسلة", "Add to bag")])])])));
     if (!terms.length) qCount.textContent = T("كل القطع", "Every piece");
@@ -405,7 +433,17 @@
   function placeLang() { (phone.matches ? $("#langMenu") : $("#langTop")).append(lang); requestAnimationFrame(placeMark); }
   phone.addEventListener("change", placeLang); placeLang();
   $("#menu").addEventListener("qilada:open", () => requestAnimationFrame(() => requestAnimationFrame(placeMark)));
-  lang.addEventListener("click", (e) => { const b = e.target.closest("[data-lang]"); if (b) setLang(b.dataset.lang); });
+  lang.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-lang]"); if (!b) return;
+    // the real site: each language has its own address (/ and /en/), so the other language is the same page at its own address
+    // (read from the address now, not at load: the collection page changes its address in place)
+    if (SERVED) {
+      if (b.dataset.lang === SERVED.lang) return;
+      const path = location.pathname, to = b.dataset.lang === "en" ? "/en" + (path === "/" ? "/" : path) : path.replace(/^\/en(?=\/|$)/, "") || "/";
+      store.set("q-lang", b.dataset.lang); location.href = to + location.search + location.hash; return;
+    }
+    setLang(b.dataset.lang);
+  });
   addEventListener("resize", () => { placeMark(); fitNav(); });
   document.fonts.ready.then(() => { placeMark(); fitNav(); });
 
@@ -417,11 +455,12 @@
     window.qiladaLenis.on("scroll", onScroll);   // the header follows the smooth scroll too
   }
   const later = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 600));
-  const loadScript = (src) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.async = true; s.onload = ok; s.onerror = no; document.head.append(s); });
+  // a page's relative path (seasons/…) resolves through A(), so it works from any folder of the real site
+  const loadScript = (src) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = /^(https?:|\/)/.test(src) ? src : A(src); s.async = true; s.onload = ok; s.onerror = no; document.head.append(s); });
   function bootLenis() {
     if (window.Lenis) return startLenis();
     if (reduce.matches || coarse.matches) return;
-    later(() => loadScript(document.body.dataset.lenisSrc || "vendor/lenis.min.js").then(startLenis, () => {}));
+    later(() => loadScript(document.body.dataset.lenisSrc || A("vendor/lenis.min.js")).then(startLenis, () => {}));
   }
   if (document.readyState === "complete") bootLenis(); else addEventListener("load", bootLenis);
   window.qiladaLater = { later, loadScript };
@@ -502,13 +541,14 @@
   const bag = { list: () => [...cart], add: (k) => setQty(k, (cart.get(k) || 0) + 1), set: (k, q) => setQty(k, q), has: (k) => cart.has(k),
     total, pieces, deposit: () => DEPOSIT * pieces(), pers, setPers, clear: () => { cart.clear(); store.set("q-bag", []); renderBag(); }, DEPOSIT };
 
-  window.Qilada = { PRODUCTS, CATS, countText, hscroll, bendLid, fitLid, saveOrder, bag, el, ico, fmt, card, say, openDrawer, closeDrawer, isEn, T, priceNode, syncHearts, setLang, reduce, store };
+  window.Qilada = { SERVED, A, link, PAGE, PAGE_KEY, pack, worn, catImg, WA: WA_NO, PRODUCTS, CATS, countText, hscroll, bendLid, fitLid, saveOrder, bag, el, ico, fmt, card, say, openDrawer, closeDrawer, isEn, T, priceNode, syncHearts, setLang, reduce, store };
   // the page builds its own content first (window.qiladaPage, defined before this file), then the language is applied to all of it
   window.qiladaPage?.(window.Qilada);
 
   const qs = new URLSearchParams(location.search);
-  const startLang = qs.get("lang") || store.get("q-lang");
-  if (startLang === "en") setLang("en", !!qs.get("lang")); else { renderBag(); renderWish(); }
+  // the real site's address decides the language (the server already wrote the page in it); the preview remembers the choice
+  const startLang = SERVED ? SERVED.lang : qs.get("lang") || store.get("q-lang");
+  if (startLang === "en") setLang("en", !SERVED && !!qs.get("lang")); else { renderBag(); renderWish(); }
   requestAnimationFrame(() => { placeMark(); fitNav(); });
   if (["search", "bag", "menu", "wishD"].includes(qs.get("open"))) addEventListener("load", () => openDrawer(qs.get("open")));
 })();

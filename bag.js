@@ -12,7 +12,7 @@ window.qiladaPage = (Q) => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const { el, ico, T, fmt } = Q;
   const reduce = Q.reduce;
-  const WA = "9647749900735", DEPOSIT = Q.bag.DEPOSIT;   // for every piece: the order's deposit is DEPOSIT × pieces
+  const WA = Q.WA, DEPOSIT = Q.bag.DEPOSIT;   // for every piece: the order's deposit is DEPOSIT × pieces
   $("#hdr").classList.add("is-on-dark");
   const byK = (k) => Q.PRODUCTS.find((p) => p.k === k);
   const nameOf = (p) => T(p.ar, p.en);
@@ -35,7 +35,7 @@ window.qiladaPage = (Q) => {
     // the box beside the engraving: the name shows on its lid in silver as it is typed, as on the piece's page
     const lidName = el("span", { class: "ptouch__name" }), plane = el("div", { class: "ptouch__plane" }, [lidName]);
     const boxFig = el("figure", { class: "ptouch__box bitem__box", "aria-hidden": "true" }, [
-      el("img", { src: "img/home/box-sm.webp", alt: "", width: "700", height: "875", loading: "lazy", decoding: "async", draggable: "false" }), plane]);
+      el("img", { src: Q.A("img/home/box-sm.webp"), alt: "", width: "700", height: "875", loading: "lazy", decoding: "async", draggable: "false" }), plane]);
     const paintLid = (v) => { const shown = v || T("اسم من تحب", "Their name"); lidName.textContent = shown; lidName.classList.toggle("is-sample", !v);
       lidName.lang = /[\u0600-\u06FF]/.test(shown) ? "ar" : "en"; Q.fitLid(lidName); };
     new ResizeObserver(() => { Q.bendLid(boxFig, plane); paintLid(Q.bag.pers(k).engrave); }).observe(boxFig);
@@ -45,9 +45,9 @@ window.qiladaPage = (Q) => {
       return el("div", { class: "pfield" }, [el("label", { for: id }, [el("span", {}, [label]), ...(opt ? [el("small", {}, [T("اختياري", "Optional")])] : [])]), inp]);
     };
     return el("article", { class: "bitem", "data-k": k }, [
-      el("a", { class: "bitem__img", href: `product.html?p=${k}` }, [el("img", { src: `img/p-${k}.webp`, alt: nameOf(p), width: "720", height: "900" })]),
+      el("a", { class: "bitem__img", href: Q.link.piece(k) }, [el("img", { src: Q.pack(p), alt: nameOf(p), width: "720", height: "900" })]),
       el("div", { class: "bitem__info" }, [
-        el("div", { class: "bitem__top" }, [el("h3", {}, [el("a", { href: `product.html?p=${k}` }, [nameOf(p)])]), money(p.price * q)]),
+        el("div", { class: "bitem__top" }, [el("h3", {}, [el("a", { href: Q.link.piece(k) }, [nameOf(p)])]), money(p.price * q)]),
         el("p", { class: "bitem__meta" }, [T(p.mAr, p.mEn)]),
         el("div", { class: "bitem__ctl" }, [el("div", { class: "q-stepper", role: "group", "aria-label": T("العدد", "Quantity") },
           [minus, el("output", { "aria-live": "polite" }, [el("span", {}, [String(q)])]), plus]), rm])]),
@@ -90,7 +90,7 @@ window.qiladaPage = (Q) => {
         r.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateX(12px)" }], { duration: 220, easing: "ease-in", fill: "forwards" }).finished.then(go);
       });
       return el("div", { class: "bacc__line" }, [
-        el("img", { src: `img/p-${k}.webp`, alt: "", width: "720", height: "900", loading: "lazy", decoding: "async" }),
+        el("img", { src: Q.pack(p), alt: "", width: "720", height: "900", loading: "lazy", decoding: "async" }),
         el("div", { class: "bacc__name" }, [el("b", {}, [nameOf(p)]), el("span", {}, [q > 1 ? T(`${Q.countText(q)[0]} × ${fmt(p.price)}`, `${q} × ${fmt(p.price)}`) : T("قطعة واحدة", "One piece")])]),
         money(p.price * q), x]);
     };
