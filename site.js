@@ -109,9 +109,12 @@
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   /* ---------- drawers on <dialog>: the browser traps and returns focus ---------- */
+  /* while a drawer is open the page under it stands still: a scroll on the menu never moves the page behind it
+     (on a phone that also kept the browser bar from folding, which resized the drawer and made it shake) */
+  const lockPage = () => document.documentElement.classList.toggle("q-locked", !!document.querySelector("dialog.q-drawer[open]"));
   function openDrawer(id) {
     const d = document.getElementById(id); if (!d || d.open) return;
-    d.showModal(); d.scrollLeft = d.scrollTop = 0; window.qiladaLenis?.stop();
+    d.showModal(); d.scrollLeft = d.scrollTop = 0; window.qiladaLenis?.stop(); lockPage();
     // the browser puts the focus on the first button (the ×) and rings it in a square; the panel itself takes the focus instead,
     // so nothing is ringed on opening. The ring still shows the moment the visitor moves with the keyboard (Tab).
     const panel = $(".q-drawer__panel", d); if (panel) { panel.tabIndex = -1; panel.focus({ preventScroll: true }); }
@@ -135,6 +138,7 @@
   document.addEventListener("click", (e) => { const g = e.target.closest("[data-menu-go]"); if (!g) return;
     const m = $("#menu"); m.classList.remove("is-open", "is-closing"); m.close(); openDrawer(g.dataset.menuGo); });
   $$("dialog.q-drawer").forEach((d) => d.addEventListener("cancel", (e) => { e.preventDefault(); closeDrawer(d); }));
+  $$("dialog.q-drawer").forEach((d) => d.addEventListener("close", lockPage));
 
   /* ---------- the bag (kept for the visit and the next one) ---------- */
   const cart = new Map((store.get("q-bag") || []).filter(([k]) => byK(k)));

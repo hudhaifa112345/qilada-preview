@@ -359,6 +359,10 @@ display: grid; grid-template-rows: auto 1fr auto; transition: transform var(--q-
 .q-drawer--start:dir(ltr) .q-drawer__panel { transform: translateX(-100%); }
 .q-drawer--end:dir(ltr) .q-drawer__panel { transform: translateX(100%); }
 .q-drawer.is-open .q-drawer__scrim { opacity: 1; }
+html.q-locked, html.q-locked body { overflow: hidden !important; overscroll-behavior: none; }
+.q-drawer { overscroll-behavior: contain; }
+.q-drawer__scrim, .q-drawer__head { touch-action: none; }
+.q-drawer__body { min-block-size: 0; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .q-drawer.is-open .q-drawer__panel { transform: none; }
 .q-drawer__panel:focus { outline: none; }
 .q-drawer.is-closing .q-drawer__panel { transition-duration: calc(340ms * var(--q-tempo)); }

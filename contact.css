@@ -1,6 +1,6 @@
 /* ============================================================
    QILADA — contact us (phase 4). Mobile first. The same two grounds as our story, in turn:
-   contact.html: 0 the opening, one quiet line, WhatsApp and Instagram, "we answer around the clock" (deep wine, snow) → 1 questions, folded (beige) → footer.
+   contact.html: 0 the opening, one quiet line, WhatsApp and Instagram as two framed cards, "we answer around the clock" (deep wine, snow) → 1 questions, folded (beige) → footer.
    message.html: one wine screen, a cream sheet with the name and the message, sent through WhatsApp.
    Hairlines: sand #E9CF9F on the wine, one step deeper #C9A66B on the beige.
    ============================================================ */
@@ -35,9 +35,29 @@ html.is-contact { scrollbar-color: rgba(233, 207, 159, .55) var(--q-red-deep); }
 [lang="en"] .copen__t { font-family: var(--q-font-display-en); font-weight: 300; font-size: clamp(2.3rem, 1.6rem + 3.3vw, 4rem); line-height: 1.08; }
 .copen__p { margin: 0; max-inline-size: 31rem; font-size: var(--t-lead); line-height: 1.9; color: rgba(246, 231, 202, .84); text-wrap: pretty; }
 [lang="en"] .copen__p { line-height: 1.5; }
-.copen__go { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 1.75rem; margin-block-start: .75rem; }
-.copen__ig { --_bg: transparent; --_fg: var(--q-cream-light); --_bd: rgba(246, 231, 202, .55); --_wipe: var(--q-cream-light); --_wipe-fg: var(--red); }
-.copen__go .q-btn { min-inline-size: 10.5rem; }
+/* the two ways to talk to us: two framed cards of one size under the words; WhatsApp filled cream, Instagram framed */
+.creach { list-style: none; margin: .75rem 0 0; padding: 0; inline-size: 100%; max-inline-size: 40rem; display: grid; gap: .85rem; }
+.creach__card { position: relative; display: grid; justify-items: center; gap: .55rem; padding: 2rem 1.5rem 1.6rem; text-decoration: none; color: var(--q-cream-light);
+  border: 1px solid rgba(233, 207, 159, .45); background: rgba(60, 0, 3, .35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transition: background-color var(--q-dur-hover) ease, border-color var(--q-dur-hover) ease, transform calc(500ms * var(--q-tempo)) var(--q-ease-expo); -webkit-tap-highlight-color: transparent; }
+.creach__card::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(233, 207, 159, .22); pointer-events: none; }
+.creach__card.is-wa { background: var(--q-paper); color: var(--red); border-color: var(--q-paper); }
+.creach__card.is-wa::before { border-color: color-mix(in srgb, var(--hair-ink) 70%, transparent); }
+.creach__ico { display: grid; place-items: center; inline-size: 3rem; block-size: 3rem; rotate: 45deg; border: 1px solid currentColor; margin-block-end: .6rem; opacity: .9; }
+.creach__ico .q-ico { rotate: -45deg; inline-size: 1.35rem; block-size: 1.35rem; }
+.creach__t { font: 400 1.5rem/1.3 var(--q-font-display); }
+[lang="en"] .creach__t { font-family: var(--q-font-display-en); font-weight: 300; font-size: 1.5rem; }
+.creach__v { font: 400 1rem/1.4 var(--q-font-display-en); letter-spacing: .1em; opacity: .85; }
+.creach__go { display: inline-flex; align-items: center; gap: .45rem; margin-block-start: .5rem; padding-block-end: .2rem; font: .9375rem/1.4 var(--q-font-ui);
+  background: linear-gradient(currentColor, currentColor) no-repeat 50% 100% / 0 1px; transition: background-size calc(450ms * var(--q-tempo)) var(--q-ease-expo); }
+[lang="en"] .creach__go { font-family: var(--q-font-display-en); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; }
+@media (hover: hover) and (pointer: fine) {
+  .creach__card:hover { transform: translateY(-4px); border-color: var(--hair); }
+  .creach__card:not(.is-wa):hover { background: rgba(60, 0, 3, .55); }
+  .creach__card:hover .creach__go { background-size: 100% 1px; } }
+.creach__card:active { transform: scale(.985); }
+.creach__card:focus-visible { outline: 1px solid var(--hair); outline-offset: 4px; }
+@media (min-width: 600px) { .creach { grid-template-columns: 1fr 1fr; gap: 1.1rem; } }
 /* "we answer around the clock": a small lit diamond */
 .copen__now { display: inline-flex; align-items: center; gap: .6rem; margin: .25rem 0 0; font: var(--t-small)/1.5 var(--q-font-ui); color: rgba(246, 231, 202, .72); }
 .copen__now i { inline-size: 7px; block-size: 7px; rotate: 45deg; background: var(--hair); opacity: .45; }
