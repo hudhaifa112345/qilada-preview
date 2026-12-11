@@ -858,16 +858,18 @@ vector-effect: non-scaling-stroke; stroke-linejoin: round; transition: fill 250m
 .siraq__gov:focus-visible { outline: none; stroke: var(--q-cream-light); }
 .siraq__piece text { fill: rgba(246, 231, 202, .92); font: 400 19px/1 var(--q-font-ui); text-anchor: middle; dominant-baseline: middle; pointer-events: none;
 paint-order: stroke; stroke: color-mix(in srgb, var(--hair) 16%, var(--wine)); stroke-width: 4px; stroke-linejoin: round; }
-.siraq__piece.is-capital text { font-family: var(--q-font-display); font-size: 25px; fill: var(--wine); stroke: none; }
+.siraq__piece.is-capital text { font-family: var(--q-font-display); font-size: 21px; fill: var(--q-cream-light); stroke: none; }
+.siraq__badge { fill: var(--wine); stroke: var(--hair); stroke-width: 1; vector-effect: non-scaling-stroke; pointer-events: none; }
+.siraq__tick { fill: none; stroke: var(--hair); stroke-width: 1; vector-effect: non-scaling-stroke; pointer-events: none; }
 .siraq__piece.is-hot text { fill: #fff; stroke: color-mix(in srgb, var(--hair) 36%, var(--wine)); }
-.siraq__piece.is-capital.is-hot text { fill: var(--wine); }
+.siraq__piece.is-capital.is-hot text { fill: #fff; }
 [lang="en"] .siraq__piece text { font-family: var(--q-font-display-en); font-weight: 300; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; }
 [lang="en"] .siraq__piece.is-capital text { font-size: 18px; font-weight: 500; }
 @media (max-width: 699px) {
 .siraq__p { display: none; }
 .siraq__stage { inline-size: min(100%, calc((100svh - var(--q-header-h) - 17rem) * 1094 / 1115)); }
 .siraq__piece text { font-size: 26px; stroke-width: 5px; }
-.siraq__piece.is-capital text { font-size: 32px; }
+.siraq__piece.is-capital text { font-size: 28px; }
 [lang="en"] .siraq__piece text { font-size: 22px; letter-spacing: .02em; }
 [lang="en"] .siraq__piece.is-capital text { font-size: 26px; }
 }

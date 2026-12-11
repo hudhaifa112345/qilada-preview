@@ -170,7 +170,7 @@ window.qiladaPage = (Q) => {
   govs.forEach((p) => edge.append(svg("path", { d: p.getAttribute("d") })));
   map.append(edge); govG.remove();
   const C = (i) => [+govs[i].dataset.cx, +govs[i].dataset.cy];
-  const NUDGE = { 4: [-58, 4], 3: [-34, -12], 10: [-6, 4], 9: [0, -2], 2: [0, 8] };   // names that sit better a little off the centre
+  const NUDGE = { 4: [-58, 4], 3: [-6, 4], 10: [-6, 4], 9: [0, -58], 2: [0, 8] };   // names that sit better a little off the centre
   const [BX, BY] = C(BAGHDAD);
   const far = (i) => Math.hypot(C(i)[0] - BX, C(i)[1] - BY);
   const SEQ = [BAGHDAD, ...GOV.map((_, i) => i).filter((i) => i !== BAGHDAD).sort((a, b) => far(a) - far(b))];   // nearest first
@@ -186,11 +186,23 @@ window.qiladaPage = (Q) => {
     piece.append(p, t); stageI.append(piece);
     pieces[i] = piece; names[i] = t;
   });
+  // Baghdad is too small to hold its name: the name sits in a small framed label above it, with a hairline down to it
+  const badge = svg("rect", { class: "siraq__badge", rx: "3" }), tick = svg("path", { class: "siraq__tick" });
+  pieces[BAGHDAD].insertBefore(tick, names[BAGHDAD]); pieces[BAGHDAD].insertBefore(badge, names[BAGHDAD]);
+  const layoutBadge = () => {
+    const b = names[BAGHDAD].getBBox(); if (!b.width) return;
+    const padX = b.height * .5, padY = b.height * .22;
+    badge.setAttribute("x", (b.x - padX).toFixed(1)); badge.setAttribute("y", (b.y - padY).toFixed(1));
+    badge.setAttribute("width", (b.width + 2 * padX).toFixed(1)); badge.setAttribute("height", (b.height + 2 * padY).toFixed(1));
+    const [cx, cy] = C(BAGHDAD);
+    tick.setAttribute("d", `M${cx} ${(b.y + b.height + padY).toFixed(1)}V${cy - 6}`);
+  };
+  document.fonts.ready.then(layoutBadge);
   stageI.setAttribute("role", "img"); stageI.setAttribute("aria-labelledby", "iraqCap");
 
   // as the page comes down (the section holds still): Baghdad first, then every governorate glides into its place from beyond it, nearest first
   let px = 1, iraqP = -1;
-  const measureIraq = () => { px = stageI.getBoundingClientRect().width / VW; iraqP = -1; };
+  const measureIraq = () => { px = stageI.getBoundingClientRect().width / VW; iraqP = -1; layoutBadge(); };
   function iraqSync() {
     const r = iraq.getBoundingClientRect(), span = r.height - innerHeight;
     const p = reduce.matches ? 1 : span > 0 ? clamp(-r.top / span) : 1;
@@ -216,7 +228,7 @@ window.qiladaPage = (Q) => {
   stageI.addEventListener("focusout", () => { hot = -1; paintHot(); });
   stageI.addEventListener("click", (e) => { const i = gOf(e); if (i < 0) return; pinned = pinned === i ? -1 : i; paintHot(); });
   stageI.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".siraq__gov")) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", { bubbles: true })); } });
-  document.addEventListener("qilada:lang", () => GOV.forEach((g, i) => { govs[i].setAttribute("aria-label", T(g[0], g[1])); names[i].textContent = T(g[0], g[1]); }));
+  document.addEventListener("qilada:lang", () => { GOV.forEach((g, i) => { govs[i].setAttribute("aria-label", T(g[0], g[1])); names[i].textContent = T(g[0], g[1]); }); layoutBadge(); });
 
   /* ================= 4. the swans: they come together as the page comes down, and draw a heart ================= */
   const stage = $("#swanStage"), sec = $("#s-swans"), metOut = $("#swanMet");
