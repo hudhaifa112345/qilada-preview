@@ -26,7 +26,8 @@
 .pform { max-inline-size: 72rem; margin-inline: auto; display: grid; gap: 1.25rem; }
 .pform__main { display: grid; gap: 1.25rem; }
 .pset { margin: 0; padding: 1.5rem 1.25rem; border: 0; background: var(--q-cream-light); color: var(--q-ink); display: grid; gap: 1rem; min-inline-size: 0; }
-.pset legend { float: inline-start; inline-size: 100%; padding: 0 0 .9rem; margin-block-end: .25rem; border-block-end: 1px solid color-mix(in srgb, var(--red) 18%, transparent);
+.pset legend { float: left; float: inline-start;   /* physical first: without logical floats the legend sat on the top border, half outside the card */
+   inline-size: 100%; padding: 0 0 .9rem; margin-block-end: .25rem; border-block-end: 1px solid color-mix(in srgb, var(--red) 18%, transparent);
   font: 400 var(--t-h3)/1.4 var(--q-font-display); color: var(--red); }
 [lang="en"] .pset legend { font-family: var(--q-font-display-en); font-size: 1.1875rem; letter-spacing: .03em; }
 .pset legend + * { clear: both; }
@@ -115,3 +116,15 @@
   .pset, .psum { padding: 1.75rem; }
   .inv { padding: 2.5rem 2.25rem; }
 }
+
+/* the real box with the engraving printed on its lid in matte silver, the same print as the home page box
+   (product page and bag page; the plane is bent onto the photo by Q.bendLid, the name sized by Q.fitLid, thinned by the #lidThin filter) */
+.ptouch__box { position: relative; margin: 0; overflow: hidden; align-self: center; aspect-ratio: 1100 / 1375; background: #E9D9BF; }
+.ptouch__box img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; -webkit-user-drag: none; user-select: none; }
+.ptouch__plane { position: absolute; left: 0; top: 0; inline-size: 400px; block-size: 400px; transform-origin: 0 0; display: grid; place-items: center;
+  pointer-events: none; mix-blend-mode: multiply; visibility: hidden; }
+.ptouch__plane.is-set { visibility: visible; }
+.ptouch__name { display: block; margin-block-end: 9%; padding: .5em .3em; white-space: nowrap; direction: rtl;
+  font: 400 var(--fs, 112px) / 1.3 var(--q-font-body); color: #A1A1A1; filter: url(#lidThin); transition: opacity 180ms ease; }
+.ptouch__name:lang(en) { direction: ltr; font-family: var(--q-font-display-en); font-weight: 400; letter-spacing: .02em; }
+.ptouch__name.is-sample { opacity: .55; }

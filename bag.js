@@ -32,9 +32,16 @@ window.qiladaPage = (Q) => {
     plus.addEventListener("click", () => Q.bag.set(k, q + 1));
     const rm = el("button", { class: "bitem__rm", type: "button" }, [T("شيلها", "Remove")]);
     rm.addEventListener("click", () => Q.bag.set(k, 0));
+    // the box beside the engraving: the name shows on its lid in silver as it is typed, as on the piece's page
+    const lidName = el("span", { class: "ptouch__name" }), plane = el("div", { class: "ptouch__plane" }, [lidName]);
+    const boxFig = el("figure", { class: "ptouch__box bitem__box", "aria-hidden": "true" }, [
+      el("img", { src: "img/home/box-sm.webp", alt: "", width: "700", height: "875", loading: "lazy", decoding: "async", draggable: "false" }), plane]);
+    const paintLid = (v) => { const shown = v || T("اسم من تحب", "Their name"); lidName.textContent = shown; lidName.classList.toggle("is-sample", !v);
+      lidName.lang = /[\u0600-\u06FF]/.test(shown) ? "ar" : "en"; Q.fitLid(lidName); };
+    new ResizeObserver(() => { Q.bendLid(boxFig, plane); paintLid(Q.bag.pers(k).engrave); }).observe(boxFig);
     const field = (id, label, max, val, ph, key, opt) => {
       const inp = el("input", { id, maxlength: String(max), autocomplete: "off", spellcheck: "false", value: val, placeholder: ph });
-      inp.addEventListener("input", () => { const v = clean(inp.value, max); if (inp.value !== v) inp.value = v; Q.bag.setPers(k, { [key]: v.trim() }); });
+      inp.addEventListener("input", () => { const v = clean(inp.value, max); if (inp.value !== v) inp.value = v; Q.bag.setPers(k, { [key]: v.trim() }); if (key === "engrave") paintLid(v.trim()); });
       return el("div", { class: "pfield" }, [el("label", { for: id }, [el("span", {}, [label]), ...(opt ? [el("small", {}, [T("اختياري", "Optional")])] : [])]), inp]);
     };
     return el("article", { class: "bitem", "data-k": k }, [
@@ -44,9 +51,9 @@ window.qiladaPage = (Q) => {
         el("p", { class: "bitem__meta" }, [T(p.mAr, p.mEn)]),
         el("div", { class: "bitem__ctl" }, [el("div", { class: "q-stepper", role: "group", "aria-label": T("العدد", "Quantity") },
           [minus, el("output", { "aria-live": "polite" }, [el("span", {}, [String(q)])]), plus]), rm])]),
-      el("div", { class: "bitem__touch" }, [
+      el("div", { class: "bitem__touch" }, [boxFig, el("div", { class: "bitem__fields" }, [
         field(`e-${k}`, T("النقش على العلبة", "Engraving on the box"), 12, pers.engrave, T("اسم أو عبارة", "A name or a phrase"), "engrave", true),
-        field(`s-${k}`, T("أغنية QR", "Song QR code"), 160, pers.song, T("اسم الأغنية أو رابطها", "Its title or link"), "song", true)])]);
+        field(`s-${k}`, T("أغنية بـ QR داخل البوكس", "A song, as a QR code inside the box"), 160, pers.song, T("اسم الأغنية أو رابطها", "Its title or link"), "song", true)])])]);
   }
 
   function render() {
