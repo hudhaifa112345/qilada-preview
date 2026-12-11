@@ -16,7 +16,7 @@
 
 /* the cards on beige: white paper with a hairline, so they read as forms to fill */
 .border .pset, .border .psum { background: #FFFBF4; border: 1px solid color-mix(in srgb, var(--red) 12%, transparent); }
-.border .pfield input, .border .pfield select { background: #fff; }
+.border .pfield input, .border .pfield select { background-color: #fff; }   /* the colour only: the shorthand wiped the select's arrow */
 
 /* one piece in the bag */
 .bitems { display: grid; }

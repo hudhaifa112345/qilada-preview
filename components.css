@@ -249,6 +249,8 @@ html.q-locked, html.q-locked body { overflow: hidden !important; overscroll-beha
 .q-drawer__scrim, .q-drawer__head { touch-action: none; }
 .q-drawer__body { min-block-size: 0; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .q-drawer.is-open .q-drawer__panel { transform: none; }
+/* the slide's time is over (site.js): whatever the frames did, the drawer and its rows stand fully in place */
+.q-drawer.is-settled .q-drawer__panel, .q-drawer.is-settled .q-drawer__scrim, .q-drawer.is-settled .q-menu-list li { transition: none; }
 .q-drawer__panel:focus { outline: none; }
 .q-drawer.is-closing .q-drawer__panel { transition-duration: calc(340ms * var(--q-tempo)); }
 .q-drawer__head { display: flex; align-items: center; justify-content: space-between; padding: 1rem var(--q-gutter); border-block-end: var(--q-hairline) solid var(--q-line-soft); }

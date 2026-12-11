@@ -119,11 +119,16 @@
     // so nothing is ringed on opening. The ring still shows the moment the visitor moves with the keyboard (Tab).
     const panel = $(".q-drawer__panel", d); if (panel) { panel.tabIndex = -1; panel.focus({ preventScroll: true }); }
     d.dispatchEvent(new Event("qilada:open"));
-    requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add("is-open")));
+    // slide in on the next frames; a timer backs the frames up (a busy or background tab may hold frames back), and once the
+    // slide's time is over the drawer is pinned to its open state (is-settled), so it is never left half-way, cut off at the edge
+    let opened = false;
+    const go = () => { if (opened || !d.open) return; opened = true; d.classList.add("is-open");
+      clearTimeout(d._settle); d._settle = setTimeout(() => { if (d.classList.contains("is-open")) d.classList.add("is-settled"); }, 1600 * tempo()); };
+    requestAnimationFrame(() => requestAnimationFrame(go)); setTimeout(go, 120);
   }
   function closeDrawer(d) {
     if (!d || !d.open || d.classList.contains("is-closing")) return;
-    d.classList.remove("is-open"); d.classList.add("is-closing");
+    clearTimeout(d._settle); d.classList.remove("is-open", "is-settled"); d.classList.add("is-closing");
     let fired = false;
     const done = () => { if (fired) return; fired = true; d.classList.remove("is-closing"); d.close(); window.qiladaLenis?.start(); };
     const panel = $(".q-drawer__panel", d);
@@ -136,7 +141,7 @@
   });
   // search lives inside the menu: the menu steps aside at once and the next panel takes its place
   document.addEventListener("click", (e) => { const g = e.target.closest("[data-menu-go]"); if (!g) return;
-    const m = $("#menu"); m.classList.remove("is-open", "is-closing"); m.close(); openDrawer(g.dataset.menuGo); });
+    const m = $("#menu"); clearTimeout(m._settle); m.classList.remove("is-open", "is-closing", "is-settled"); m.close(); openDrawer(g.dataset.menuGo); });
   $$("dialog.q-drawer").forEach((d) => d.addEventListener("cancel", (e) => { e.preventDefault(); closeDrawer(d); }));
   $$("dialog.q-drawer").forEach((d) => d.addEventListener("close", lockPage));
 
