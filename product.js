@@ -64,7 +64,7 @@ window.qiladaPage = (Q) => {
     $$("i", dots).forEach((d, j) => d.classList.toggle("is-on", j === Math.min(i, SHOTS.length - 1))); }, { passive: true });
 
   /* ---------- this piece's engraving and song: kept with the bag, shown again on the bag page ----------
-     The engraving is printed in gold foil on the lid of the real box photo, in the lid's own perspective (Q.bendLid).
+     The engraving is printed in matte silver on the lid (the same print as the home page box) of the real box photo, in the lid's own perspective (Q.bendLid).
      12 letters at most, the same as the box on the home page, so the name always sits whole on the lid. */
   const MAXE = 12;
   const clean = (s, n) => s.replace(/[<>{}\[\]\\`]/g, "").replace(/\s+/g, " ").slice(0, n);
@@ -97,7 +97,7 @@ window.qiladaPage = (Q) => {
     [["الطلاء", "Plating"], [p.plate[0].replace("طلاء ", ""), p.plate[1].replace(" plating", "")]],
     ...(/^لون/.test(detail[0]) ? [] : [[["التفاصيل", "Details"], detail]]),   // "golden colour" already says what the plating says
     [["العلبة", "Box"], ["علبة هدية ويا كيس وكارت، والنقش عليها إذا تريد", "A gift box with a bag and a card, engraved if you like"]],
-    [["الأغنية", "Song"], ["رمز QR داخل العلبة، يفتح الأغنية اللي تختارها", "A QR code inside the box that opens the song you choose"]],
+    [["الأغنية", "Song"], ["رمز QR داخل البوكس، يفتح الأغنية اللي تختارها", "A QR code inside the box that opens the song you choose"]],
   ]));
   $("#pShip").replaceChildren(...ROWS([
     [["التجهيز", "Ready in"], ["يوم أو يومين بعد العربون", "One or two days after the deposit"]],

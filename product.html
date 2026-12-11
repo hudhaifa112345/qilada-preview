@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>القطعة — قلادة</title>
-<link rel="stylesheet" href="site.c67df63b.css">
+<link rel="stylesheet" href="site.c9ff221a.css">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="قطعة من قلادة: فضة عيار 925 بعلبة هدية، ونقش وأغنية QR إذا تحب، وتوصيل مجاني لكل محافظات العراق.">
 <meta name="theme-color" content="#5E0105">
@@ -214,17 +214,22 @@
       </div>
 
       <div class="pinfo">
-        <nav class="pcrumb" aria-label="مسار الصفحة" data-en-label="Where you are"><ol id="pCrumb"></ol></nav>
-        <p class="pinfo__note" id="pNote" hidden></p>
-        <h1 class="pinfo__t" id="p-title"></h1>
-        <p class="pprice" id="pPrice"></p>
-        <p class="pmat" id="pMat"></p>
+        <!-- the piece's head: where you are, then the name facing its price, the metal facing the delivery -->
+        <header class="phead">
+          <nav class="pcrumb" aria-label="مسار الصفحة" data-en-label="Where you are"><ol id="pCrumb"></ol></nav>
+          <p class="pinfo__note" id="pNote" hidden></p>
+          <h1 class="pinfo__t" id="p-title"></h1>
+          <p class="pprice" id="pPrice"></p>
+          <p class="pmat" id="pMat"></p>
+          <p class="pship" data-en="Free delivery">التوصيل مجاني</p>
+        </header>
 
-        <!-- the piece's own touch: the real box, the engraving printed in gold foil on its lid as it is typed; the song becomes a QR code inside -->
+        <!-- the piece's own touch: the real box, the engraving printed in matte silver on its lid as it is typed; the song becomes a QR code inside -->
         <section class="ptouch" aria-labelledby="t-touch">
           <figure class="ptouch__box" aria-hidden="true">
             <img src="img/home/box-sm.webp" alt="" width="700" height="875" loading="lazy" decoding="async" draggable="false">
             <div class="ptouch__plane" id="pPlane"><span class="ptouch__name is-sample" id="pLid">اسم من تحب</span></div>
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="lidThin" x="-5%" y="-5%" width="110%" height="110%"><feMorphology operator="erode" radius="1.1"/></filter></svg>
           </figure>
           <div class="ptouch__side">
             <h2 class="ptouch__t" id="t-touch" data-en="Engraved on its box">نقش على علبتها</h2>
@@ -233,7 +238,7 @@
               <input id="pEngrave" maxlength="12" autocomplete="off" spellcheck="false" enterkeyhint="next" placeholder="مثلاً: زينب، أو: عمري" data-en-placeholder="e.g. Zainab, or: my love">
             </div>
             <div class="pfield">
-              <label for="pSong"><span data-en="A song, as a QR code inside the box">أغنية بـ QR داخل العلبة</span><small data-en="Optional">اختياري</small></label>
+              <label for="pSong"><span data-en="A song, as a QR code inside the box">أغنية بـ QR داخل البوكس</span><small data-en="Optional">اختياري</small></label>
               <input id="pSong" maxlength="160" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="اسم الأغنية أو رابطها" data-en-placeholder="The song's title or link">
             </div>
           </div>
@@ -335,7 +340,7 @@
 </dialog>
 <div class="q-toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="product.js?v=f7ec0cec"></script>
+<script src="product.js?v=986dcf5c"></script>
 <script src="site.js?v=4723ef55"></script>
 </body>
 </html>
