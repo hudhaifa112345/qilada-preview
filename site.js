@@ -174,7 +174,13 @@
   }
   function emptyState(icon, ar, en) {
     return el("div", { class: "q-empty" }, [ico(icon), el("p", {}, [T(ar, en)]),
-      el("a", { class: "q-btn q-btn--ghost", href: "#pieces", "data-close-link": "" }, [el("span", {}, [T("تصفّح القطع", "See the pieces")])])]);
+      browseLink()]);
+  }
+  /* "see the pieces" always leads to the collection; on the collection itself it only closes the drawer */
+  function browseLink() {
+    const a = el("a", { class: "q-btn q-btn--ghost", href: "collection.html", "data-close-link": "" }, [el("span", {}, [T("تصفّح القطع", "See the pieces")])]);
+    a.addEventListener("click", (e) => { if ((location.pathname.split("/").pop() || "") === "collection.html" && !location.search) e.preventDefault(); });
+    return a;
   }
   /* each piece's own touch: the name or phrase engraved on its box, and the song for its QR code.
      Typed on the piece's page or in the bag, kept with the bag on this device only (never sent anywhere by the site) */
@@ -261,18 +267,33 @@
 
   /* ---------- wishlist ---------- */
   function syncHearts() { $$(".q-wish[data-k]").forEach((w) => w.setAttribute("aria-pressed", String(wishSet.has(w.dataset.k)))); }
+  const WA_NO = "9647749900735";
   function renderWish() {
     const n = wishSet.size;
-    $("#wishCount").textContent = n || ""; $("#wishN").textContent = n ? `(${n})` : ""; $("#wishMenuN").textContent = n || "";
-    const body = $("#wishBody");
-    if (!n) { body.replaceChildren(emptyState("i-heart", "لم تحفظ شيئاً بعد؛ القلب على أي قطعة يحفظها هنا.", "Nothing saved yet. Tap the heart on any piece to keep it here.")); return; }
-    body.replaceChildren(...[...wishSet].map((k) => { const p = byK(k);
-      const rm = el("button", { class: "q-remove", type: "button" }, [T("إزالة", "Remove")]);
-      rm.addEventListener("click", () => { wishSet.delete(k); store.set("q-wish", [...wishSet]); syncHearts(); renderWish(); });
-      return el("div", { class: "q-line-item" }, [
-        el("div", { class: "q-card__media" }, [el("img", { class: "is-pack", src: `img/p-${k}.webp`, alt: name(p) })]),
-        el("div", { class: "q-line-info" }, [el("div", { class: "q-line-top" }, [el("h3", {}, [name(p)]), priceNode(p.price)]), el("p", {}, [T(p.mAr, p.mEn)]),
-          el("div", { class: "q-wish-ctl" }, [el("button", { class: "q-link q-card__add", type: "button", "data-add": k }, [T("أضف للسلة", "Add to bag")]), rm])])]); }));
+    $("#wishCount").textContent = n || ""; $("#wishN").textContent = n ? `(${n})` : ""; const wm = $("#wishMenuN"); if (wm) wm.textContent = n || "";
+    const body = $("#wishBody"), panel = body.closest(".q-drawer__panel");
+    let foot = $("#wishFoot"); if (!foot) { foot = el("div", { class: "q-drawer__foot q-wish-foot", id: "wishFoot" }); panel.append(foot); }
+    if (!n) { body.replaceChildren(emptyState("i-heart", "لم تحفظ شيئاً بعد؛ القلب على أي قطعة يحفظها هنا.", "Nothing saved yet. Tap the heart on any piece to keep it here."));
+      foot.replaceChildren(); foot.hidden = true; return; }
+    body.replaceChildren(...[...wishSet].map((k) => { const p = byK(k), href = `product.html?p=${k}`;
+      // remove: a small quiet ×, kept apart from "add to bag" so it is not pressed by mistake
+      const rm = el("button", { class: "q-wish-rm", type: "button", "aria-label": T(`أزل ${p.ar} من المفضلة`, `Remove ${p.en} from your wishlist`) }, [ico("i-close", "q-ico q-ico--s")]);
+      rm.addEventListener("click", () => { wishSet.delete(k); store.set("q-wish", [...wishSet]); syncHearts(); renderWish(); say(T("أُزيلت من المفضلة", "Removed from your wishlist")); });
+      // the picture and the name open the piece (to see it, or to set its engraving and song)
+      return el("div", { class: "q-line-item q-wish-item" }, [
+        el("a", { class: "q-card__media q-wish-media", href, tabindex: "-1", "aria-hidden": "true" }, [el("img", { class: "is-pack", src: `img/p-${k}.webp`, alt: "", width: "720", height: "900", loading: "lazy" })]),
+        el("div", { class: "q-line-info" }, [el("div", { class: "q-line-top" }, [el("h3", {}, [el("a", { class: "q-wish-name", href }, [name(p)])]), rm]),
+          el("p", {}, [T(p.mAr, p.mEn)]), priceNode(p.price),
+          el("button", { class: "q-btn q-btn--ghost q-wish-add", type: "button", "data-add": k }, [el("span", {}, [T("أضف للسلة", "Add to bag")])])])]); }));
+    // a quiet word with the team: WhatsApp opens with the saved pieces already named
+    const list = [...wishSet].map((k) => "• " + name(byK(k))).join("\n");
+    const text = [T("مرحباً قلادة،", "Hello Qilada,"), T(n > 1 ? "أتردّد بين هذه القطع في مفضلتي، وأودّ رأيكم:" : "أودّ رأيكم في هذه القطعة من مفضلتي:", n > 1 ? "I can't decide between these pieces in my wishlist, and would like your advice:" : "I would like your advice on this piece from my wishlist:"), "", list].join("\n");
+    foot.hidden = false;
+    foot.replaceChildren(el("a", { class: "q-wish-ask", href: `https://wa.me/${WA_NO}?text=${encodeURIComponent(text)}`, target: "_blank", rel: "noopener noreferrer" }, [
+      ico("i-whatsapp", "q-ico q-ico--s"),
+      el("span", {}, [el("b", {}, [n > 1 ? T("متردّدٌ بين قطعتين؟", "Torn between two pieces?") : T("تودّ رأياً قبل أن تختار؟", "Would you like a second opinion?")]), " ",
+        T("استشر فريقنا عبر واتساب", "Ask our team on WhatsApp")]),
+      ico("i-arrow", "q-ico q-ico--s q-ico--dir")]));
   }
   document.addEventListener("click", (e) => {
     const w = e.target.closest(".q-wish"); if (!w) return;
