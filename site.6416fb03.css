@@ -774,9 +774,8 @@ border-block-start: 1px solid color-mix(in srgb, var(--hair-ink) 55%, transparen
 [lang="en"] .sgift__go, [lang="en"] .sgift__skip { font-family: var(--q-font-display-en); font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; }
 .sname.is-shake { animation: s-shake 360ms var(--q-ease-out); }
 @keyframes s-shake { 20% { transform: translateX(-6px); } 45% { transform: translateX(5px); } 70% { transform: translateX(-3px); } }
-.sopen__down { position: absolute; z-index: 1; inset-block-end: 1.25rem; inset-inline-start: 50%; translate: -50% 0; display: grid; justify-items: center; gap: .5rem;
+.sopen__down { position: absolute; z-index: 1; inset-block-end: 1.25rem; left: 0; right: 0; margin-inline: auto; inline-size: max-content; display: grid; justify-items: center; gap: .5rem;
 color: rgba(246, 231, 202, .6); text-decoration: none; font: .8125rem/1 var(--q-font-ui); }
-[dir="rtl"] .sopen__down { inset-inline-start: auto; inset-inline-end: 50%; translate: 50% 0; }
 .sopen__down i { inline-size: 1px; block-size: 2.5rem; background: linear-gradient(var(--hair), transparent); transform-origin: top; animation: s-drip 2.6s var(--q-ease-in-out) infinite; }
 @keyframes s-drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 50.1% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 [lang="en"] .sopen__down { font-family: var(--q-font-display-en); font-size: .6875rem; letter-spacing: .24em; text-transform: uppercase; }
@@ -834,7 +833,7 @@ color: rgba(246, 231, 202, .6); text-decoration: none; font: .8125rem/1 var(--q-
 .slabel { grid-area: label; justify-self: center; }
 .sfirst__text { grid-area: text; align-self: center; text-align: start; margin: 0; }
 }
-.siraq { position: relative; block-size: 320vh; background: var(--wine); color: var(--q-cream-light); }
+.siraq { position: relative; block-size: 260vh; background: var(--wine); color: var(--q-cream-light); }
 .siraq__pin { position: sticky; inset-block-start: 0; block-size: 100svh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center;
 padding: calc(var(--q-header-h) + 1.25rem) var(--pad) 1.5rem; overflow: clip; }
 .siraq .schap { margin-block-end: .75rem; gap: .6rem; }
@@ -845,44 +844,22 @@ padding: calc(var(--q-header-h) + 1.25rem) var(--pad) 1.5rem; overflow: clip; }
 .siraq__body { display: grid; inline-size: min(100%, 66rem); min-block-size: 0; block-size: 100%; }
 .siraq__stage { position: relative; block-size: 100%; min-block-size: 0; }
 .siraq__map { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
-.siraq__edge path { fill: none; stroke: var(--hair); stroke-width: 2.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; opacity: .85; }
-.siraq__gov { fill: var(--wine); stroke: rgba(233, 207, 159, .32); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; cursor: pointer;
-transition: fill calc(600ms * var(--q-tempo)) ease, stroke calc(300ms * var(--q-tempo)) ease; }
-.siraq__gov.is-on { fill: color-mix(in srgb, var(--hair) 14%, var(--wine)); }
-.siraq__gov.is-capital.is-on { fill: color-mix(in srgb, var(--hair) 30%, var(--wine)); }
-.siraq__gov.is-hot { fill: color-mix(in srgb, var(--hair) 42%, var(--wine)); stroke: var(--hair); }
+.siraq__edge path { fill: none; stroke: var(--hair); stroke-width: 2.4; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.siraq__gov { fill: transparent; stroke: rgba(233, 207, 159, .45); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; cursor: pointer;
+transition: fill calc(500ms * var(--q-tempo)) ease; }
+.siraq.is-filled .siraq__gov { fill: var(--wine); }
+.siraq__gov.is-hot { fill: color-mix(in srgb, var(--hair) 26%, var(--wine)) !important; }
+.siraq__gov.is-capital.is-hot { fill: color-mix(in srgb, var(--hair) 34%, var(--wine)) !important; }
 .siraq__gov:focus-visible { outline: none; stroke: var(--q-cream-light); }
-.siraq__label text { fill: var(--q-cream-light); font: 400 22px/1 var(--q-font-display); text-anchor: middle; paint-order: stroke; stroke: var(--wine); stroke-width: 5px; stroke-linejoin: round; pointer-events: none;
-transition: opacity 250ms ease; }
-[lang="en"] .siraq__label text { font-family: var(--q-font-display-en); font-weight: 300; font-size: 19px; letter-spacing: .06em; }
-.siraq__row { display: flex; align-items: baseline; gap: .6rem; inline-size: 100%; padding: .5rem 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
-.siraq__row:focus-visible { outline: 1px solid var(--hair); outline-offset: 2px; }
-.siraq__list li.is-hot { color: var(--q-cream-light); }
-.siraq__list li.is-hot b { color: var(--q-cream-light); }
-.siraq__land { fill: none; stroke: var(--hair); stroke-width: 1.6; stroke-linejoin: round; opacity: .7; }
-.siraq__wash { fill: rgba(233, 207, 159, .09); }
-.siraq__wave { fill: none; stroke: var(--hair); stroke-width: 1.1; opacity: 0; }
-.siraq__home { fill: var(--hair); }
-.siraq__name { fill: var(--q-cream-light); font: 400 24px/1 var(--q-font-ui); opacity: 0; }
-.siraq__name.is-capital { fill: var(--hair); font-size: 28px; }
-[lang="en"] .siraq__name { font-family: var(--q-font-display-en); font-size: 20px; letter-spacing: .06em; }
-.siraq__ring { fill: none; stroke: var(--hair); stroke-width: 1.2; opacity: 0; }
-.siraq__line { fill: none; stroke: var(--hair); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .75; }
-.siraq__dot circle { fill: rgba(233, 207, 159, .2); transition: fill 500ms ease; }
-.siraq__dot.is-on circle { fill: var(--hair); }
-.siraq__dot .siraq__halo { fill: none; stroke: var(--hair); stroke-width: 1.2; opacity: 0; transition: opacity 600ms ease; }
-.siraq__dot.is-on .siraq__halo { opacity: .7; }
-.siraq__dot text { fill: var(--q-cream-light); font: 400 26px/1 var(--q-font-ui); opacity: 0; transition: opacity 400ms ease; }
-.siraq__dot.is-cur text, .siraq__dot.is-capital.is-on text { opacity: 1; }
-.siraq__dot.is-capital text { fill: var(--hair); font-size: 30px; }
-[lang="en"] .siraq__dot text { font-family: var(--q-font-display-en); font-size: 22px; letter-spacing: .06em; }
-.siraq__count { position: absolute; inset-block-start: 0; inset-inline-start: 0; display: grid; gap: .2rem; text-align: start; pointer-events: none; }
-.siraq__count p { margin: 0; display: flex; align-items: baseline; gap: .4rem; direction: ltr; }
-[dir="rtl"] .siraq__count p { justify-content: flex-end; }
-.siraq__count b { font: 300 clamp(2.5rem, 2rem + 2vw, 3.5rem)/1 var(--q-font-display-en); color: var(--q-cream-light); font-variant-numeric: tabular-nums; }
-.siraq__count small { font: 300 .875rem/1 var(--q-font-display-en); letter-spacing: .14em; color: var(--hair); }
-.siraq__count span { min-block-size: 1.5em; font: .9375rem/1.5 var(--q-font-ui); color: var(--hair); }
-.siraq__list { display: none; }
+.siraq__names text { fill: rgba(246, 231, 202, .82); font: 400 19px/1 var(--q-font-ui); text-anchor: middle; dominant-baseline: middle; pointer-events: none; paint-order: stroke; stroke: var(--wine); stroke-width: 4px; stroke-linejoin: round;
+opacity: 0; transform: translateY(6px); transform-box: fill-box; transition: opacity calc(700ms * var(--q-tempo)) ease, transform calc(700ms * var(--q-tempo)) var(--q-ease-out), fill 250ms ease; }
+.siraq__names text.is-on { opacity: 1; transform: none; }
+.siraq__names text.is-capital { fill: var(--hair); font-family: var(--q-font-display); font-size: 25px; }
+.siraq__names text.is-hot { fill: #fff; }
+.siraq__home { fill: var(--hair); opacity: 0; transition: opacity 600ms ease; }
+.siraq__names text.is-capital.is-on ~ .siraq__home, .siraq.is-named .siraq__home { opacity: 1; }
+[lang="en"] .siraq__names text { font-family: var(--q-font-display-en); font-weight: 300; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; }
+[lang="en"] .siraq__names text.is-capital { font-size: 18px; font-weight: 400; }
 @media (min-width: 1000px) {
 .siraq__pin { grid-template-columns: minmax(20rem, 25rem) minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr; grid-template-areas: ". map" "head map" "list map" "cap map" ". map";
 column-gap: clamp(2.5rem, 1rem + 4vw, 6rem); justify-items: stretch; inline-size: 100%; max-inline-size: 76rem; margin-inline: auto; padding-block-end: 2rem; }
@@ -984,4 +961,10 @@ font: .875rem/1.8 var(--q-font-ui); color: var(--hair); }
 .sopen__down i { animation: none; }
 .sswans.is-met .sswans__glow path { animation: none; }
 .ssign__pen, .ssign__slash { stroke-dashoffset: 0 !important; }
+}
+@media (max-width: 699px) {
+.siraq__names text { font-size: 26px; stroke-width: 5px; }
+.siraq__names text.is-capital { font-size: 32px; }
+[lang="en"] .siraq__names text { font-size: 22px; letter-spacing: .02em; }
+[lang="en"] .siraq__names text.is-capital { font-size: 26px; }
 }

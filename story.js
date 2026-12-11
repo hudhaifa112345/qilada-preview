@@ -161,60 +161,61 @@ window.qiladaPage = (Q) => {
     ["البصرة", "Basra", 30.51, 47.78], ["ميسان", "Maysan", 31.84, 47.15], ["واسط", "Wasit", 32.51, 45.82],
   ];
   const BAGHDAD = 9;
-  const iraq = $("#s-iraq"), map = $("#iraqMap"), govG = $("#iraqGovs"), label = $("#iraqLabelT"), nOut = $("#iraqN"), cityOut = $("#iraqCity"), list = $("#iraqList");
+  const iraq = $("#s-iraq"), map = $("#iraqMap"), govG = $("#iraqGovs"), namesG = $("#iraqNames");
   const govs = [];
-  $$(".siraq__gov", govG).forEach((p) => { govs[+p.dataset.g] = p; });
-  // the country's outline: a thicker copy of every border behind, half covered by the fills, so only the outer edge reads strong
+  $$(".siraq__gov", govG).forEach((p) => { govs[+p.dataset.g] = p; p.setAttribute("pathLength", "1"); });
+  // the country's edge: a thicker copy of every border behind the fills, so only the outer line reads strong
   const edge = svg("g", { class: "siraq__edge", "aria-hidden": "true" });
-  govs.forEach((p) => edge.append(svg("path", { d: p.getAttribute("d") })));
+  const edges = govs.map((p) => edge.appendChild(svg("path", { d: p.getAttribute("d"), pathLength: "1" })));
   map.insertBefore(edge, govG);
   const C = (i) => [+govs[i].dataset.cx, +govs[i].dataset.cy];
+  const NUDGE = { 4: [-58, 4], 3: [-34, -12], 10: [-6, 4], 9: [0, -2], 2: [0, 8] };   // names that sit better a little off the centre
   const [BX, BY] = C(BAGHDAD);
   const far = (i) => Math.hypot(C(i)[0] - BX, C(i)[1] - BY);
   const SEQ = [BAGHDAD, ...GOV.map((_, i) => i).filter((i) => i !== BAGHDAD).sort((a, b) => far(a) - far(b))];   // nearest first
-  govs[BAGHDAD].classList.add("is-capital");
-  govs.forEach((p, i) => { p.setAttribute("tabindex", "0"); p.setAttribute("role", "button"); p.setAttribute("aria-label", GOV[i][0]); p.dataset.ar = GOV[i][0]; p.dataset.en = GOV[i][1]; });
-  const rows = SEQ.map((i, k) => {
-    const li = el("li", {}, [el("button", { type: "button", class: "siraq__row", "data-g": String(i) }, [el("b", {}, [String(k + 1).padStart(2, "0")]), el("span", { "data-en": GOV[i][1] }, [GOV[i][0]])])]);
-    list.append(li); return li;
+  const names = GOV.map((g, i) => {
+    const [dx, dy] = NUDGE[i] || [0, 0];
+    const t = svg("text", { x: (C(i)[0] + dx).toFixed(0), y: (C(i)[1] + dy).toFixed(0), "data-en": g[1] });
+    t.textContent = T(g[0], g[1]);
+    if (i === BAGHDAD) t.classList.add("is-capital");
+    namesG.append(t); return t;
   });
-  let lit = 0, hot = -1, pinned = -1;
-  const W = map.viewBox.baseVal.width;
-  function paintIraq() {
-    const on = new Set(SEQ.slice(0, lit));
-    const show = hot >= 0 ? hot : pinned >= 0 ? pinned : lit && lit < GOV.length ? SEQ[lit - 1] : -1;
-    govs.forEach((p, i) => { p.classList.toggle("is-on", on.has(i)); p.classList.toggle("is-hot", i === hot || (hot < 0 && i === pinned)); });
-    rows.forEach((li, k) => { li.classList.toggle("is-on", k < lit); li.classList.toggle("is-hot", SEQ[k] === hot || (hot < 0 && SEQ[k] === pinned)); });
-    if (show >= 0) {
-      let [x, y] = C(show);
-      if (show === 4) x -= 46;                        // Halabja sits on the eastern border: its name goes inland
-      x = clamp(x, 70, W - 70);
-      label.setAttribute("x", x.toFixed(0)); label.setAttribute("y", (y + 7).toFixed(0)); label.textContent = T(GOV[show][0], GOV[show][1]); label.style.opacity = "1";
-    } else label.style.opacity = "0";
-    nOut.textContent = String(lit);
-    cityOut.textContent = hot >= 0 ? T(GOV[hot][0], GOV[hot][1]) : lit === GOV.length ? T("العراق كلّه", "All of Iraq") : lit ? T(GOV[SEQ[lit - 1]][0], GOV[SEQ[lit - 1]][1]) : "";
-  }
-  let iraqP = -1;
+  govs[BAGHDAD].classList.add("is-capital");
+  govs.forEach((p, i) => { p.setAttribute("tabindex", "0"); p.setAttribute("role", "button"); p.setAttribute("aria-label", T(GOV[i][0], GOV[i][1])); p.dataset.ar = GOV[i][0]; p.dataset.en = GOV[i][1]; });
+
+  // 0 → .45 the lines draw; .42 the land fills; .5 → .82 the names appear, Baghdad first; then the caption
+  let iraqP = -1, named = -1;
   function iraqSync() {
     const r = iraq.getBoundingClientRect(), span = r.height - innerHeight;
     const p = reduce.matches ? 1 : span > 0 ? clamp(-r.top / span) : 1;
     if (Math.abs(p - iraqP) < .0005) return; iraqP = p;
-    const n = p < .03 ? 0 : Math.min(GOV.length, 1 + Math.floor(clamp((p - .03) / .7) * GOV.length));
-    iraq.classList.toggle("is-done", n === GOV.length && p > .78);
-    if (n !== lit) { lit = n; paintIraq(); }
+    const d = easeIO(clamp(p / .45));
+    const off = String(1 - d);
+    govs.forEach((g) => { g.style.strokeDashoffset = off; });
+    edges.forEach((g) => { g.style.strokeDashoffset = off; });
+    iraq.classList.toggle("is-filled", p > .42);
+    const n = p < .5 ? 0 : Math.min(GOV.length, Math.ceil(clamp((p - .5) / .32) * GOV.length));
+    if (n !== named) { named = n; const on = new Set(SEQ.slice(0, n)); names.forEach((t, i) => t.classList.toggle("is-on", on.has(i))); }
+    iraq.classList.toggle("is-done", n === GOV.length && p > .86);
   }
-  // the visitor can point at or tap any governorate, on the map or in the list, at any time
+  // point at or tap any governorate, at any time: it lights whole, and its name with it
+  let hot = -1, pinned = -1;
+  const paintHot = () => {
+    const h = hot >= 0 ? hot : pinned;
+    govs.forEach((g, i) => g.classList.toggle("is-hot", i === h));
+    names.forEach((t, i) => { t.classList.toggle("is-hot", i === h); if (i === h) t.classList.add("is-on"); else if (!SEQ.slice(0, named).includes(i)) t.classList.remove("is-on"); });
+  };
   const gOf = (e) => { const t = e.target.closest("[data-g]"); return t ? +t.dataset.g : -1; };
-  const enter = (e) => { const i = gOf(e); if (i >= 0) { hot = i; paintIraq(); } };
-  const leave = () => { hot = -1; paintIraq(); };
-  [govG, list].forEach((n) => {
-    n.addEventListener("pointerover", (e) => { if (e.pointerType === "mouse") enter(e); });
-    n.addEventListener("pointerout", (e) => { if (e.pointerType === "mouse" && !n.contains(e.relatedTarget)) leave(); });
-    n.addEventListener("focusin", enter); n.addEventListener("focusout", leave);
-    n.addEventListener("click", (e) => { const i = gOf(e); if (i < 0) return; pinned = pinned === i ? -1 : i; paintIraq(); });
-    n.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".siraq__gov")) { e.preventDefault(); e.target.click(); } });
+  govG.addEventListener("pointerover", (e) => { if (e.pointerType === "mouse") { hot = gOf(e); paintHot(); } });
+  govG.addEventListener("pointerout", (e) => { if (e.pointerType === "mouse" && !govG.contains(e.relatedTarget)) { hot = -1; paintHot(); } });
+  govG.addEventListener("focusin", (e) => { hot = gOf(e); paintHot(); });
+  govG.addEventListener("focusout", () => { hot = -1; paintHot(); });
+  govG.addEventListener("click", (e) => { const i = gOf(e); if (i < 0) return; pinned = pinned === i ? -1 : i; paintHot(); });
+  govG.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".siraq__gov")) { e.preventDefault(); e.target.click(); } });
+  document.addEventListener("qilada:lang", () => {
+    govs.forEach((p, i) => p.setAttribute("aria-label", T(GOV[i][0], GOV[i][1])));
+    names.forEach((t, i) => { t.textContent = T(GOV[i][0], GOV[i][1]); });
   });
-  document.addEventListener("qilada:lang", () => { govs.forEach((p) => p.setAttribute("aria-label", T(p.dataset.ar, p.dataset.en))); paintIraq(); });
 
   /* ================= 4. the swans: they come together as the page comes down, and draw a heart ================= */
   const stage = $("#swanStage"), sec = $("#s-swans"), metOut = $("#swanMet");
