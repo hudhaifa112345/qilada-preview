@@ -41,7 +41,7 @@ window.qiladaPage = (Q) => {
     new ResizeObserver(() => { Q.bendLid(boxFig, plane); paintLid(Q.bag.pers(k).engrave); }).observe(boxFig);
     const field = (id, label, max, val, ph, key, opt) => {
       const inp = el("input", { id, maxlength: String(max), autocomplete: "off", spellcheck: "false", value: val, placeholder: ph });
-      inp.addEventListener("input", () => { const v = clean(inp.value, max); if (inp.value !== v) inp.value = v; Q.bag.setPers(k, { [key]: v.trim() }); if (key === "engrave") paintLid(v.trim()); });
+      inp.addEventListener("input", () => { const v = clean(inp.value, max); if (inp.value !== v) inp.value = v; Q.bag.setPers(k, { [key]: v.trim() }); if (key === "engrave") { paintLid(v.trim()); Q.shine(lidName); } });
       return el("div", { class: "pfield" }, [el("label", { for: id }, [el("span", {}, [label]), ...(opt ? [el("small", {}, [T("اختياري", "Optional")])] : [])]), inp]);
     };
     return el("article", { class: "bitem", "data-k": k }, [
@@ -53,7 +53,8 @@ window.qiladaPage = (Q) => {
           [minus, el("output", { "aria-live": "polite" }, [el("span", {}, [String(q)])]), plus]), rm])]),
       el("div", { class: "bitem__touch" }, [boxFig, el("div", { class: "bitem__fields" }, [
         field(`e-${k}`, T("النقش على العلبة", "Engraving on the box"), 12, pers.engrave, T("اسم أو عبارة", "A name or a phrase"), "engrave", true),
-        field(`s-${k}`, T("أغنية بـ QR داخل العلبة", "A song, as a QR code inside the box"), 160, pers.song, T("اسم الأغنية أو رابطها", "Its title or link"), "song", true)])])]);
+        field(`s-${k}`, T("أغنية بـ QR داخل العلبة", "A song, as a QR code inside the box"), 160, pers.song, T("اسم الأغنية أو رابطها", "Its title or link"), "song", true),
+        field(`c-${k}`, T("كلمات بطاقة الإهداء", "The words on the gift card"), 120, pers.card, T("كلمات قصيرة بخطّ اليد", "A few words, by hand"), "card", true)])])]);
   }
 
   function render() {
@@ -154,7 +155,7 @@ window.qiladaPage = (Q) => {
     return [
       "طلب جديد من موقع قلادة", `رقم الطلب: ${o.no}`, "",
       ...o.items.flatMap((x, i) => [`${i + 1}. ${byK(x.k).ar}${x.q > 1 ? ` × ${x.q}` : ""}: ${fmt(x.price * x.q)} د.ع`,
-        ...(x.engrave ? [`   النقش على العلبة: ${x.engrave}`] : []), ...(x.song ? [`   الأغنية: ${x.song}`] : [])]), "",
+        ...(x.engrave ? [`   النقش على العلبة: ${x.engrave}`] : []), ...(x.song ? [`   الأغنية: ${x.song}`] : []), ...(x.card ? [`   بطاقة الإهداء: ${x.card}`] : [])]), "",
       `الاسم: ${o.name}`, `الرقم: ${o.phone}`, `المحافظة: ${o.gov}`, `المنطقة: ${o.addr}`, `أقرب نقطة دالة: ${o.near}`, "",
       `المجموع: ${fmt(o.total)} د.ع (التوصيل مجاني)`, "",
       `العربون: ${fmt(o.deposit)} د.ع (${fmt(DEPOSIT)} لكل قطعة)، والباقي ${fmt(Math.max(0, o.total - o.deposit))} د.ع عند الاستلام.`,
@@ -184,7 +185,8 @@ window.qiladaPage = (Q) => {
         return el("div", { class: "inv__item" }, [dl([
           [`${nameOf(p)}${x.q > 1 ? ` × ${x.q}` : ""}`, money(x.price * x.q)],
           ...(x.engrave ? [[T("النقش على العلبة", "Engraving"), el("span", { dir: "auto" }, [x.engrave])]] : []),
-          ...(x.song ? [[T("الأغنية", "Song"), el("span", { dir: "auto" }, [x.song])]] : [])])]); }).concat([dl([
+          ...(x.song ? [[T("الأغنية", "Song"), el("span", { dir: "auto" }, [x.song])]] : []),
+          ...(x.card ? [[T("بطاقة الإهداء", "Gift card"), el("span", { dir: "auto" }, [x.card])]] : [])])]); }).concat([dl([
           [T("التوصيل", "Delivery"), T("مجاني", "Free")],
           [T("المجموع", "Total"), money(o.total), "is-total"],
           [T("العربون (الآن)", "Deposit (now)"), money(o.deposit)],

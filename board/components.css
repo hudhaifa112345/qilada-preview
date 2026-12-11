@@ -505,3 +505,18 @@ html.q-locked, html.q-locked body { overflow: hidden !important; overscroll-beha
 
 /* Ohoud has no چ گ پ ڤ ژ: a name with one of them is set whole in Najwa, so its letters stay joined */
 .q-ext, .q-ext * { font-family: var(--q-font-body) !important; }
+
+/* ---------- the name on the box lid: silver foil (2026-12-11) ----------
+   Was flat matte grey printed into the leather (multiply). Now a pressed silver foil: a cool metal gradient clipped to the letters,
+   a hair of light under them and a hair of shade over them (debossed), and one band of light that passes over the name
+   when the customer stops typing (Q.shine adds .is-shine). Same rules for the home box, the piece page and the bag. */
+.boxtry__plane, .ptouch__plane { mix-blend-mode: normal; }
+.boxtry__name, .ptouch__name {
+  color: #9a9a9a;   /* a browser without background-clip: text still shows plain silver */
+  background: linear-gradient(105deg, #8a8a8a 0%, #b9b9b9 22%, #8f8f8f 38%, #c4c4c4 46%, #ffffff 50%, #c8c8c8 54%, #8c8c8c 64%, #b4b4b4 80%, #8a8a8a 100%) 100% 0 / 320% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: url(#lidThin) drop-shadow(0 .8px 0 rgba(255, 250, 240, .7)) drop-shadow(0 -.6px 0 rgba(70, 45, 30, .35));
+}
+.boxtry__name.is-shine, .ptouch__name.is-shine { animation: q-foil-shine calc(1100ms * var(--q-tempo, 1)) cubic-bezier(.4, 0, .2, 1) both; }
+@keyframes q-foil-shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .boxtry__name.is-shine, .ptouch__name.is-shine { animation: none; } }

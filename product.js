@@ -88,9 +88,103 @@ window.qiladaPage = (Q) => {
   document.fonts.ready.then(paintLid);
   const saved = Q.bag.pers(p.k);
   eIn.value = saved.engrave; sIn.value = saved.song;
-  eIn.addEventListener("input", () => { const v = clean(eIn.value, MAXE); if (eIn.value !== v) eIn.value = v; Q.bag.setPers(p.k, { engrave: v.trim() }); paintLid(); });
-  sIn.addEventListener("input", () => { const v = clean(sIn.value, 160); if (sIn.value !== v) sIn.value = v; Q.bag.setPers(p.k, { song: v.trim() }); });
+  eIn.addEventListener("input", () => { const v = clean(eIn.value, MAXE); if (eIn.value !== v) eIn.value = v; Q.bag.setPers(p.k, { engrave: v.trim() }); paintLid(); Q.shine(lid); });
+  sIn.addEventListener("input", () => { const v = clean(sIn.value, 160); if (sIn.value !== v) sIn.value = v; Q.bag.setPers(p.k, { song: v.trim() }); paintQr(); });
   paintLid();
+
+  /* ---------- the gift card: the occasion suggests the words, the song is a real QR code ----------
+     The words stay editable and are kept with the bag (like the engraving). The QR holds only the song: its link as typed,
+     or a YouTube search for its title. Built as SVG rects with createElementNS: nothing typed becomes markup. */
+  const OCC = [
+    ["birthday", "عيد ميلاد", "Birthday", "كلّ عامٍ وأنت بخير، وكلّ أيامك أجمل.", "Happy birthday; may every day be lovelier than the last."],
+    ["anniv", "ذكرى", "Anniversary", "عامٌ آخر معك، وما زال القلب كما كان.", "Another year with you, and the heart is just as it was."],
+    ["engage", "خطوبة", "Engagement", "إلى بداية العمر معك.", "To the beginning of a life with you."],
+    ["grad", "تخرّج", "Graduation", "مبارك تخرّجك؛ هذا أوّل الطريق، والقادم أجمل.", "Congratulations; this is only the start, and the best is ahead."],
+    ["sorry", "اعتذار", "Apology", "لم أجد كلمةً تكفي، فاخترت هذه.", "I could not find the words, so I chose this."],
+    ["none", "بلا مناسبة", "Just because", "تفصيلٌ صغير، يحمل حبّاً كبيراً.", "A small detail, carrying a great love."],
+  ];
+  const cIn = $("#pCard"), cN = $("#pCardN"), gMsg = $("#gMsg"), gQr = $("#gQr"), gCap = $("#gCap"), occ = $("#pOcc");
+  let occK = Q.bag.pers(p.k).occ || "";
+  occ.append(...OCC.map(([k, ar, en]) => tr(el("button", { type: "button", class: "pgift__chip", "data-occ": k, "aria-pressed": String(k === occK) }), ar, en)));
+  cIn.value = Q.bag.pers(p.k).card || "";
+  const suggested = () => OCC.some((o) => cIn.value === o[3] || cIn.value === o[4]);
+  function paintCard() {
+    cN.textContent = `${cIn.value.length}/120`;
+    const v = cIn.value.trim();
+    gMsg.textContent = v || T("كلماتك هنا، بخطّ اليد.", "Your words here, by hand.");
+    gMsg.classList.toggle("is-sample", !v);
+    gMsg.dir = "auto";
+  }
+  occ.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-occ]"); if (!b) return;
+    occK = b.dataset.occ; const o = OCC.find((x) => x[0] === occK);
+    $$("[data-occ]", occ).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    if (!cIn.value.trim() || suggested()) cIn.value = T(o[3], o[4]);   // never overwrite words the customer wrote
+    Q.bag.setPers(p.k, { occ: occK, card: cIn.value.trim() }); paintCard();
+  });
+  cIn.addEventListener("input", () => { const v = cIn.value.replace(/[<>{}\[\]\\`]/g, "").slice(0, 120); if (cIn.value !== v) cIn.value = v; Q.bag.setPers(p.k, { card: v.trim() }); paintCard(); });
+
+  const songUrl = (s) => (/^https?:\/\/\S+$/i.test(s) ? s : "https://www.youtube.com/results?search_query=" + encodeURIComponent(s));
+  function paintQr() {
+    const s = sIn.value.trim(), NS = "http://www.w3.org/2000/svg";
+    gQr.classList.toggle("is-sample", !s);
+    tr(gCap, s ? "الأغنية، في رمزٍ داخل العلبة" : "تُضاف الأغنية رمزاً هنا، إن شئت", s ? "The song, as a code inside the box" : "A song goes here as a code, if you like");
+    if (typeof window.qrcode !== "function") return;
+    const qr = window.qrcode(0, "M"); qr.addData(s ? songUrl(s) : "https://www.instagram.com/qilada.iq"); qr.make();
+    const n = qr.getModuleCount(), svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", `-2 -2 ${n + 4} ${n + 4}`); svg.setAttribute("shape-rendering", "crispEdges");
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (qr.isDark(y, x)) {
+      const r = document.createElementNS(NS, "rect"); r.setAttribute("x", x); r.setAttribute("y", y); r.setAttribute("width", 1); r.setAttribute("height", 1); svg.append(r);
+    }
+    gQr.replaceChildren(svg);
+    if (s) { gQr.classList.remove("is-new"); void gQr.offsetWidth; gQr.classList.add("is-new"); }
+  }
+  let qrT; sIn.addEventListener("input", () => { clearTimeout(qrT); qrT = setTimeout(paintQr, 350); });
+  paintCard(); paintQr();
+  document.addEventListener("qilada:lang", () => {
+    const o = OCC.find((x) => x[0] === occK);
+    if (o && suggested()) { cIn.value = T(o[3], o[4]); Q.bag.setPers(p.k, { card: cIn.value }); }
+    paintCard(); paintQr();
+  });
+
+  /* ---------- when will it arrive: the governorate → the expected day (a day to prepare it; then Baghdad one day, the rest two) ---------- */
+  const GOVS = [["بغداد", "Baghdad"], ["البصرة", "Basra"], ["نينوى", "Nineveh"], ["أربيل", "Erbil"], ["السليمانية", "Sulaymaniyah"], ["دهوك", "Duhok"], ["حلبجة", "Halabja"],
+    ["كركوك", "Kirkuk"], ["الأنبار", "Anbar"], ["ديالى", "Diyala"], ["صلاح الدين", "Salahuddin"], ["بابل", "Babylon"], ["كربلاء", "Karbala"], ["النجف", "Najaf"],
+    ["واسط", "Wasit"], ["الديوانية", "Diwaniyah"], ["ميسان", "Maysan"], ["ذي قار", "Dhi Qar"], ["المثنى", "Muthanna"]];
+  const gov = $("#pGov"), when = $("#pWhen");
+  gov.append(...GOVS.map(([ar, en]) => tr(el("option", { value: ar }), ar, en)));
+  function paintWhen() {
+    if (!gov.value) { when.textContent = ""; return; }
+    // a day to prepare it, then one day to Baghdad and two to the rest
+    const days = gov.value === "بغداد" ? 2 : 3, d = new Date(Date.now() + days * 864e5);
+    const day = d.toLocaleDateString(Q.isEn() ? "en-GB" : "ar-IQ-u-nu-latn", { weekday: "long", day: "numeric", month: "long" });
+    when.textContent = Q.isEn() ? `Ordered today, it should reach you around ${day}.` : `إن طُلبت اليوم، فالمتوقَّع أن تصلك نحو ${day}.`;
+  }
+  gov.addEventListener("change", paintWhen);
+  document.addEventListener("qilada:lang", paintWhen);
+
+  /* ---------- the chain's length on the body: necklaces only ---------- */
+  if (p.cat === "necklaces") {
+    $("#pFitD").hidden = false;
+    const LEN = [[40, 66, "عند قاعدة العنق، قريبةً منه.", "At the base of the neck, close to it."],
+                 [45, 86, "على عظمة الترقوة، وهو الطول الأكثر اختياراً.", "On the collarbone: the length most people choose."],
+                 [50, 112, "تحت الترقوة بقليل، فتظهر الحلية فوق الثياب.", "Just below the collarbone, so the pendant shows over clothes."]];
+    const chain = $("#pFitChain"), drop = $("#pFitDrop"), btns = $("#pFitBtns"), out = $("#pFitOut");
+    let cur = 86, raf;
+    const shape = (b) => { const c = 46 + (b - 46) * 1.33; chain.setAttribute("d", `M101 46 C101 ${c} 139 ${c} 139 46`); drop.setAttribute("cy", b); };
+    function go(i) {
+      const [cm, b, ar, en] = LEN[i];
+      $$("button", btns).forEach((x, j) => x.setAttribute("aria-pressed", String(j === i)));
+      tr(out, `${cm} سم: ${ar}`, `${cm} cm: ${en}`);
+      cancelAnimationFrame(raf);
+      if (Q.reduce.matches) { cur = b; shape(b); return; }
+      const from = cur, t0 = performance.now(), D = 520 * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--q-tempo")) || 1);
+      const step = (t) => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 4); cur = from + (b - from) * e; shape(cur); if (k < 1) raf = requestAnimationFrame(step); };
+      raf = requestAnimationFrame(step);
+    }
+    btns.append(...LEN.map(([cm], i) => { const b = tr(el("button", { type: "button", class: "pgift__chip" }), `${cm} سم`, `${cm} cm`); b.addEventListener("click", () => go(i)); return b; }));
+    go(1);
+  }
 
   // "complete the order": the piece goes into the bag (once), then the bag page asks for the delivery details
   $("#pGo").addEventListener("click", () => { if (!Q.bag.has(p.k)) Q.bag.add(p.k); });

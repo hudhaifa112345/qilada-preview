@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>القطعة — قلادة</title>
-<link rel="stylesheet" href="site.e14a031f.css">
+<link rel="stylesheet" href="site.9974b4b7.css">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="قطعة من قلادة: فضة عيار 925 في علبة هدية، ونقش وأغنية QR إن شئت، وتوصيل مجاني إلى كل محافظات العراق.">
 <meta name="theme-color" content="#5E0105">
@@ -254,6 +254,23 @@
           </div>
         </section>
 
+        <!-- the gift card inside the box: the occasion suggests the words (editable), and the song becomes a real QR code on the card -->
+        <section class="pgift" aria-labelledby="t-gift">
+          <h2 class="ptouch__t" id="t-gift" data-en="The card inside the box">بطاقة الإهداء</h2>
+          <div class="pgift__occ" role="group" aria-label="المناسبة" data-en-label="The occasion" id="pOcc"></div>
+          <div class="pgift__grid">
+            <div class="pfield">
+              <label for="pCard"><span data-en="The words on the card">كلمات البطاقة</span><small id="pCardN" aria-live="polite">0/120</small></label>
+              <textarea id="pCard" rows="3" maxlength="120" autocomplete="off" spellcheck="false" placeholder="كلمات قصيرة بخطّ اليد" data-en-placeholder="A few words, written by hand"></textarea>
+            </div>
+            <figure class="gcard" aria-label="معاينة البطاقة" data-en-label="The card, as it will look">
+              <p class="gcard__msg" id="gMsg"></p>
+              <div class="gcard__qr" id="gQr" aria-hidden="true"></div>
+              <figcaption class="gcard__cap" id="gCap"></figcaption>
+            </figure>
+          </div>
+        </section>
+
         <div class="pactions">
           <button class="q-btn" type="button" id="pAdd"><span data-en="Add to bag">أضف للسلة</span></button>
           <button class="q-icon-btn q-wish pactions__wish" type="button" id="pWish" aria-label="احفظ في المفضلة" data-en-label="Save to wishlist"><svg class="q-ico"><use href="#i-heart"/></svg></button>
@@ -264,7 +281,32 @@
           <details><summary><span data-en="The piece in detail">تفاصيل القطعة</span><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-plus"/></svg></summary>
             <table class="pspec__t"><tbody id="pSpec"></tbody></table></details>
           <details><summary><span data-en="Delivery and payment">التوصيل والدفع</span><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="pwhen">
+              <label for="pGov" data-en="When will it arrive?">متى تصل؟</label>
+              <select id="pGov"><option value="" data-en="Choose the governorate">اختر المحافظة</option></select>
+              <p class="pwhen__out" id="pWhen" aria-live="polite"></p>
+            </div>
             <table class="pspec__t"><tbody id="pShip"></tbody></table></details>
+          <details id="pFitD" hidden><summary><span data-en="The chain's length">طول السلسلة</span><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="pfit">
+              <svg class="pfit__svg" viewBox="0 0 240 170" aria-hidden="true" focusable="false">
+                <path class="pfit__body" d="M98 0 V48 Q98 70 62 80 Q30 88 6 104 M142 0 V48 Q142 70 178 80 Q210 88 234 104"/>
+                <path class="pfit__bone" d="M70 92 Q92 99 112 95 M170 92 Q148 99 128 95"/>
+                <path class="pfit__chain" id="pFitChain" d="M101 46 C101 90 139 90 139 46"/>
+                <circle class="pfit__drop" id="pFitDrop" cx="120" cy="79" r="4.5"/>
+              </svg>
+              <div class="pfit__ui">
+                <div class="pfit__len" role="group" aria-label="طول السلسلة" data-en-label="Chain length" id="pFitBtns"></div>
+                <p class="pfit__out" id="pFitOut" aria-live="polite"></p>
+              </div>
+            </div></details>
+          <details><summary><span data-en="Caring for silver">العناية بالفضة</span><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <ul class="pcare">
+              <li data-en="Put perfume and creams on first, then the piece; never the other way round.">يوضع العطر والكريم أولاً، ثم القطعة؛ لا العكس.</li>
+              <li data-en="Take it off for the shower, the pool and sport.">تُنزع عند الاستحمام والسباحة والرياضة.</li>
+              <li data-en="Wipe it with a soft, dry cloth after wearing it.">تُمسح بقطعة قماش ناعمة وجافة بعد لبسها.</li>
+              <li data-en="Keep it in its box, away from damp; silver stays bright longest when it is closed away from the air.">تُحفظ في علبتها بعيداً عن الرطوبة؛ فالفضة تبقى لامعة أطول حين تُحفظ بعيداً عن الهواء.</li>
+            </ul></details>
         </div>
 
         <!-- complete the order: a small card to the bag, where the delivery details are asked for -->
@@ -366,7 +408,8 @@
 </dialog>
 <div class="q-toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="product.js?v=20e09740"></script>
-<script src="site.js?v=76cce751"></script>
+<script src="vendor/qrcode.js?v=4c79be16"></script>
+<script src="product.js?v=b3459c46"></script>
+<script src="site.js?v=101be080"></script>
 </body>
 </html>

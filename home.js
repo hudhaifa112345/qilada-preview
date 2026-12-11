@@ -100,7 +100,9 @@ window.qiladaPage = (Q) => {
     lidName.classList.toggle("is-sample", !v);
     $$(".boxtry__chip", quick).forEach((b) => b.setAttribute("aria-pressed", String(!!v && (v === b.dataset.arName || v === b.dataset.enName))));
   }
-  function pick(name) { input.value = name; paint(); clearTimeout(saveT); save(); }
+  function pick(name) { input.value = name; paint(); Q.shine(lidName, 60); clearTimeout(saveT); save(); }
+  // the light passes over the sample name once, the first time the box comes into view
+  new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); Q.shine(lidName, 700); } }, { threshold: .55 }).observe(photo);
   quick.addEventListener("click", (e) => { const b = e.target.closest(".boxtry__chip"); if (b) pick(Q.isEn() ? b.dataset.enName : b.dataset.arName); });
   // a ready name follows the language; a name the customer typed stays as typed
   document.addEventListener("qilada:lang", () => {
@@ -111,7 +113,7 @@ window.qiladaPage = (Q) => {
   document.fonts.ready.then(fit);
   let saveT;
   const save = () => Q.store.set("q-engrave", clean(input.value));   // kept for this box only: the home page toy, never carried into an order
-  input.addEventListener("input", () => { paint(); clearTimeout(saveT); saveT = setTimeout(save, 300); });
+  input.addEventListener("input", () => { paint(); Q.shine(lidName); clearTimeout(saveT); saveT = setTimeout(save, 300); });
   input.addEventListener("keydown", (e) => { if (e.key === " ") e.preventDefault(); if (e.key === "Enter") { e.preventDefault(); input.blur(); } });
   // when the keyboard opens, lift the page so the field sits under the header and the lid shows below it: the name is seen as it is typed
   input.addEventListener("focus", () => {

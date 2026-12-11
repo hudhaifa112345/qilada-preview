@@ -72,7 +72,8 @@
     { k: "butterfly", ar: "سوار الفراشة", en: "Butterfly bracelet", mAr: "فضة 925 · زركون", mEn: "Silver 925 · zircon", price: 62000, plate: ["طلاء ذهبي", "Gold plating"], cat: "bracelets" },
   ];
   /* the collections: one list for every page (home strip, collection page, menu). lAr/lEn: the short line; iAr/iEn: the collection page's opening line */
-  const CATS = SERVED?.cats || [
+  // 2026-12-11: a collection with no piece yet is shown nowhere (no "soon"): the slider, the chips and the menu show only what can be bought
+  const CATS = (SERVED?.cats || [
     { k: "necklaces", img: "cat-necklaces", ar: "قلادات", en: "Necklaces", lAr: "قلوب، وفراشات، وشموس، وأسماء.", lEn: "Hearts, butterflies, suns and names.",
       iAr: "قلادات فضة عيار 925 بأشكال ناعمة، تُلبس كل يوم، وتليق هديةً.", iEn: "925 silver necklaces in soft shapes, to wear every day or to give." },
     { k: "rings", img: "cat-rings", ar: "خواتم", en: "Rings", lAr: "للخطوبة والزواج، أو هديةً لعزيز.", lEn: "For the engagement, the wedding, or a gift.",
@@ -83,7 +84,7 @@
       iAr: "أساور فضة ناعمة، يلمع فيها الزركون.", iEn: "Fine silver bracelets, with zircon that catches the light." },
     { k: "gifts", img: "cat-gifts", ar: "هدايا جاهزة", en: "Gift sets", lAr: "قطعة مع علبتها وبطاقتها.", lEn: "A piece, its box and a card.",
       iAr: "قطعة مع علبتها وبطاقتها، جاهزة للإهداء.", iEn: "A piece with its box and a card, ready to give." },
-  ];
+  ]).filter((c) => PRODUCTS.some((p) => p.cat === c.k));
   // how many pieces, said the way people say it; a collection still empty in the sample says "soon", never "0"
   const countText = (n) => (n ? [n === 1 ? "قطعة واحدة" : n === 2 ? "قطعتين" : n <= 10 ? `${n} قطع` : `${n} قطعة`, `${n} piece${n > 1 ? "s" : ""}`] : ["قريباً", "Soon"]);
   const ORDER_URL = link.bag();   // the bag page: the delivery details are asked for there, once, for every piece
@@ -211,7 +212,7 @@
      Typed on the piece's page or in the bag, kept with the bag on this device only (never sent anywhere by the site) */
   const persAll = (() => { const v = store.get("q-pers"); return v && typeof v === "object" ? v : {}; })();
   const clip = (s, n) => (typeof s === "string" ? s.replace(/[<>{}\[\]\\`]/g, "").replace(/\s+/g, " ").slice(0, n) : "");
-  const pers = (k) => ({ engrave: clip(persAll[k]?.engrave, 12), song: clip(persAll[k]?.song, 160) });
+  const pers = (k) => ({ engrave: clip(persAll[k]?.engrave, 12), song: clip(persAll[k]?.song, 160), card: clip(persAll[k]?.card, 120), occ: clip(persAll[k]?.occ, 12) });
   function setPers(k, v) { persAll[k] = { ...pers(k), ...v }; store.set("q-pers", persAll); }
   function renderBag() {
     const n = pieces();
@@ -337,7 +338,8 @@
   // the five small pictures load once the menu opens (not with every page), so they are there before the collections unfold
   $("#menu")?.addEventListener("qilada:open", () => $$("#menuCats img[loading=lazy]").forEach((i) => { i.loading = "eager"; }), { once: true });
   function menuCounts() {
-    $$("[data-cat-count]").forEach((n) => { n.textContent = countText(PRODUCTS.filter((p) => p.cat === n.dataset.catCount).length)[isEn() ? 1 : 0]; });
+    $$("[data-cat-count]").forEach((n) => { const c = PRODUCTS.filter((p) => p.cat === n.dataset.catCount).length;
+      n.textContent = countText(c)[isEn() ? 1 : 0]; const li = n.closest("li"); if (li) li.hidden = !c; });
   }
   (() => {
     const page = location.pathname.split("/").pop() || "index.html", c = PAGE_KEY || "all";
@@ -541,7 +543,13 @@
   const bag = { list: () => [...cart], add: (k) => setQty(k, (cart.get(k) || 0) + 1), set: (k, q) => setQty(k, q), has: (k) => cart.has(k),
     total, pieces, deposit: () => DEPOSIT * pieces(), pers, setPers, clear: () => { cart.clear(); store.set("q-bag", []); renderBag(); }, DEPOSIT };
 
-  window.Qilada = { SERVED, A, link, PAGE, PAGE_KEY, pack, worn, catImg, WA: WA_NO, PRODUCTS, CATS, countText, hscroll, bendLid, fitLid, saveOrder, bag, el, ico, fmt, card, say, openDrawer, closeDrawer, isEn, T, priceNode, syncHearts, setLang, reduce, store };
+  // the silver foil on a lid catches the light once: after the customer stops typing (wait), or at once for a picked name
+  function shine(n, wait = 420) {
+    clearTimeout(n._shine);
+    n._shine = setTimeout(() => { n.classList.remove("is-shine"); void n.offsetWidth; n.classList.add("is-shine"); }, wait);
+  }
+
+  window.Qilada = { SERVED, A, link, PAGE, PAGE_KEY, pack, worn, catImg, WA: WA_NO, PRODUCTS, CATS, countText, hscroll, bendLid, fitLid, saveOrder, shine, bag, el, ico, fmt, card, say, openDrawer, closeDrawer, isEn, T, priceNode, syncHearts, setLang, reduce, store };
   // the page builds its own content first (window.qiladaPage, defined before this file), then the language is applied to all of it
   window.qiladaPage?.(window.Qilada);
 
