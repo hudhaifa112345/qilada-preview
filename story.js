@@ -31,21 +31,34 @@ window.qiladaPage = (Q) => {
   const twin = (v) => QUICK.find((q) => q.includes(v));
   const shown = () => { const t = twin(name); return t ? t[Q.isEn() ? 1 : 0] : name; };
   const bdi = (s) => el("bdi", {}, [s]);
+  /* two forms of the one name (Arabic only; English stays as typed):
+     on the box (the print): the loving form stays, a possessive ـتي name goes back to its own name: أمي → أمي, فاطمتي → فاطمة
+     in the story (spoken to the man reading): kin words turn to "your": أمي → أمك, أبوي → والدك; فاطمتي → فاطمة
+     The story always puts the name after a preposition or in a construct (لأجل أمك، باسم فاطمة، قصة أمك), so the grammar holds for any name. */
+  const KIN = { "أمي": "أمك", "امي": "أمك", "يمّه": "أمك", "يمه": "أمك", "أبي": "والدك", "ابي": "والدك", "أبوي": "والدك", "ابوي": "والدك",
+    "حبيبتي": "حبيبتك", "حبيبي": "حبيبك", "أختي": "أختك", "اختي": "أختك", "أخوي": "أخوك", "اخوي": "أخوك", "أخي": "أخوك", "اخي": "أخوك",
+    "جدتي": "جدتك", "جدي": "جدك", "بيبيتي": "بيبيتك", "حبوبتي": "حبوبتك", "زوجتي": "زوجتك", "زوجي": "زوجك", "ابنتي": "ابنتك", "بنتي": "بنتك", "ابني": "ابنك",
+    "عمتي": "عمتك", "خالتي": "خالتك", "عمي": "عمك", "خالي": "خالك", "صديقتي": "صديقتك", "صديقي": "صديقك", "عمري": "عمرك", "روحي": "روحك", "قلبي": "قلبك" };
+  // names whose ـتي is their own, not "my", are left as they are (ليلى، هدى، مي never end in ـتي, so they pass untouched)
+  const OWN_TI = new Set(["كيتي", "هايتي", "بتي", "ستي"]);
+  const unMine = (n) => (!KIN[n] && !OWN_TI.has(n) && /^[\u0621-\u064A]{2,}تي$/.test(n) ? n.slice(0, -2) + "ة" : n);
+  const onBox = () => { const n = shown(); return n && !Q.isEn() ? unMine(n) : n; };
+  const toHim = () => { const n = shown(); return n && !Q.isEn() ? (KIN[n] || unMine(n)) : n; };
 
   function paintName() {
-    const n = shown();
+    const n = toHim();
     $$(".sname__chip", quick).forEach((b) => b.setAttribute("aria-pressed", String(!!name && (name === b.dataset.arName || name === b.dataset.enName))));
-    // 2: under the museum piece, the visitor's name on the same box
+    // 2: the box opens for their person
     $("#firstAsk").replaceChildren(...(n
-      ? (Q.isEn() ? ["And on the same box, in the same silver: “", bdi(n), "”."] : ["وعلى نفس العلبة، وبنفس الفضي: «", bdi(n), "»."])
-      : [T("وعلى نفس العلبة، وبنفس الفضي، ينطبع اسم اللي تحبه.", "And on the same box, in the same silver, the name of the one you love.")]));
-    lid.set(n || T("أمي", "Mum"));
+      ? (Q.isEn() ? ["And today, picture this box being opened for ", bdi(n), "."] : ["واليوم، تخيّل هذه العلبة وهي تُفتح لأجل ", bdi(n), "."])
+      : [T("واليوم، تخيّل هذه العلبة وهي تُفتح لأجل من تحب.", "And today, picture this box being opened for the one you love.")]));
+    lid.set(onBox() || T("أمي", "Mum"));
     // 6: their chapter
     $("#t-yours").replaceChildren(...(n
       ? (Q.isEn() ? ["Our story ends here. ", el("em", {}, [bdi(n)]), "’s begins."] : ["قصتنا وصلت لهنا. قصة ", el("em", {}, [bdi(n)]), " تبدي من هنا."])
       : [T("قصتنا وصلت لهنا. وقصتك تبدي من هنا.", "Our story ends here. Yours begins.")]));
-    $("#cardTo").replaceChildren(...(n ? [T("إلى ", "To "), bdi(n), T("،", ",")] : [T("إليك،", "To you,")]));
-    $("#yoursGoT").replaceChildren(...(n ? [T("اختر قطعة لـ", "Choose a piece for "), bdi(n)] : [T("اختر قطعتك", "Choose your piece")]));
+    $("#cardTo").replaceChildren(...(n ? [T("لأجل ", "For "), bdi(n), T("،", ",")] : [T("لأجلك،", "For you,")]));
+    $("#yoursGoT").replaceChildren(...(n ? [T("اختر قطعة لأجل ", "Choose a piece for "), bdi(n)] : [T("اختر قطعتك", "Choose your piece")]));
     if (swans.met) swans.say();
   }
   function go(to) {
@@ -62,7 +75,7 @@ window.qiladaPage = (Q) => {
     if (!v) { const f = $("#sname"); f.classList.remove("is-shake"); void f.offsetWidth; f.classList.add("is-shake"); input.focus();
       Q.say(T("اكتب اسم، أو اختار «كمّل بلا اسم».", "Write a name, or choose “Go on without a name”.")); return; }
     const t = twin(v); name = t ? t[0] : v; keep(); paintName(); input.blur();
-    Q.say(T(`${shown()} ويانا بالقصة`, `${shown()} is with us now`));
+    Q.say(T(`${toHim()} ويانا بالقصة`, `${toHim()} is with us now`));
     setTimeout(() => go("#s-room"), 250);
   });
   $("#snameSkip").addEventListener("click", () => { name = ""; input.value = ""; keep(); paintName(); go("#s-room"); });
@@ -111,18 +124,6 @@ window.qiladaPage = (Q) => {
   const room = $("#room");
   const sk = $(".sk__swan");
   sk.setAttribute("d", PARTS.neck); sk.setAttribute("transform", "translate(28 40) scale(.19)"); sk.setAttribute("vector-effect", "non-scaling-stroke");
-  let roomP = -1;
-  function roomSync() {
-    const r = room.getBoundingClientRect(); if (!r.width) return;
-    // 0 when the desk's top reaches the bottom of the screen, 1 when the desk sits in the middle
-    const p = reduce.matches ? 1 : clamp((innerHeight - r.top) / (innerHeight * .5 + r.height * .5));
-    if (Math.abs(p - roomP) < .001) return; roomP = p;
-    const e = easeOut(p), big = Math.max(r.width, r.height);
-    room.style.setProperty("--r", (lerp(.14, 1.3, e) * big).toFixed(0) + "px");
-    room.style.setProperty("--x", lerp(64, 50, e).toFixed(2) + "%");   // the lamp starts over the photo of the hands and settles on the whole desk
-    room.style.setProperty("--y", lerp(26, 48, e).toFixed(2) + "%");
-    room.style.setProperty("--dk", (1 - .82 * easeIO(clamp((p - .55) / .45))).toFixed(3));
-  }
   // the sketches draw themselves the first time the room is seen, like a pen on the page
   once(room, () => {
     if (reduce.matches) return;
@@ -217,14 +218,15 @@ window.qiladaPage = (Q) => {
       else if (v < .8 && this.met) { this.met = false; sec.classList.remove("is-met"); metOut.textContent = ""; }
     },
     say() {
-      const n = shown();
-      metOut.replaceChildren(...(n ? (Q.isEn() ? ["Our heart, and our promise to ", bdi(n), "."] : ["هذا قلبنا، وهذا وعدنا لـ", bdi(n), "."]) : [T("هذا قلبنا، وهذا وعدنا.", "Our heart, and our promise.")]));
+      const n = toHim();
+      metOut.replaceChildren(...(n ? (Q.isEn() ? ["Our heart, and our promise to ", bdi(n), "."] : ["هذا قلبنا، وهذا وعدنا لأجل ", bdi(n), "."]) : [T("هذا قلبنا، وهذا وعدنا.", "Our heart, and our promise.")]));
     },
   };
   function swanSync() {
     const r = stage.getBoundingClientRect();
-    // apart when the stage enters at the bottom; together by the time its middle reaches the middle of the screen
-    swans.set(reduce.matches ? 1 : (innerHeight * .95 - r.top) / (innerHeight * .45 + r.height * .5));
+    // apart when the stage's top enters at the bottom; together once the whole heart is on screen (its bottom at 85% of the height),
+    // so the words above and the finished heart are read at the same moment, with no extra scrolling
+    swans.set(reduce.matches ? 1 : (innerHeight * .95 - r.top) / (innerHeight * .1 + r.height));
   }
 
   /* ================= 6. the signature draws once ================= */
@@ -232,8 +234,8 @@ window.qiladaPage = (Q) => {
 
   /* ================= one frame loop for everything that follows the scroll ================= */
   let ticking = false;
-  const onScroll = () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; railSync(); roomSync(); iraqSync(); swanSync(); }); };
-  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", () => { iraqP = roomP = -1; onScroll(); });
+  const onScroll = () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; railSync(); iraqSync(); swanSync(); }); };
+  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", () => { iraqP = -1; onScroll(); });
   addEventListener("load", () => window.qiladaLenis?.on("scroll", onScroll));
   setTimeout(() => window.qiladaLenis?.on("scroll", onScroll), 3000);
   desk.addEventListener("change", onScroll);
