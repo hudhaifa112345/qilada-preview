@@ -374,7 +374,7 @@
         <fieldset class="q-fieldset">
           <legend><span class="q-gift-t" data-en="The gift touch">لمسة الهدية</span><small data-en="Every piece comes gift-wrapped in its box, at no cost.">كل قطعة توصل مغلّفة بعلبتها، مجاناً.</small></legend>
           <div class="two">
-            <div class="q-field"><label for="f-engrave"><span data-en="Name engraved on the box">الاسم المنقوش على العلبة</span><small class="q-count-chars" id="c-engrave" aria-live="polite">0/20</small></label><input class="q-input" id="f-engrave" name="engrave" maxlength="20" placeholder="مثلاً: زنوبتي" data-en-placeholder="e.g. Zanoobti" aria-describedby="engrave-prev"><p class="q-hint" data-en="Optional. Up to 20 letters.">اختياري. لحد 20 حرف.</p></div>
+            <div class="q-field"><label for="f-engrave"><span data-en="Name engraved on the box">الاسم المنقوش على العلبة</span><small class="q-count-chars" id="c-engrave" aria-live="polite">0/12</small></label><input class="q-input" id="f-engrave" name="engrave" maxlength="12" placeholder="مثلاً: زنوبتي" data-en-placeholder="e.g. Zanoobti" aria-describedby="engrave-prev"><p class="q-hint" data-en="Optional. Up to 12 letters.">اختياري. لحد 12 حرف.</p></div>
             <div class="q-field"><label for="f-song" data-en="Song for the QR code">اسم الأغنية (رمز QR)</label><input class="q-input" id="f-song" name="song" maxlength="80" placeholder="اسم الأغنية واسم الفنان" data-en-placeholder="Song title and artist"><p class="q-hint" data-en="Optional. We print it as a QR code inside the box; scanning it plays the song.">اختياري. نحطها رمز QR داخل العلبة، وبالمسح تشتغل الأغنية.</p></div>
           </div>
           <figure class="q-engrave" id="engrave-prev" aria-live="polite"><div class="q-engrave__lid"><span class="q-engrave__name is-sample" id="engraveName">زنوبتي</span></div><figcaption data-en="How the name appears on the box lid">هكذا يظهر الاسم على غطا العلبة</figcaption></figure>
@@ -820,7 +820,7 @@
     if (!reduce.matches) box.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 360 * QiladaMotion.tempo, easing: "cubic-bezier(0.23,1,0.32,1)" });
   }
   const engrave = $("#f-engrave"), engraveName = $("#engraveName");
-  engrave.addEventListener("input", () => { $("#c-engrave").textContent = `${engrave.value.length}/20`;
+  engrave.addEventListener("input", () => { $("#c-engrave").textContent = `${engrave.value.length}/12`;
     const v = engrave.value.trim(); engraveName.textContent = v || "زنوبتي"; engraveName.classList.toggle("is-sample", !v); });
 
   /* ---------- search: normalised Arabic (أ إ آ → ا، ة → ه، ى → ي، no "ال"), English too ---------- */

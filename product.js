@@ -28,8 +28,14 @@ window.qiladaPage = (Q) => {
   document.body.dataset.titleAr = `${p.ar} — قلادة`; document.body.dataset.titleEn = `${p.en} — Qilada`;
   document.title = T(document.body.dataset.titleAr, document.body.dataset.titleEn);
 
-  /* ---------- name, price ---------- */
+  /* ---------- where you are: home / the piece's collection / the piece ---------- */
+  const cat = Q.CATS.find((c) => c.k === p.cat);
+  const crumb = (href, ar, en) => el("li", {}, [href ? tr(el("a", { href }), ar, en) : tr(el("span", { "aria-current": "page" }), ar, en)]);
+  $("#pCrumb").replaceChildren(crumb("home.html", "الرئيسية", "Home"), ...(cat ? [crumb(`collection.html?c=${cat.k}`, cat.ar, cat.en)] : []), crumb(null, p.ar, p.en));
+
+  /* ---------- name, price, and the metal in one short line ---------- */
   tr($("#p-title"), p.ar, p.en);
+  tr($("#pMat"), `فضة عيار 925 · ${p.plate[0]}`, `925 sterling silver · ${p.plate[1]}`);
   if (p.note) { const n = $("#pNote"); tr(n, p.note[0], p.note[1]); n.hidden = false; }
   $("#pPrice").replaceChildren(el("b", {}, [fmt(p.price)]), tr(el("span"), "د.ع", "IQD"));
   $("#pAdd").dataset.add = p.k;
@@ -43,21 +49,37 @@ window.qiladaPage = (Q) => {
     el("img", { src: s.src, alt: s.altAr, "data-en-alt": s.altEn, width: "720", height: "900", ...(i ? { loading: "lazy" } : { fetchpriority: "high" }), decoding: "async", draggable: "false" }),
     tr(el("figcaption"), s.ar, s.en)])));
   dots.append(...SHOTS.map((_, i) => el("i", { class: i ? "" : "is-on" })));
+  // a laptop shows one large picture and the others small under it; a phone swipes them (the small ones are hidden there)
+  const thumbs = $("#pThumbs");
+  thumbs.append(...SHOTS.map((s, i) => el("button", { type: "button", class: `pgal__thumb ${s.cls}`, "aria-pressed": String(!i), "aria-label": s.ar, "data-en-label": s.en },
+    [el("img", { src: s.src, alt: "", width: "720", height: "900", loading: "lazy", decoding: "async", draggable: "false" })])));
+  const show = (i) => {
+    $$(".pgal__slide", track).forEach((n, j) => n.classList.toggle("is-on", j === i));
+    $$(".pgal__thumb", thumbs).forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
+  };
+  thumbs.addEventListener("click", (e) => { const b = e.target.closest(".pgal__thumb"); if (b) show($$(".pgal__thumb", thumbs).indexOf(b)); });
+  show(0);
   Q.hscroll(track);
   track.addEventListener("scroll", () => { const i = Math.round(Math.abs(track.scrollLeft) / Math.max(1, track.clientWidth * 0.8));
     $$("i", dots).forEach((d, j) => d.classList.toggle("is-on", j === Math.min(i, SHOTS.length - 1))); }, { passive: true });
 
-  /* ---------- this piece's engraving and song: kept with the bag, shown again on the bag page ---------- */
-  const MAXE = 20;
+  /* ---------- this piece's engraving and song: kept with the bag, shown again on the bag page ----------
+     The engraving is printed in gold foil on the lid of the real box photo, in the lid's own perspective (Q.bendLid).
+     12 letters at most, the same as the box on the home page, so the name always sits whole on the lid. */
+  const MAXE = 12;
   const clean = (s, n) => s.replace(/[<>{}\[\]\\`]/g, "").replace(/\s+/g, " ").slice(0, n);
   const eIn = $("#pEngrave"), sIn = $("#pSong"), lid = $("#pLid"), eCount = $("#pEngraveN");
+  const boxPhoto = $(".ptouch__box"), plane = $("#pPlane");
+  new ResizeObserver(() => Q.bendLid(boxPhoto, plane)).observe(boxPhoto);
   const SAMPLE = ["اسم من تحب", "Their name"];
   function paintLid() {
-    const v = eIn.value.trim();
-    lid.textContent = v || T(...SAMPLE); lid.classList.toggle("is-sample", !v);
-    lid.classList.toggle("is-long", (v || T(...SAMPLE)).length > 9);
+    const v = eIn.value.trim(), shown = v || T(...SAMPLE);
+    lid.textContent = shown; lid.classList.toggle("is-sample", !v);
+    lid.lang = /[\u0600-\u06FF]/.test(shown) ? "ar" : "en";
+    Q.fitLid(lid);
     eCount.textContent = `${eIn.value.length}/${MAXE}`;
   }
+  document.fonts.ready.then(paintLid);
   const saved = Q.bag.pers(p.k);
   eIn.value = saved.engrave; sIn.value = saved.song;
   eIn.addEventListener("input", () => { const v = clean(eIn.value, MAXE); if (eIn.value !== v) eIn.value = v; Q.bag.setPers(p.k, { engrave: v.trim() }); paintLid(); });
@@ -69,17 +91,19 @@ window.qiladaPage = (Q) => {
 
   /* ---------- every detail, once, in one table ---------- */
   const detail = [p.mAr.replace(/^فضة 925 · /, ""), p.mEn.replace(/^Silver 925 · /, "")];
-  const SPEC = [
+  const ROWS = (list) => list.map(([h, d]) => el("tr", {}, [tr(el("th", { scope: "row" }), ...h), tr(el("td"), ...d)]));
+  $("#pSpec").replaceChildren(...ROWS([
     [["الخامة", "Metal"], ["فضة عيار 925", "925 sterling silver"]],
     [["الطلاء", "Plating"], [p.plate[0].replace("طلاء ", ""), p.plate[1].replace(" plating", "")]],
     ...(/^لون/.test(detail[0]) ? [] : [[["التفاصيل", "Details"], detail]]),   // "golden colour" already says what the plating says
     [["العلبة", "Box"], ["علبة هدية ويا كيس وكارت، والنقش عليها إذا تريد", "A gift box with a bag and a card, engraved if you like"]],
-    [["الأغنية", "Song"], ["رمز QR جوه العلبة، يفتح الأغنية اللي تختارها", "A QR code inside the box that opens the song you choose"]],
+    [["الأغنية", "Song"], ["رمز QR داخل العلبة، يفتح الأغنية اللي تختارها", "A QR code inside the box that opens the song you choose"]],
+  ]));
+  $("#pShip").replaceChildren(...ROWS([
     [["التجهيز", "Ready in"], ["يوم أو يومين بعد العربون", "One or two days after the deposit"]],
     [["التوصيل", "Delivery"], ["مجاني لكل المحافظات", "Free to every governorate"]],
     [["الدفع", "Payment"], [`عربون ${fmt(Q.bag.DEPOSIT)} د.ع، والباقي عند الاستلام`, `A ${fmt(Q.bag.DEPOSIT)} IQD deposit, the rest on delivery`]],
-  ];
-  $("#pSpec").replaceChildren(...SPEC.map(([h, d]) => el("tr", {}, [tr(el("th", { scope: "row" }), ...h), tr(el("td"), ...d)])));
+  ]));
 
   /* ---------- more pieces ---------- */
   renderRelated(p);

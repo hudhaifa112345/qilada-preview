@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>القطعة — قلادة</title>
-<link rel="stylesheet" href="site.1a7757c8.css">
+<link rel="stylesheet" href="site.c67df63b.css">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="قطعة من قلادة: فضة عيار 925 بعلبة هدية، ونقش وأغنية QR إذا تحب، وتوصيل مجاني لكل محافظات العراق.">
 <meta name="theme-color" content="#5E0105">
@@ -210,24 +210,32 @@
       <div class="pgal" aria-label="صور القطعة" data-en-label="Pictures of the piece" role="group">
         <div class="pgal__track" id="pTrack" tabindex="0"></div>
         <div class="pgal__dots" id="pDots" aria-hidden="true"></div>
+        <div class="pgal__thumbs" id="pThumbs" role="group" aria-label="اختر صورة" data-en-label="Choose a picture"></div>
       </div>
 
       <div class="pinfo">
+        <nav class="pcrumb" aria-label="مسار الصفحة" data-en-label="Where you are"><ol id="pCrumb"></ol></nav>
         <p class="pinfo__note" id="pNote" hidden></p>
         <h1 class="pinfo__t" id="p-title"></h1>
         <p class="pprice" id="pPrice"></p>
+        <p class="pmat" id="pMat"></p>
 
-        <!-- the piece's own touch: the engraving shows on the box lid as it is typed; the song becomes a QR code inside -->
+        <!-- the piece's own touch: the real box, the engraving printed in gold foil on its lid as it is typed; the song becomes a QR code inside -->
         <section class="ptouch" aria-labelledby="t-touch">
-          <h2 class="ptouch__t" id="t-touch" data-en="Engraved on its box">نقش على علبتها</h2>
-          <figure class="q-engrave ptouch__box" aria-hidden="true"><div class="q-engrave__lid"><span class="q-engrave__name is-sample" id="pLid">اسم من تحب</span></div></figure>
-          <div class="pfield">
-            <label for="pEngrave"><span data-en="A name or a phrase">اسم أو عبارة</span><small id="pEngraveN" aria-live="polite">0/20</small></label>
-            <input id="pEngrave" maxlength="20" autocomplete="off" spellcheck="false" enterkeyhint="next" placeholder="مثلاً: زينب، أو: عمري" data-en-placeholder="e.g. Zainab, or: my love">
-          </div>
-          <div class="pfield">
-            <label for="pSong"><span data-en="A song, as a QR code inside the box">أغنية بـ QR جوه العلبة</span><small data-en="Optional">اختياري</small></label>
-            <input id="pSong" maxlength="160" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="اسم الأغنية أو رابطها" data-en-placeholder="The song's title or link">
+          <figure class="ptouch__box" aria-hidden="true">
+            <img src="img/home/box-sm.webp" alt="" width="700" height="875" loading="lazy" decoding="async" draggable="false">
+            <div class="ptouch__plane" id="pPlane"><span class="ptouch__name is-sample" id="pLid">اسم من تحب</span></div>
+          </figure>
+          <div class="ptouch__side">
+            <h2 class="ptouch__t" id="t-touch" data-en="Engraved on its box">نقش على علبتها</h2>
+            <div class="pfield">
+              <label for="pEngrave"><span data-en="A name or a short word">اسم أو كلمة قصيرة</span><small id="pEngraveN" aria-live="polite">0/12</small></label>
+              <input id="pEngrave" maxlength="12" autocomplete="off" spellcheck="false" enterkeyhint="next" placeholder="مثلاً: زينب، أو: عمري" data-en-placeholder="e.g. Zainab, or: my love">
+            </div>
+            <div class="pfield">
+              <label for="pSong"><span data-en="A song, as a QR code inside the box">أغنية بـ QR داخل العلبة</span><small data-en="Optional">اختياري</small></label>
+              <input id="pSong" maxlength="160" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="اسم الأغنية أو رابطها" data-en-placeholder="The song's title or link">
+            </div>
           </div>
         </section>
 
@@ -235,16 +243,20 @@
           <button class="q-btn" type="button" id="pAdd"><span data-en="Add to bag">أضف للسلة</span></button>
           <button class="q-icon-btn q-wish pactions__wish" type="button" id="pWish" aria-label="احفظ بالمفضلة" data-en-label="Save to wishlist"><svg class="q-ico"><use href="#i-heart"/></svg></button>
         </div>
+
+        <!-- every detail, once, folded away until asked for -->
+        <div class="q-acc pacc">
+          <details><summary><span data-en="The piece in detail">تفاصيل القطعة</span><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <table class="pspec__t"><tbody id="pSpec"></tbody></table></details>
+          <details><summary><span data-en="Delivery and payment">التوصيل والدفع</span><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <table class="pspec__t"><tbody id="pShip"></tbody></table></details>
+        </div>
+
         <!-- complete the order: a small card to the bag, where the delivery details are asked for -->
         <a class="pgo" href="bag.html" id="pGo">
           <span class="pgo__txt"><b data-en="Complete the order">أتمم الطلب</b><span data-en="The delivery details go in on the bag page">معلومات التوصيل تكتبها بصفحة السلة</span></span>
           <svg class="q-ico q-ico--dir" aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
-
-        <section class="pspec" aria-labelledby="t-spec">
-          <h2 class="pspec__h" id="t-spec" data-en="The piece in detail">تفاصيل القطعة</h2>
-          <table class="pspec__t"><tbody id="pSpec"></tbody></table>
-        </section>
       </div>
     </div>
   </section>
@@ -323,7 +335,7 @@
 </dialog>
 <div class="q-toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="product.js?v=e479debc"></script>
-<script src="site.js?v=f8e5efba"></script>
+<script src="product.js?v=f7ec0cec"></script>
+<script src="site.js?v=4723ef55"></script>
 </body>
 </html>

@@ -169,7 +169,7 @@
      Typed on the piece's page or in the bag, kept with the bag on this device only (never sent anywhere by the site) */
   const persAll = (() => { const v = store.get("q-pers"); return v && typeof v === "object" ? v : {}; })();
   const clip = (s, n) => (typeof s === "string" ? s.replace(/[<>{}\[\]\\`]/g, "").replace(/\s+/g, " ").slice(0, n) : "");
-  const pers = (k) => ({ engrave: clip(persAll[k]?.engrave, 20), song: clip(persAll[k]?.song, 160) });
+  const pers = (k) => ({ engrave: clip(persAll[k]?.engrave, 12), song: clip(persAll[k]?.song, 160) });
   function setPers(k, v) { persAll[k] = { ...pers(k), ...v }; store.set("q-pers", persAll); }
   function renderBag() {
     const n = pieces();
@@ -376,6 +376,29 @@
     sync();
   }
 
+  /* ---------- the real box photo (img/home/box*.webp, 1100 x 1375): a flat 400 x 400 plane bent onto its lid ----------
+     The lid's top face, corner by corner (far-left, far-right, near-right, near-left), in the photo's own pixels.
+     square -> quad is a projective map, written as a CSS matrix3d, so the name follows the lid's turn and its depth.
+     The photo must be drawn at its full width (it may be cropped at the bottom, never at the sides or the top). */
+  const LID = [395, 128, 985, 268, 830, 700, 212, 528], LID_P = 400;
+  function bendLid(photo, plane) {
+    const k = photo.clientWidth / 1100; if (!k) return;
+    const [x0, y0, x1, y1, x2, y2, x3, y3] = LID.map((v) => v * k), P = LID_P;
+    const dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2, sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3, den = dx1 * dy2 - dx2 * dy1;
+    const g = (sx * dy2 - dx2 * sy) / den, h = (dx1 * sy - sx * dy1) / den;
+    const m = [(x1 - x0 + g * x1) / P, (y1 - y0 + g * y1) / P, 0, g / P, (x3 - x0 + h * x3) / P, (y3 - y0 + h * y3) / P, 0, h / P, 0, 0, 1, 0, x0, y0, 0, 1];
+    plane.style.transform = `matrix3d(${m.map((v) => +v.toFixed(8)).join(",")})`;
+    plane.classList.add("is-set");
+  }
+  // one print size for every name, like the printer's stamp; only a name too long for the lid is set smaller
+  const LID_SIZE = { ar: 112, en: 104 };
+  function fitLid(name) {
+    const size = LID_SIZE[name.lang] || LID_SIZE.ar;
+    name.style.setProperty("--fs", `${size}px`);
+    const w = name.scrollWidth - 2 * parseFloat(getComputedStyle(name).paddingLeft);   // the letters alone, not the padding around them
+    if (w > LID_P * 0.86) name.style.setProperty("--fs", `${Math.floor(size * LID_P * 0.86 / w)}px`);
+  }
+
   /* ---------- orders → the dashboard ----------
      Huthaifa (2026-12-11): the customer's details may leave the page only to Qilada's own dashboard (and the WhatsApp message the customer sends).
      The dashboard and its database come in phases 5, 7 and 8; until then this does nothing, and nothing personal is stored in the browser.
@@ -386,7 +409,7 @@
   const bag = { list: () => [...cart], add: (k) => setQty(k, (cart.get(k) || 0) + 1), set: (k, q) => setQty(k, q), has: (k) => cart.has(k),
     total, pieces, pers, setPers, clear: () => { cart.clear(); store.set("q-bag", []); renderBag(); }, DEPOSIT };
 
-  window.Qilada = { PRODUCTS, CATS, countText, hscroll, saveOrder, bag, el, ico, fmt, card, say, openDrawer, closeDrawer, isEn, T, priceNode, syncHearts, setLang, reduce, store };
+  window.Qilada = { PRODUCTS, CATS, countText, hscroll, bendLid, fitLid, saveOrder, bag, el, ico, fmt, card, say, openDrawer, closeDrawer, isEn, T, priceNode, syncHearts, setLang, reduce, store };
   // the page builds its own content first (window.qiladaPage, defined before this file), then the language is applied to all of it
   window.qiladaPage?.(window.Qilada);
 

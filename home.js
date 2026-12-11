@@ -84,30 +84,11 @@ window.qiladaPage = (Q) => {
   const sample = () => (Q.isEn() ? "Layla" : "زينب");   // the faint name on an empty lid, in the page's language
   const quick = $("#boxQuick");
   quick.append(...QUICK.map(([ar, en]) => el("button", { type: "button", class: "boxtry__chip", "data-ar-name": ar, "data-en-name": en, "aria-pressed": "false" }, [el("span", { "data-en": en }, [ar])])));
-  // the lid's top face in box.webp (1100 x 1375 px), corner by corner: far-left, far-right, near-right, near-left
-  const LID = [395, 128, 985, 268, 830, 700, 212, 528];
-  const P = 400;   // the plane is 400 x 400 css px before it is bent
-  // square -> quad (a projective map), written as a CSS matrix3d
-  function bend() {
-    const k = photo.clientWidth / 1100; if (!k) return;
-    const [x0, y0, x1, y1, x2, y2, x3, y3] = LID.map((v) => v * k);
-    const dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2, sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3, den = dx1 * dy2 - dx2 * dy1;
-    const g = (sx * dy2 - dx2 * sy) / den, h = (dx1 * sy - sx * dy1) / den;
-    const m = [(x1 - x0 + g * x1) / P, (y1 - y0 + g * y1) / P, 0, g / P, (x3 - x0 + h * x3) / P, (y3 - y0 + h * y3) / P, 0, h / P, 0, 0, 1, 0, x0, y0, 0, 1];
-    plane.style.transform = `matrix3d(${m.map((v) => +v.toFixed(8)).join(",")})`;
-    plane.classList.add("is-set");
-  }
+  const bend = () => Q.bendLid(photo, plane);
   new ResizeObserver(bend).observe(photo);
   // one name, one word: letters only, no spaces, no digits or symbols
   const clean = (s) => s.replace(/[^\p{L}\p{M}ـ]/gu, "").slice(0, MAX);
-  // one print size for every name, like the printer's stamp; only a name too long for the lid is set smaller
-  const SIZE = { ar: 112, en: 104 }, ROOM = P * 0.86;
-  function fit() {
-    const size = SIZE[lidName.lang] || SIZE.ar;
-    lidName.style.setProperty("--fs", `${size}px`);
-    const w = lidName.scrollWidth - 2 * parseFloat(getComputedStyle(lidName).paddingLeft);   // the letters alone, not the padding around them
-    if (w > ROOM) lidName.style.setProperty("--fs", `${Math.floor(size * ROOM / w)}px`);
-  }
+  const fit = () => Q.fitLid(lidName);
   function paint() {
     const v = clean(input.value), shown = v || sample();
     if (input.value !== v) { const end = input.selectionEnd; input.value = v; try { input.setSelectionRange(Math.min(end, v.length), Math.min(end, v.length)); } catch {} }

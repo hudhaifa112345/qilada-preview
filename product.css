@@ -16,9 +16,14 @@
 .pgal__track { display: flex; gap: .6rem; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y; scroll-snap-type: x mandatory;
   scrollbar-width: none; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scroll-padding-inline: var(--pad); outline-offset: -3px; }
 .pgal__track::-webkit-scrollbar { display: none; }
-.pgal__slide { flex: none; position: relative; inline-size: 100%; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: #fff; scroll-snap-align: center; }
+/* the ground: a warm, lighter cream than the page with a soft glow in the middle, like the hero's mat; the packshot's white
+   melts into it (multiply), so the piece sits on the page and no hard white square shows on the beige */
+.pgal__slide, .pgal__thumb { --ground: radial-gradient(ellipse 75% 65% at 50% 46%, #FFF9EF 0%, #F8EEDD 58%, #F1E3CB 100%); }
+.pgal__slide { flex: none; position: relative; inline-size: 100%; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--ground); scroll-snap-align: center;
+  box-shadow: inset 0 0 0 1px rgba(131, 2, 6, .07); }
 .pgal__slide img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; -webkit-user-drag: none; user-select: none; }
-.pgal__slide.is-pack img { object-fit: contain; padding: 7%; }
+.pgal__slide.is-pack img, .pgal__thumb.is-pack img { object-fit: contain; padding: 7%; mix-blend-mode: multiply; }
+.pgal__thumbs { display: none; }
 .pgal__slide figcaption { position: absolute; inset-block-end: .9rem; inset-inline-start: .9rem; z-index: 1; padding: .25rem .65rem; background: rgba(255, 255, 255, .85);
   font: .75rem/1.4 var(--q-font-ui); color: var(--q-ink-soft); }
 [lang="en"] .pgal__slide figcaption { font-family: var(--q-font-display-en); font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase; }
@@ -27,7 +32,7 @@
 .pgal__dots i.is-on { background: var(--red); }
 
 /* everything about it */
-.pinfo { display: grid; gap: 1.1rem; align-content: start; }
+.pinfo { container-type: inline-size; display: grid; gap: 1.1rem; align-content: start; }   /* .ptouch lays itself out by the column's width */
 .pinfo__note { margin: 0; justify-self: start; padding: .2rem .7rem; border: 1px solid var(--red); color: var(--red); font: .8125rem/1.5 var(--q-font-ui); }
 .pinfo__t { margin: 0; font: 400 var(--t-h2)/1.3 var(--q-font-display); color: var(--red); text-wrap: balance; }
 [lang="en"] .pinfo__t { font-family: var(--q-font-display-en); font-weight: 300; line-height: 1.12; letter-spacing: .02em; }
@@ -36,15 +41,45 @@
 .pprice { margin: -.35rem 0 0; display: flex; align-items: baseline; gap: .45rem; color: var(--red); }
 .pprice b { font: 400 clamp(2rem, 1.75rem + 1.2vw, 2.5rem)/1.1 var(--q-font-display-en); letter-spacing: .01em; font-variant-numeric: lining-nums tabular-nums; }
 .pprice span { font: 1.0625rem/1 var(--q-font-ui); }
+.pmat { margin: -.5rem 0 0; font: .9375rem/1.6 var(--q-font-ui); color: var(--q-ink-soft); }
+[lang="en"] .pmat { font-family: var(--q-font-display-en); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
 
-/* the piece's own touch: a card with the box lid; the name shows on the lid as it is typed */
-.ptouch { display: grid; gap: 1rem; padding: 1.35rem 1.25rem 1.25rem; background: #FFFBF4; border: 1px solid color-mix(in srgb, var(--red) 14%, transparent); }
-.ptouch__t { margin: 0; text-align: center; font: 400 var(--t-h3)/1.4 var(--q-font-display); color: var(--red); }
-[lang="en"] .ptouch__t { font-family: var(--q-font-display-en); font-size: 1.125rem; letter-spacing: .04em; }
-.ptouch__box .q-engrave__lid { inline-size: min(100%, 19rem); }
-.ptouch__box .q-engrave__name { font-size: clamp(1.9rem, 1.6rem + 1.4vw, 2.5rem); }
-.ptouch__box .q-engrave__name.is-long { font-size: clamp(1.35rem, 1.2rem + .8vw, 1.7rem); }
+/* where you are: home / the collection / the piece */
+.pcrumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .5rem; margin: 0 0 -.4rem; padding: 0; list-style: none; font: .8125rem/1.6 var(--q-font-ui); color: var(--q-ink-soft); }
+.pcrumb li + li::before { content: "/"; margin-inline-end: .5rem; color: color-mix(in srgb, var(--red) 35%, transparent); }
+.pcrumb a { color: inherit; text-decoration: none; padding-block: .3rem; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: color var(--q-dur-hover) ease, background-size var(--q-dur-hover) ease; }
+@media (hover: hover) and (pointer: fine) { .pcrumb a:hover { color: var(--red); background-size: 100% 1px; } }
+.pcrumb a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.pcrumb [aria-current] { color: var(--red); }
+[lang="en"] .pcrumb ol { font-family: var(--q-font-display-en); font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; }
+
+/* the piece's own touch: the real box (cropped to its lid) with the name in gold foil, and the two fields beside it */
+.ptouch { display: grid; gap: 1rem; padding: .9rem; background: #FFFBF4; border: 1px solid color-mix(in srgb, var(--red) 14%, transparent); }
+.ptouch__box { position: relative; margin: 0; overflow: hidden; aspect-ratio: 1100 / 720; background: #E9D9BF; }
+.ptouch__box img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 0; -webkit-user-drag: none; user-select: none; }
+/* the lid's top face as a flat 400 x 400 plane, bent onto the photo by Q.bendLid (site.js) */
+.ptouch__plane { position: absolute; left: 0; top: 0; inline-size: 400px; block-size: 400px; transform-origin: 0 0; display: grid; place-items: center; pointer-events: none; visibility: hidden; }
+.ptouch__plane.is-set { visibility: visible; }
+/* gold foil pressed into the leather: a metal gradient with a bright band, a dark edge under the letters and a light rim over them.
+   The plane is drawn at about a third of its size, so the shadows are set large here and land near 1px on the screen. */
+.ptouch__name { display: block; margin-block-end: 9%; padding: .5em .3em; white-space: nowrap; direction: rtl;
+  font: 400 var(--fs, 112px) / 1.3 var(--q-font-body);
+  background: linear-gradient(104deg, #7E5A1C 0%, #C79A48 18%, #F4DC9A 34%, #FFF4CF 41%, #D2A653 55%, #8C6624 70%, #D8B46A 86%, #A07832 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 3px 1.5px rgba(74, 42, 6, .5)) drop-shadow(0 -2px 0 rgba(255, 246, 224, .55));
+  transition: opacity 180ms ease; }
+.ptouch__name:lang(en) { direction: ltr; font-family: var(--q-font-display-en); letter-spacing: .02em; }
+.ptouch__name.is-sample { opacity: .6; }
+.ptouch__side { display: grid; gap: .8rem; align-content: center; }
+.ptouch__t { margin: 0; font: 400 1.25rem/1.4 var(--q-font-display); color: var(--red); }
+[lang="en"] .ptouch__t { font-family: var(--q-font-display-en); font-size: 1.0625rem; letter-spacing: .04em; }
+.ptouch .pfield { gap: .3rem; }
 .ptouch .pfield input { background: #fff; }
+/* enough room: the box on one side, the fields on the other */
+@container (min-width: 380px) {   /* px: English sets a larger root size, the switch must sit at the same width in both languages */
+  .ptouch { grid-template-columns: minmax(0, 11fr) minmax(0, 13fr); align-items: center; gap: 1.1rem; }
+  .ptouch__box { aspect-ratio: 1100 / 900; }
+}
 
 .pactions { display: grid; grid-template-columns: 1fr auto; gap: .6rem; margin-block-start: .25rem; }
 .pactions .q-btn { inline-size: 100%; }
@@ -63,15 +98,16 @@
 .pgo:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 [lang="en"] .pgo b { font-family: var(--q-font-display-en); font-size: .875rem; letter-spacing: .12em; text-transform: uppercase; }
 
-/* every detail of the piece, once: a real table, the label on one side and the fact on the other */
-.pspec { display: grid; gap: .6rem; margin-block-start: .5rem; }
-.pspec__h { margin: 0; font: 400 var(--t-h3)/1.4 var(--q-font-display); color: var(--red); }
-[lang="en"] .pspec__h { font-family: var(--q-font-display-en); font-size: 1.125rem; letter-spacing: .04em; }
-.pspec__t { inline-size: 100%; border-collapse: collapse; border-block-start: 1px solid color-mix(in srgb, var(--red) 30%, transparent); }
-.pspec__t th, .pspec__t td { padding: .8rem 0; border-block-end: 1px solid color-mix(in srgb, var(--red) 14%, transparent); vertical-align: top; text-align: start; }
+/* every detail of the piece, once, folded away (phase 3 .q-acc): the label on one side, the fact on the other */
+.pacc { --q-line-soft: color-mix(in srgb, var(--red) 22%, transparent); }
+.pacc summary { color: var(--red); font-size: 1rem; }
+[lang="en"] .pacc summary { font-family: var(--q-font-display-en); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; }
+.pacc summary:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.pspec__t { inline-size: 100%; border-collapse: collapse; margin-block-end: 1rem; }
+.pspec__t th, .pspec__t td { padding: .65rem 0; border-block-start: 1px solid color-mix(in srgb, var(--red) 10%, transparent); vertical-align: top; text-align: start; }
 .pspec__t th { inline-size: 6.5rem; padding-inline-end: 1rem; font: 400 .875rem/1.6 var(--q-font-ui); color: var(--q-ink-soft); }
-.pspec__t td { font-size: 1rem; line-height: 1.6; color: var(--q-ink); }
-[lang="en"] .pspec__t th { font-family: var(--q-font-display-en); font-size: .6875rem; letter-spacing: .14em; text-transform: uppercase; padding-block-start: 1rem; }
+.pspec__t td { font-size: .9375rem; line-height: 1.6; color: var(--q-ink); }
+[lang="en"] .pspec__t th { font-family: var(--q-font-display-en); font-size: .6875rem; letter-spacing: .14em; text-transform: uppercase; padding-block-start: .85rem; }
 
 .pmissing { display: grid; justify-items: center; gap: 1rem; text-align: center; padding-block: 3rem; }
 .pmissing p { margin: 0; color: var(--q-ink-soft); }
@@ -83,6 +119,7 @@
 .prel__row::-webkit-scrollbar { display: none; }
 .prel__row.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
 .prel__row .q-card { flex: none; inline-size: min(44vw, 15rem); scroll-snap-align: start; }
+.prel .slider__ui { max-inline-size: 72rem; }
 
 /* ================= wider screens ================= */
 @media (min-width: 700px) {
@@ -91,10 +128,25 @@
 }
 @media (min-width: 1000px) {
   .pmain { padding-block-start: calc(var(--q-header-h) + 1.5rem); }
-  .pwrap { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }
-  .pgal__track { display: grid; grid-template-columns: 1fr; gap: 1rem; overflow: visible; margin: 0; padding: 0; scroll-snap-type: none; }
-  .pgal__slide { inline-size: 100%; }
+  .pwrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }
+  /* one large picture that always fits the screen, the others small under it */
+  .pgal { justify-self: center; inline-size: min(100%, calc((100svh - var(--q-header-h) - 3rem - 6.75rem) * .8)); }
+  .pgal__track { display: grid; overflow: visible; margin: 0; padding: 0; scroll-snap-type: none; }
+  .pgal__slide { grid-area: 1 / 1; inline-size: 100%; opacity: 0; visibility: hidden; transition: opacity calc(420ms * var(--q-tempo)) ease, visibility 0s linear calc(420ms * var(--q-tempo)); }
+  .pgal__slide.is-on { opacity: 1; visibility: visible; transition-delay: 0s; }
   .pgal__dots { display: none; }
-  .pinfo { position: sticky; inset-block-start: calc(var(--q-header-h) + 1.5rem); }
+  .pgal__thumbs { display: flex; gap: .75rem; margin-block-start: .75rem; }
+  .pgal__thumb { position: relative; flex: none; inline-size: 4.8rem; aspect-ratio: 4 / 5; padding: 0; border: 0; overflow: hidden; cursor: pointer; background: var(--ground);
+    box-shadow: inset 0 0 0 1px rgba(131, 2, 6, .1); transition: box-shadow var(--q-dur-hover) ease, opacity var(--q-dur-hover) ease; opacity: .7; }
+  .pgal__thumb img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .pgal__thumb.is-pack img { padding: 6%; }
+  .pgal__thumb[aria-pressed="true"] { opacity: 1; box-shadow: inset 0 0 0 1px var(--red); }
+  .pgal__thumb:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) { .pgal__thumb:hover { opacity: 1; } }
+  .pgal__thumb:active { transform: scale(.97); }
+  /* both columns ride along: whichever is shorter stays in view while the other scrolls, so no empty beige is left under it */
+  .pgal, .pinfo { position: sticky; inset-block-start: calc(var(--q-header-h) + 1.5rem); }
+  /* more pieces: four whole cards, the arrows bring the rest */
+  .prel__row.pieces { justify-content: flex-start; margin-inline: max(var(--pad), (100% - 72rem) / 2); padding-inline: 0; scroll-padding-inline: 0; gap: 1rem; }   /* the row ends at the column: no half card in the margin */
+  .prel__row .q-card { inline-size: calc((100% - 3rem) / 4); }   /* the row's content box: the 72rem column, paddings taken off */
 }
-

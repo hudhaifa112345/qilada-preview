@@ -45,7 +45,7 @@ window.qiladaPage = (Q) => {
         el("div", { class: "bitem__ctl" }, [el("div", { class: "q-stepper", role: "group", "aria-label": T("العدد", "Quantity") },
           [minus, el("output", { "aria-live": "polite" }, [el("span", {}, [String(q)])]), plus]), rm])]),
       el("div", { class: "bitem__touch" }, [
-        field(`e-${k}`, T("النقش على العلبة", "Engraving on the box"), 20, pers.engrave, T("اسم أو عبارة", "A name or a phrase"), "engrave", true),
+        field(`e-${k}`, T("النقش على العلبة", "Engraving on the box"), 12, pers.engrave, T("اسم أو عبارة", "A name or a phrase"), "engrave", true),
         field(`s-${k}`, T("أغنية QR", "Song QR code"), 160, pers.song, T("اسم الأغنية أو رابطها", "Its title or link"), "song", true)])]);
   }
 
