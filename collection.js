@@ -137,13 +137,7 @@ window.qiladaPage = (Q) => {
 
   /* the winter snow over the opening band, loaded last (same as the home page) */
   const bootSnow = () => { const L = window.qiladaLater; if (!L || reduce.matches) return;
-    L.later(() => L.loadScript("seasons/seasons.js").then(() => L.loadScript("seasons/winter.js")).then(() => $$("[data-season-toggle]").forEach((b) => window.QiladaSeasons?.bindToggle(b))).catch(() => {})); };
+    L.later(() => L.loadScript("seasons/seasons.js").then(() => L.loadScript("seasons/winter.js")).catch(() => {})); };
   if (document.readyState === "complete") setTimeout(bootSnow, 150); else addEventListener("load", () => setTimeout(bootSnow, 150));
-  const snow = $(".snow-toggle");
-  if (snow) {
-    const snowText = () => { snow.dataset.onText = T("أطفئ الثلج", "Turn the snow off"); snow.dataset.offText = T("شغّل الثلج", "Turn the snow on");
-      $("[data-season-label]", snow).textContent = snow.getAttribute("aria-pressed") === "false" ? snow.dataset.offText : snow.dataset.onText; };
-    document.addEventListener("qilada:lang", snowText); snowText();
-  }
   document.addEventListener("qilada:lang", () => { const k = cur.k; cur = null; show(k, { animate: false }); });
 };

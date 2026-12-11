@@ -23,7 +23,10 @@
   const pointer = { x: -9999, y: -9999, active: false, touch: false, vx: 0, vy: 0, turn: 0 };   // turn: -1..1, which way the hand is circling
   const env = { width: 0, height: 0, dpr: 1, small: false, top: 0 };
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const userOff = () => { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } };
+  // the visitor's on/off switch is gone (Huthaifa, 2026-12-11): the snow is part of the house. A choice kept from the old switch is
+  // forgotten, so nobody stays without snow because of a button that no longer exists. The dashboard can still set data-season="off".
+  try { localStorage.setItem(KEY, "0"); } catch (e) {}
+  const userOff = () => false;
 
   function ensureCanvas() {
     if (canvas) return;

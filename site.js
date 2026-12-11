@@ -274,11 +274,32 @@
     say(on ? T("حُفظت في المفضلة", "Saved to your wishlist") : T("أُزيلت من المفضلة", "Removed from your wishlist"));
   });
 
+  /* ---------- the menu: the collections open in place under one name; each shows how many pieces it holds; the page you are on is marked ---------- */
+  const acc = $("[data-menu-acc]"), sub = $("#menuCats");
+  function setAcc(open) { if (!acc) return; acc.setAttribute("aria-expanded", String(open)); sub.classList.toggle("is-open", open); }
+  acc?.addEventListener("click", () => setAcc(acc.getAttribute("aria-expanded") !== "true"));
+  // the five small pictures load once the menu opens (not with every page), so they are there before the collections unfold
+  $("#menu")?.addEventListener("qilada:open", () => $$("#menuCats img[loading=lazy]").forEach((i) => { i.loading = "eager"; }), { once: true });
+  function menuCounts() {
+    $$("[data-cat-count]").forEach((n) => { n.textContent = countText(PRODUCTS.filter((p) => p.cat === n.dataset.catCount).length)[isEn() ? 1 : 0]; });
+  }
+  (() => {
+    const page = location.pathname.split("/").pop() || "index.html", c = new URLSearchParams(location.search).get("c") || "all";
+    $$("#menu a[href]").forEach((a) => {
+      const u = new URL(a.getAttribute("href"), location.href);
+      if (u.hash || (u.pathname.split("/").pop() || "index.html") !== page) return;
+      if (a.dataset.menuCat && a.dataset.menuCat !== c) return;
+      a.setAttribute("aria-current", "page");
+    });
+    if (page === "collection.html") setAcc(true);   // on the collection page the collections stand open
+  })();
+  menuCounts();
+
   /* ---------- touch: show on a tap what the mouse shows on hover ---------- */
   const coarse = matchMedia("(hover: none), (pointer: coarse)");
   document.addEventListener("pointerdown", (e) => {
     if (e.pointerType === "mouse") return;
-    const b = e.target.closest(".q-btn, .q-link, .q-icon-btn, .q-edit, .q-menu-list a, .q-menu-list button, .q-menu-search, [data-press]"); if (!b) return;
+    const b = e.target.closest(".q-btn, .q-link, .q-icon-btn, .q-edit, .q-menu-cats a, .q-menu-list a, .q-menu-list button, .q-menu-search, [data-press]"); if (!b) return;
     b.classList.add("is-pressed");
     const off = () => setTimeout(() => b.classList.remove("is-pressed"), 380 * tempo());
     addEventListener("pointerup", off, { once: true }); addEventListener("pointercancel", off, { once: true });
@@ -343,7 +364,7 @@
     if (document.body.dataset.titleEn) { document.body.dataset.titleAr ??= document.title; document.title = l === "en" ? document.body.dataset.titleEn : document.body.dataset.titleAr; }
     $$("button", lang).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
     if (remember) store.set("q-lang", l);
-    renderBag(); renderWish(); if ($("#search").open) runSearch();
+    renderBag(); renderWish(); menuCounts(); if ($("#search").open) runSearch();
     document.dispatchEvent(new CustomEvent("qilada:lang", { detail: l }));
     requestAnimationFrame(() => { placeMark(); fitNav(); });
   }

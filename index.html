@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>قلادة — حبّ، ذكريات، تفاصيل</title>
-<link rel="stylesheet" href="site.ab7f613a.css">
+<link rel="stylesheet" href="site.d88dff26.css">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="قلادة دار مجوهرات عراقية: قطعٌ من الفضة تُنقش بالاسم، وتصل في علبة هدية إلى كل محافظات العراق.">
 <meta name="theme-color" content="#5E0105">
@@ -148,7 +148,7 @@
 <body id="top" data-title-en="Qilada — Love, memories, details">
 <!--ICONS-->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
   <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8.5h13l-1 12h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.5s-7.5-4.4-7.5-9.8A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.3c0 5.4-7.5 9.8-7.5 9.8z"/></symbol>
@@ -179,7 +179,7 @@
     <div class="q-header__start">
       <button class="q-icon-btn q-menu-btn" type="button" aria-label="القائمة" data-en-label="Menu" data-open="menu"><svg class="q-ico"><use href="#i-menu"/></svg></button>
       <nav aria-label="الأقسام" data-en-label="Sections">
-        <a href="#collections" data-en="Collections">المجموعات</a><a href="#box" data-en="The box">العلبة</a><a href="#pieces" data-en="Pieces">القطع</a><a href="story.html" data-en="Our story">قصتنا</a>
+        <a href="#collections" data-en="Collections">المجموعات</a><a href="#box" data-en="The box">العلبة</a><a href="#pieces" data-en="Pieces">القطع</a><a href="story.html" data-en="Our story">قصتنا</a><a href="contact.html" data-en="Contact">تواصل</a>
       </nav>
     </div>
     <a class="q-header__logo" href="#top" aria-label="قلادة، للأعلى" data-en-label="Qilada, to the top">
@@ -336,22 +336,43 @@
 </footer>
 
 <!-- ================= DRAWERS (phase 3 components) ================= -->
-<dialog class="q-drawer q-drawer--start" id="menu" data-lenis-prevent aria-labelledby="menu-t">
+<dialog class="q-drawer q-drawer--start q-menu" id="menu" data-lenis-prevent aria-labelledby="menu-t">
   <div class="q-drawer__scrim" data-close></div>
   <div class="q-drawer__panel">
     <div class="q-drawer__head"><h2 id="menu-t" data-en="Menu">القائمة</h2><button class="q-icon-btn" type="button" aria-label="إغلاق" data-en-label="Close" data-close><svg class="q-ico"><use href="#i-close"/></svg></button></div>
-    <div class="q-drawer__body"><button class="q-menu-search" type="button" data-menu-go="search"><svg class="q-ico"><use href="#i-search"/></svg><span data-en="Search for a piece or a metal">ابحث عن قطعة أو خامة</span><kbd>/</kbd></button><ul class="q-menu-list">
-      <li style="--i:0"><a href="collection.html?c=necklaces"><span data-en="Necklaces">قلادات</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
-      <li style="--i:1"><a href="collection.html?c=rings"><span data-en="Rings">خواتم</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
-      <li style="--i:2"><a href="collection.html?c=earrings"><span data-en="Earrings">أقراط</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
-      <li style="--i:3"><a href="collection.html?c=bracelets"><span data-en="Bracelets">أساور</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
-      <li style="--i:4"><a href="#box" data-close-link><span data-en="Their name on the box">اسم من تحب على العلبة</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
-      <li style="--i:5"><a href="story.html"><span data-en="Our story">قصتنا</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
-      <li style="--i:6"><button type="button" data-menu-go="wishD"><span data-en="Wishlist">المفضلة</span><span class="q-menu-n" id="wishMenuN"></span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></button></li>
-    </ul></div>
-    <div class="q-drawer__foot"><div class="q-lang-slot" id="langMenu"></div>
-      <button class="q-link snow-toggle" type="button" data-season-toggle data-on-text="أطفئ الثلج" data-off-text="شغّل الثلج"><svg class="q-ico q-ico--s"><use href="#i-diamond"/></svg><span data-season-label>أطفئ الثلج</span></button>
-      <a class="q-link" href="https://wa.me/9647749900735" target="_blank" rel="noopener noreferrer"><svg class="q-ico q-ico--s"><use href="#i-whatsapp"/></svg><span data-en="WhatsApp 0774 990 0735">واتساب 0774 990 0735</span></a></div>
+    <div class="q-drawer__body">
+      <button class="q-menu-search" type="button" data-menu-go="search"><svg class="q-ico"><use href="#i-search"/></svg><span data-en="Search for a piece or a metal">ابحث عن قطعة أو خامة</span><kbd>/</kbd></button>
+      <nav class="q-menu-nav" aria-label="القائمة" data-en-label="Menu">
+        <p class="q-menu-kick" style="--i:0"><span data-en="Shop">المتجر</span></p>
+        <ul class="q-menu-list">
+          <li style="--i:1" class="q-menu-group">
+            <button class="q-menu-acc" type="button" aria-expanded="false" aria-controls="menuCats" data-menu-acc><span data-en="Collections">المجموعات</span><span class="q-menu-acc__n" aria-hidden="true">05</span><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-plus"/></svg></button>
+            <div class="q-menu-sub" id="menuCats"><div class="q-menu-sub__in"><ul class="q-menu-cats">
+            <li><a href="collection.html?c=necklaces" data-menu-cat="necklaces"><img src="img/home/cat-necklaces.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><span class="q-menu-cat__t"><b data-en="Necklaces">قلادات</b><small data-cat-count="necklaces"></small></span><svg class="q-ico q-ico--s q-ico--dir" aria-hidden="true"><use href="#i-chevron"/></svg></a></li>
+            <li><a href="collection.html?c=rings" data-menu-cat="rings"><img src="img/home/cat-rings.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><span class="q-menu-cat__t"><b data-en="Rings">خواتم</b><small data-cat-count="rings"></small></span><svg class="q-ico q-ico--s q-ico--dir" aria-hidden="true"><use href="#i-chevron"/></svg></a></li>
+            <li><a href="collection.html?c=earrings" data-menu-cat="earrings"><img src="img/home/cat-earrings.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><span class="q-menu-cat__t"><b data-en="Earrings">أقراط</b><small data-cat-count="earrings"></small></span><svg class="q-ico q-ico--s q-ico--dir" aria-hidden="true"><use href="#i-chevron"/></svg></a></li>
+            <li><a href="collection.html?c=bracelets" data-menu-cat="bracelets"><img src="img/home/cat-bracelets.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><span class="q-menu-cat__t"><b data-en="Bracelets">أساور</b><small data-cat-count="bracelets"></small></span><svg class="q-ico q-ico--s q-ico--dir" aria-hidden="true"><use href="#i-chevron"/></svg></a></li>
+            <li><a href="collection.html?c=gifts" data-menu-cat="gifts"><img src="img/home/cat-gifts.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><span class="q-menu-cat__t"><b data-en="Gift sets">هدايا جاهزة</b><small data-cat-count="gifts"></small></span><svg class="q-ico q-ico--s q-ico--dir" aria-hidden="true"><use href="#i-chevron"/></svg></a></li>
+            <li class="q-menu-all"><a href="collection.html" data-menu-cat="all"><span data-en="Every piece">كل القطع</span><svg class="q-ico q-ico--s q-ico--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            </ul></div></div>
+          </li>
+          <li style="--i:2"><a href="#box" data-close-link><span data-en="Their name on the box">اسم من تحب على العلبة</span><svg class="q-ico q-ico--s q-ico--dir" aria-hidden="true"><use href="#i-chevron"/></svg></a></li>
+        </ul>
+        <p class="q-menu-kick" style="--i:3"><span data-en="Qilada">قلادة</span></p>
+        <ul class="q-menu-list">
+          <li style="--i:4"><a href="story.html"><span data-en="Our story">قصتنا</span><svg class="q-ico q-ico--s q-ico--dir" aria-hidden="true"><use href="#i-chevron"/></svg></a></li>
+          <li style="--i:5"><a href="contact.html"><span data-en="Contact us">تواصل معنا</span><svg class="q-ico q-ico--s q-ico--dir" aria-hidden="true"><use href="#i-chevron"/></svg></a></li>
+          <li style="--i:6"><button type="button" data-menu-go="wishD"><span data-en="Wishlist">المفضلة</span><span class="q-menu-n" id="wishMenuN"></span><svg class="q-ico q-ico--s q-ico--dir" aria-hidden="true"><use href="#i-chevron"/></svg></button></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="q-drawer__foot q-menu-foot"><div class="q-lang-slot" id="langMenu"></div>
+      <div class="q-menu-reach">
+        <a class="q-btn" href="https://wa.me/9647749900735" target="_blank" rel="noopener noreferrer"><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-en="WhatsApp">واتساب</span></a>
+        <a class="q-btn q-btn--ghost" href="https://www.instagram.com/qilada.iq" target="_blank" rel="noopener noreferrer"><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-instagram"/></svg><span data-en="Instagram">إنستغرام</span></a>
+      </div>
+      <p class="q-menu-num" dir="ltr">0774 990 0735</p>
+    </div>
   </div>
 </dialog>
 <dialog class="q-drawer q-drawer--end" id="bag" data-lenis-prevent aria-labelledby="bag-t">
@@ -385,7 +406,7 @@
 </dialog>
 <div class="q-toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="home.js?v=80fdf8e7"></script>
-<script src="site.js?v=56111eb1"></script>
+<script src="home.js?v=94f0145f"></script>
+<script src="site.js?v=2857c2c1"></script>
 </body>
 </html>

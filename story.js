@@ -99,14 +99,8 @@ window.qiladaPage = (Q) => {
 
   /* ================= 0. the snow over the opening (same as the other pages) ================= */
   const bootSnow = () => { const L = window.qiladaLater; if (!L || reduce.matches) return;
-    L.later(() => L.loadScript("seasons/seasons.js").then(() => L.loadScript("seasons/winter.js")).then(() => $$("[data-season-toggle]").forEach((b) => window.QiladaSeasons?.bindToggle(b))).catch(() => {})); };
+    L.later(() => L.loadScript("seasons/seasons.js").then(() => L.loadScript("seasons/winter.js")).catch(() => {})); };
   if (document.readyState === "complete") setTimeout(bootSnow, 150); else addEventListener("load", () => setTimeout(bootSnow, 150));
-  const snow = $(".snow-toggle");
-  if (snow) {
-    const snowText = () => { snow.dataset.onText = T("أطفئ الثلج", "Turn the snow off"); snow.dataset.offText = T("شغّل الثلج", "Turn the snow on");
-      $("[data-season-label]", snow).textContent = snow.getAttribute("aria-pressed") === "false" ? snow.dataset.offText : snow.dataset.onText; };
-    document.addEventListener("qilada:lang", snowText); snowText();
-  }
 
   /* ================= the thread: which chapter you are in, how far along ================= */
   const rail = $("#srail"), fill = $("#srailFill"), links = $$("a", rail);

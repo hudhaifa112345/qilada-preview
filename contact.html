@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-season="winter" class="is-contact">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تواصل معنا — قلادة</title>
+<link rel="stylesheet" href="site.52c216e9.css">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="تواصل مع قلادة عبر واتساب أو إنستغرام، أو اكتب رسالتك من الموقع. مشغلنا في بغداد، والتوصيل مجاني إلى كل محافظات العراق.">
+<meta name="theme-color" content="#5E0105">
+<link rel="icon" href="logo/svg/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ohoud-mob-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ohoud-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/najwa-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* ============================================================
+   QILADA — motion (phase 3)
+   One small layer for every page: scroll reveals, replay, and a tempo switch for review.
+   Load it in <head> WITHOUT defer, after tokens.css:  <script src="motion.js"><\/script>
+   It marks <html class="q-motion"> at once, so content is only hidden when this script runs.
+
+   Markup:
+     data-reveal="rise"     the element rises 28px and fades in
+     data-reveal="lines"    a heading or statement rises line by line out of a mask
+     data-reveal="curtain"  a picture opens from the bottom like a curtain and settles from a slight zoom
+     data-reveal="draw"     the ◇ divider: the two lines draw out from the diamond
+     data-reveal="stagger"  the children arrive one after another (lists, product grids)
+     data-reveal="fade"     opacity only
+     data-reveal-delay="150"  extra delay in ms (choreography inside a section: heading → text → picture)
+
+   API:  QiladaMotion.replay(el)   QiladaMotion.replayAll(scope)   QiladaMotion.setTempo(4)   QiladaMotion.reveal(el)
+   Only transform, opacity, clip-path and filter move. Reduced motion: fades only, no travel.
+   ============================================================ */
+(() => {
+  const root = document.documentElement;
+  root.classList.add("q-motion");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const E = { expo: "cubic-bezier(0.16, 1, 0.3, 1)", out: "cubic-bezier(0.23, 1, 0.32, 1)", inout: "cubic-bezier(0.77, 0, 0.175, 1)" };
+  const D = { reveal: 800, line: 900, open: 1100, item: 70, lineStep: 100 };
+  let tempo = 1;
+  const t = (ms) => ms * tempo;
+  const rise = () => (reduce.matches ? 0 : 28);
+
+  const run = new WeakMap();   // el -> its animations, so replay can cancel them
+  const keep = (el, a) => { (run.get(el) || run.set(el, []).get(el)).push(a); return a; };
+  const go = (el, node, frames, opts) => keep(el, node.animate(frames, { fill: "backwards", ...opts }));
+
+  /* split a heading into lines (by words, so Arabic shaping is never broken), animate, then put the text back */
+  function splitLines(el) {
+    if (el.dataset.qOriginal == null) el.dataset.qOriginal = el.innerHTML;
+    // text only, built with DOM nodes (never innerHTML from text): a heading from the CMS can carry no markup in here
+    const words = el.textContent.trim().split(/\s+/);
+    const span = (cls, text) => { const s = document.createElement("span"); s.className = cls; if (text != null) s.textContent = text; return s; };
+    el.replaceChildren(...words.flatMap((w, i) => (i ? [" ", span("q-w", w)] : [span("q-w", w)])));
+    const lines = [];
+    let top = null;
+    el.querySelectorAll(".q-w").forEach((w) => {
+      if (top === null || Math.abs(w.offsetTop - top) > 4) { lines.push([]); top = w.offsetTop; }
+      lines[lines.length - 1].push(w.textContent);
+    });
+    const inner = lines.map((l) => span("q-line-in", l.join(" ")));
+    el.replaceChildren(...inner.flatMap((n, i) => { const o = span("q-line"); o.append(n); return i ? [" ", o] : [o]; }));
+    return inner;
+  }
+  function restore(el) { if (el.dataset.qOriginal != null) { el.innerHTML = el.dataset.qOriginal; delete el.dataset.qOriginal; } }
+
+  const recipes = {
+    rise(el, d) {
+      go(el, el, [{ opacity: 0, transform: `translateY(${rise()}px)` }, { opacity: 1, transform: "none" }], { duration: t(D.reveal), delay: t(d), easing: E.expo });
+    },
+    fade(el, d) {
+      go(el, el, [{ opacity: 0 }, { opacity: 1 }], { duration: t(D.reveal * 0.8), delay: t(d), easing: E.out });
+    },
+    lines(el, d) {
+      if (reduce.matches) return recipes.fade(el, d);
+      const parts = splitLines(el);
+      const anims = parts.map((p, i) => go(el, p, [{ transform: "translateY(110%)", opacity: 0 }, { transform: "none", opacity: 1, offset: 1 }],
+        { duration: t(D.line), delay: t(d + i * D.lineStep), easing: E.expo }));
+      Promise.all(anims.map((a) => a.finished)).then(() => restore(el), () => {});
+    },
+    curtain(el, d) {
+      if (reduce.matches) return recipes.fade(el, d);
+      const img = el.querySelector("img, video");
+      // the curtain never opens on an empty frame: it waits for the picture (at most 1.2 s), and stays closed meanwhile
+      const open = () => {
+        go(el, el, [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)" }], { duration: t(D.open), delay: t(d), easing: E.inout });
+        if (img) go(el, img, [{ transform: "scale(1.12)" }, { transform: "scale(1)" }], { duration: t(D.open + 400), delay: t(d), easing: E.expo });
+      };
+      if (!img || img.tagName !== "IMG" || img.complete) return open();
+      el.style.clipPath = "inset(0 0 100% 0)"; el.style.opacity = "1";
+      const go2 = () => { if (go2.done) return; go2.done = true; el.style.clipPath = ""; el.style.opacity = ""; open(); };
+      img.loading = "eager";
+      (img.decode ? img.decode() : Promise.reject()).then(go2, () => img.addEventListener("load", go2, { once: true }));
+      setTimeout(go2, 1200);
+    },
+    draw(el, d) {
+      if (reduce.matches) return recipes.fade(el, d);
+      const s = getComputedStyle(el).direction === "rtl" ? -1 : 1;
+      const dia = el.querySelector("span");
+      if (dia) go(el, dia, [{ transform: "rotate(-135deg) scale(.4)", opacity: 0 }, { transform: "rotate(45deg) scale(1)", opacity: 1 }], { duration: t(D.reveal), delay: t(d), easing: E.expo });
+      ["::before", "::after"].forEach((pe, i) => {
+        try {
+          // each line grows outward from the diamond
+          const origin = (i === 0) === (s === 1) ? "right" : "left";
+          keep(el, el.animate([{ transform: "scaleX(0)", transformOrigin: origin }, { transform: "scaleX(1)", transformOrigin: origin }],
+            { duration: t(D.reveal), delay: t(d + 250), easing: E.expo, fill: "backwards", pseudoElement: pe }));
+        } catch (e) {}
+      });
+    },
+    stagger(el, d) {
+      [...el.children].forEach((c, i) => go(el, c, [{ opacity: 0, transform: `translateY(${rise()}px)` }, { opacity: 1, transform: "none" }],
+        { duration: t(D.reveal), delay: t(d + i * D.item), easing: E.expo }));
+    },
+  };
+
+  function reveal(el) {
+    const kind = el.dataset.reveal || "rise";
+    const d = +(el.dataset.revealDelay || 0);
+    el.classList.add("q-in");
+    (recipes[kind] || recipes.rise)(el, d);
+  }
+  function cancel(el) { (run.get(el) || []).forEach((a) => a.cancel()); run.set(el, []); restore(el); }
+  function replay(el) { cancel(el); el.classList.remove("q-in"); void el.offsetWidth; reveal(el); }
+  function replayAll(scope = document) { scope.querySelectorAll("[data-reveal]").forEach(replay); }
+
+  function setTempo(n) {
+    tempo = n;
+    root.style.setProperty("--q-tempo", n);
+    document.getAnimations().forEach((a) => { a.playbackRate = 1 / n; });
+    document.dispatchEvent(new CustomEvent("qilada:tempo", { detail: { tempo: n } }));
+  }
+
+  // an element starts as soon as it shows at the bottom edge: nothing waits half-hidden for an extra scroll
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); reveal(e.target); } }),
+    { rootMargin: "0px 0px 0px 0px", threshold: 0 });
+  function watch(scope = document) {
+    scope.querySelectorAll("[data-reveal]:not(.q-in)").forEach((n) => {
+      if (n.hasAttribute("data-hero")) reveal(n);   // the first screen is played whole at once, wherever its parts fall
+      else io.observe(n);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => watch()); else watch();
+
+  window.QiladaMotion = { reveal, replay, replayAll, setTempo, watch, get tempo() { return tempo; } };
+})();
+</script>
+</head>
+<body id="top" data-title-en="Contact us — Qilada">
+<!--ICONS-->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8.5h13l-1 12h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.5s-7.5-4.4-7.5-9.8A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.3c0 5.4-7.5 9.8-7.5 9.8z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M20 12H4.5M10 6.5L4.5 12l5.5 5.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.3v.2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20 11.6a8 8 0 0 1-11.7 7.1L4 20l1.3-4.2A8 8 0 1 1 20 11.6z"/><path d="M9.2 8.6c.3 2.7 2.5 4.9 5.2 5.2l.9-1.2-1.6-.9-.8.7a3.6 3.6 0 0 1-2.3-2.3l.7-.8-.9-1.6z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4v.1"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h11v10H3zM14 9.5h3.8l3.2 3.4v3.6h-7"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17.2" cy="17.5" r="1.7"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4.5 11h15v9h-15zM3.5 7.5h17V11h-17zM12 7.5V20"/><path d="M12 7.5C11 4.6 7 4.2 7 6.3c0 1.2 2.5 1.2 5 1.2zm0 0c1-2.9 5-3.3 5-1.2 0 1.2-2.5 1.2-5 1.2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12.5"/><path d="M3 10h18M6.5 15h4"/></symbol>
+  <symbol id="i-diamond" viewBox="0 0 24 24"><path d="M12 3.5l8.5 8.5-8.5 8.5L3.5 12z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.1-5"/><path d="M6.5 3.5v3.8h3.8"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 4.5v15M4 16.5l3 3 3-3M17 19.5v-15M14 7.5l3-3 3 3"/></symbol>
+</svg>
+<!--/ICONS-->
+<a class="skip" href="#main" data-en="Skip to the page">تخطَّ إلى الصفحة</a>
+
+<!-- ================= HEADER (phase 3), see-through over the wine opening ================= -->
+<div class="top" data-season-ceiling>
+  <header class="q-header is-on-dark" id="hdr">
+    <div class="q-header__start">
+      <button class="q-icon-btn q-menu-btn" type="button" aria-label="القائمة" data-en-label="Menu" data-open="menu"><svg class="q-ico"><use href="#i-menu"/></svg></button>
+      <nav aria-label="الأقسام" data-en-label="Sections">
+        <a href="./#collections" data-en="Collections">المجموعات</a><a href="./#box" data-en="The box">العلبة</a><a href="collection.html" data-en="Pieces">القطع</a><a href="story.html" data-en="Our story">قصتنا</a><a href="contact.html" aria-current="page" data-en="Contact">تواصل</a>
+      </nav>
+    </div>
+    <a class="q-header__logo" href="./" aria-label="قلادة، الرئيسية" data-en-label="Qilada, home">
+      <img class="logo-light" src="logo/svg/qilada-lockup-horizontal-notag-cream.svg" alt="" width="160" height="40">
+      <img class="logo-dark" src="logo/svg/qilada-lockup-horizontal-notag-red.svg" alt="" width="160" height="40">
+    </a>
+    <div class="q-header__end">
+      <div class="q-lang-slot" id="langTop"><div class="q-lang" role="group" aria-label="اللغة" data-en-label="Language">
+        <button type="button" lang="ar" aria-pressed="true" data-lang="ar">ع</button><button type="button" lang="en" aria-pressed="false" data-lang="en">EN</button><i aria-hidden="true"></i>
+      </div></div>
+      <button class="q-icon-btn" type="button" aria-label="المفضلة" data-en-label="Wishlist" data-open="wishD" id="wishBtn"><svg class="q-ico"><use href="#i-heart"/></svg><span class="q-count" id="wishCount"></span></button>
+      <button class="q-icon-btn" type="button" aria-label="السلة" data-en-label="Bag" data-open="bag" id="bagBtn"><svg class="q-ico"><use href="#i-bag"/></svg><span class="q-count" id="bagCount"></span></button>
+    </div>
+  </header>
+</div>
+
+<main id="main" class="contact-page">
+  <!-- ================= 0. THE OPENING: one quiet line and the two ways in (deep wine, snow) ================= -->
+  <section class="copen" id="c-open" aria-labelledby="t-open" data-season-host>
+    <div class="chero__rug" aria-hidden="true"></div>
+    <div class="copen__in">
+      <nav class="crumbs" aria-label="أين أنت" data-en-label="Where you are" data-reveal="fade" data-hero>
+        <ol><li><a href="./" data-en="Home">الرئيسية</a></li><li><span aria-current="page" data-en="Contact us">تواصل معنا</span></li></ol>
+      </nav>
+      <h1 class="copen__t" id="t-open" data-reveal="lines" data-hero data-en="We would love to hear from you.">يسعدنا أن نسمع منك.</h1>
+      <p class="copen__p" data-reveal="rise" data-hero data-reveal-delay="200" data-en="About a piece you liked, a name you want on the box, or a gift you have not settled on yet: write to us, and one of our team will answer you in person.">عن قطعةٍ أعجبتك، أو اسمٍ تريده على العلبة، أو هديةٍ لم تستقرّ عليها بعد: اكتب لنا، ويجيبك أحدُ فريقنا بنفسه.</p>
+      <div class="copen__go" data-reveal="rise" data-hero data-reveal-delay="320">
+        <a class="q-btn q-btn--on-band" href="https://wa.me/9647749900735" target="_blank" rel="noopener noreferrer"><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-en="Chat on WhatsApp">تحدّث إلينا عبر واتساب</span></a>
+        <a class="copen__write" href="#c-write"><span data-en="Or write your message here">أو اكتب رسالتك هنا</span><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <p class="copen__now" id="nowOpen" data-reveal="fade" data-hero data-reveal-delay="420" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ================= 1. THE WAYS TO REACH US: three matching cards, one line each (beige) ================= -->
+  <section class="sec sec--beige cways" id="c-ways" aria-labelledby="t-ways">
+    <header class="chead" data-reveal="rise">
+      <p class="chead__k" data-en="Ways to reach us">طرق التواصل</p>
+      <h2 class="chead__t" id="t-ways" data-en="Wherever you are, we are close">أينما كنت، نحن قريبون</h2>
+    </header>
+    <ul class="cways__list" data-reveal="stagger">
+      <li class="cway is-main">
+        <span class="cway__ico" aria-hidden="true"><svg class="q-ico"><use href="#i-whatsapp"/></svg></span>
+        <h3 class="cway__t" data-en="WhatsApp">واتساب</h3>
+        <p class="cway__p" data-en="The quickest way to us: questions, orders and the deposit.">أقرب الطرق إلينا: الأسئلة، والطلبات، والعربون.</p>
+        <p class="cway__v" dir="ltr">0774 990 0735</p>
+        <a class="q-btn" href="https://wa.me/9647749900735" target="_blank" rel="noopener noreferrer"><span data-en="Open the chat">افتح المحادثة</span></a>
+      </li>
+      <li class="cway">
+        <span class="cway__ico" aria-hidden="true"><svg class="q-ico"><use href="#i-instagram"/></svg></span>
+        <h3 class="cway__t" data-en="Instagram">إنستغرام</h3>
+        <p class="cway__p" data-en="Our new pieces first, and the stories of the people who received them.">قطعنا الجديدة أولاً بأول، وحكايات من وصلتهم.</p>
+        <p class="cway__v" dir="ltr">@qilada.iq</p>
+        <a class="q-btn q-btn--ghost" href="https://www.instagram.com/qilada.iq" target="_blank" rel="noopener noreferrer"><span data-en="Visit the account">زر الحساب</span></a>
+      </li>
+      <li class="cway">
+        <span class="cway__ico" aria-hidden="true"><svg class="q-ico"><use href="#i-pin"/></svg></span>
+        <h3 class="cway__t" data-en="Our workshop">مشغلنا</h3>
+        <p class="cway__p" data-en="In Baghdad we choose, wrap and send; delivery is free to every governorate.">في بغداد نختار ونغلّف ونرسل؛ والتوصيل مجاني إلى كل المحافظات.</p>
+        <p class="cway__v" data-en="Baghdad, Iraq">بغداد، العراق</p>
+        <a class="q-btn q-btn--ghost" href="story.html"><span data-en="Read our story">اقرأ حكايتنا</span></a>
+      </li>
+    </ul>
+    <!-- the hours: a hairline strip, with today marked. TO CONFIRM WITH AMMAR (contact.js HOURS) -->
+    <div class="chours" data-reveal="rise">
+      <p class="chours__t"><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-diamond"/></svg><span data-en="When we answer">أوقات الرد</span></p>
+      <ol class="chours__days" id="hoursDays"></ol>
+      <p class="chours__note" id="hoursNote"></p>
+    </div>
+  </section>
+
+  <!-- ================= 2. WRITE TO US: the message is written as a letter on cream paper, and leaves through WhatsApp (wine) ================= -->
+  <section class="sec cwrite" id="c-write" aria-labelledby="t-write">
+    <header class="chead chead--on-red" data-reveal="rise">
+      <p class="chead__k" data-en="Write to us">اكتب لنا</p>
+      <h2 class="chead__t" id="t-write" data-en="A message, as you would write a letter">رسالةٌ كما تُكتب الرسائل</h2>
+      <p class="chead__p" data-en="Write here; WhatsApp opens with your message ready, and you send it yourself. Nothing you write is kept on the site.">اكتب هنا، فتُفتح محادثة واتساب ورسالتك جاهزة فيها، وترسلها أنت. لا يحفظ الموقع شيئاً مما تكتبه.</p>
+    </header>
+    <form class="cform" id="cForm" novalidate data-reveal="rise">
+      <div class="cform__fields">
+        <fieldset class="cform__about">
+          <legend class="q-label" data-en="About">بخصوص</legend>
+          <div class="ctopics" id="cTopics" role="radiogroup" aria-label="بخصوص" data-en-label="About">
+            <label class="ctopic"><input type="radio" name="topic" value="piece" checked><span data-en="A piece">قطعة</span></label>
+            <label class="ctopic"><input type="radio" name="topic" value="engrave"><span data-en="A name or a special request">نقش أو طلب خاص</span></label>
+            <label class="ctopic"><input type="radio" name="topic" value="order"><span data-en="An order I placed">طلب سابق</span></label>
+            <label class="ctopic"><input type="radio" name="topic" value="other"><span data-en="Something else">أمر آخر</span></label>
+          </div>
+        </fieldset>
+        <div class="cform__row">
+          <div class="q-field" id="fName">
+            <label for="cName"><span data-en="Your name">اسمك</span></label>
+            <input class="q-input" id="cName" name="name" maxlength="40" autocomplete="name" enterkeyhint="next" required aria-describedby="cNameErr">
+            <p class="q-error" id="cNameErr"><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-alert"/></svg><span data-en="Write your name, so we know whom we are answering.">اكتب اسمك، لنعرف من نجيب.</span></p>
+          </div>
+          <div class="q-field" id="fPhone">
+            <label for="cPhone"><span data-en="Your number">رقمك</span><small data-en="optional">اختياري</small></label>
+            <input class="q-input" id="cPhone" name="phone" type="tel" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="07XX XXX XXXX" enterkeyhint="next" aria-describedby="cPhoneErr">
+            <p class="q-error" id="cPhoneErr"><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-alert"/></svg><span data-en="An Iraqi number is 11 digits and begins with 07.">الرقم العراقي 11 رقماً، يبدأ بـ 07.</span></p>
+          </div>
+        </div>
+        <div class="q-field cform__order" id="fOrder" hidden>
+          <label for="cOrder"><span data-en="Order date or name">تاريخ الطلب أو الاسم عليه</span><small data-en="optional">اختياري</small></label>
+          <input class="q-input" id="cOrder" name="order" maxlength="40" autocomplete="off">
+        </div>
+        <div class="q-field" id="fMsg">
+          <label for="cMsg"><span data-en="Your message">رسالتك</span><small class="q-count-chars" id="cMsgN" aria-live="polite"></small></label>
+          <textarea class="q-textarea" id="cMsg" name="message" rows="5" maxlength="600" required aria-describedby="cMsgErr"></textarea>
+          <p class="q-error" id="cMsgErr"><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-alert"/></svg><span data-en="A few words are enough.">بضع كلماتٍ تكفي.</span></p>
+        </div>
+      </div>
+      <!-- the letter: what will reach us, written as you type -->
+      <figure class="cletter" aria-label="معاينة رسالتك" data-en-label="Your message, as we will read it">
+        <p class="cletter__kick" aria-hidden="true"><span data-en="Your message">رسالتك</span></p>
+        <p class="cletter__to" data-en="To Qilada,">إلى قلادة،</p>
+        <p class="cletter__about" id="lAbout"></p>
+        <p class="cletter__body" id="lBody"></p>
+        <p class="cletter__from"><span id="lFrom"></span></p>
+      </figure>
+      <div class="cform__go">
+        <button class="q-btn q-btn--on-band cform__send" type="submit"><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-en="Send through WhatsApp">أرسل عبر واتساب</span></button>
+        <p class="cform__note" data-en="WhatsApp opens in a new window; the message leaves only when you press send there.">يُفتح واتساب في نافذةٍ جديدة؛ ولا تُرسل الرسالة إلا حين تضغط «إرسال» هناك.</p>
+      </div>
+    </form>
+  </section>
+
+  <!-- ================= 3. QUESTIONS WE ARE OFTEN ASKED: short answers, folded (beige) ================= -->
+  <section class="sec sec--beige cfaq" id="c-faq" aria-labelledby="t-faq">
+    <header class="chead" data-reveal="rise">
+      <p class="chead__k" data-en="Before you write">قبل أن تكتب</p>
+      <h2 class="chead__t" id="t-faq" data-en="Questions we are often asked">أسئلةٌ تصلنا كثيراً</h2>
+    </header>
+    <div class="q-acc cfaq__list" data-reveal="rise">
+      <details><summary><span data-en="How much is the deposit, and when do I pay the rest?">كم العربون، ومتى أدفع الباقي؟</span><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p class="q-acc__in" data-en="10,000 IQD for every piece, sent when we confirm your order on WhatsApp: by Mastercard, Zain Cash, Asia Hawala or Atheer. The rest you pay on delivery.">عشرة آلاف دينار لكل قطعة، تحوّلها حين نؤكّد طلبك عبر واتساب: بماستر كارد، أو زين كاش، أو آسيا حوالة، أو أثير. والباقي تدفعه عند الاستلام.</p></details>
+      <details><summary><span data-en="How long does delivery take, and what does it cost?">كم يستغرق التوصيل، وكم كلفته؟</span><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p class="q-acc__in" data-en="One or two days after the deposit, to all nineteen governorates, and it is free.">يوماً أو يومين بعد العربون، إلى المحافظات التسع عشرة كلّها، ومجاناً.</p></details>
+      <details><summary><span data-en="What can be printed on the box?">ماذا يُطبع على العلبة؟</span><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p class="q-acc__in" data-en="A name or a short phrase of up to twelve letters, in Arabic or English, printed on the lid of the box.">اسمٌ أو عبارةٌ قصيرة حتى اثني عشر حرفاً، بالعربية أو الإنكليزية، تُطبع على غطاء العلبة.</p></details>
+      <details><summary><span data-en="What is the song inside the box?">ما الأغنية التي داخل العلبة؟</span><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p class="q-acc__in" data-en="A QR code inside the box opens the song you choose for the one you are giving to.">رمز QR داخل العلبة، يفتح الأغنية التي تختارها لمن تهديه.</p></details>
+      <details><summary><span data-en="What are the pieces made of?">من أيّ خامةٍ صُنعت القطع؟</span><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p class="q-acc__in" data-en="925 silver; each piece's plating, gold or rhodium, is written on its own page.">فضة عيار 925؛ وطلاء كل قطعة، ذهبياً كان أو روديوم، مذكورٌ في صفحتها.</p></details>
+      <!-- TO CONFIRM WITH AMMAR: the exchange policy -->
+      <details><summary><span data-en="What if the piece does not arrive as it should?">وإن لم تصل القطعة كما ينبغي؟</span><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <p class="q-acc__in" data-en="Write to us on WhatsApp within two days of receiving it, with a photo, and we will find the right answer with you.">راسلنا عبر واتساب خلال يومين من استلامها، مع صورةٍ لها، ونجد معك الحلّ الذي يليق.</p></details>
+    </div>
+    <p class="cfaq__more" data-reveal="rise"><span data-en="Did not find your question?">لم تجد سؤالك؟</span> <a href="#c-write" data-en="Write it to us">اكتبه لنا</a></p>
+  </section>
+</main>
+
+<!-- ================= FOOTER (base.css .ft) ================= -->
+<footer class="q-footer ft">
+  <div class="ft__top">
+    <div class="ft__brand">
+      <p class="ft__promise" data-en="Love, memories, details.">حبّ، ذكريات، تفاصيل.</p>
+      <div class="ft__reach">
+        <a class="q-btn q-btn--on-band" href="https://wa.me/9647749900735" target="_blank" rel="noopener noreferrer"><svg class="q-ico q-ico--s"><use href="#i-whatsapp"/></svg><span data-en="Chat on WhatsApp">تواصل عبر واتساب</span></a>
+        <a class="ft__ig" href="https://www.instagram.com/qilada.iq" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام قلادة" data-en-label="Qilada on Instagram"><svg class="q-ico"><use href="#i-instagram"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="q-footer__legal"><span data-en="© 2026 Qilada · Baghdad">© 2026 قلادة · بغداد</span><span data-en="Crafted in 925 silver · Delivered across Iraq">صياغة فضة 925 · توصيل إلى العراق كلّه</span></div>
+</footer>
+
+<!-- ================= DRAWERS (phase 3 components) ================= -->
+<dialog class="q-drawer q-drawer--start q-menu" id="menu" data-lenis-prevent aria-labelledby="menu-t">
+  <div class="q-drawer__scrim" data-close></div>
+  <div class="q-drawer__panel">
+    <div class="q-drawer__head"><h2 id="menu-t" data-en="Menu">القائمة</h2><button class="q-icon-btn" type="button" aria-label="إغلاق" data-en-label="Close" data-close><svg class="q-ico"><use href="#i-close"/></svg></button></div>
+    <div class="q-drawer__body">
+      <button class="q-menu-search" type="button" data-menu-go="search"><svg class="q-ico"><use href="#i-search"/></svg><span data-en="Search for a piece or a metal">ابحث عن قطعة أو خامة</span><kbd>/</kbd></button>
+      <nav class="q-menu-nav" aria-label="القائمة" data-en-label="Menu">
+        <p class="q-menu-kick" style="--i:0"><span data-en="Shop">المتجر</span></p>
+        <ul class="q-menu-list">
+          <li style="--i:1" class="q-menu-group">
+            <button class="q-menu-acc" type="button" aria-expanded="false" aria-controls="menuCats" data-menu-acc><span data-en="Collections">المجموعات</span><span class="q-menu-acc__n" aria-hidden="true">05</span><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-plus"/></svg></button>
+            <div class="q-menu-sub" id="menuCats"><div class="q-menu-sub__in"><ul class="q-menu-cats">
+            <li><a href="collection.html?c=necklaces" data-menu-cat="necklaces"><img src="img/home/cat-necklaces.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><span class="q-menu-cat__t"><b data-en="Necklaces">قلادات</b><small data-cat-count="necklaces"></small></span><svg class="q-ico q-ico--s q-ico--dir" aria-hidden="true"><use href="#i-chevron"/></svg></a></li>
+            <li><a href="collection.html?c=rings" data-menu-cat="rings"><img src="img/home/cat-rings.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><span class="q-menu-cat__t"><b data-en="Rings">خواتم</b><small data-cat-count="rings"></small></span><svg class="q-ico q-ico--s q-ico--dir" aria-hidden="true"><use href="#i-chevron"/></svg></a></li>
+            <li><a href="collection.html?c=earrings" data-menu-cat="earrings"><img src="img/home/cat-earrings.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><span class="q-menu-cat__t"><b data-en="Earrings">أقراط</b><small data-cat-count="earrings"></small></span><svg class="q-ico q-ico--s q-ico--dir" aria-hidden="true"><use href="#i-chevron"/></svg></a></li>
+            <li><a href="collection.html?c=bracelets" data-menu-cat="bracelets"><img src="img/home/cat-bracelets.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><span class="q-menu-cat__t"><b data-en="Bracelets">أساور</b><small data-cat-count="bracelets"></small></span><svg class="q-ico q-ico--s q-ico--dir" aria-hidden="true"><use href="#i-chevron"/></svg></a></li>
+            <li><a href="collection.html?c=gifts" data-menu-cat="gifts"><img src="img/home/cat-gifts.webp" alt="" width="560" height="700" loading="lazy" decoding="async"><span class="q-menu-cat__t"><b data-en="Gift sets">هدايا جاهزة</b><small data-cat-count="gifts"></small></span><svg class="q-ico q-ico--s q-ico--dir" aria-hidden="true"><use href="#i-chevron"/></svg></a></li>
+            <li class="q-menu-all"><a href="collection.html" data-menu-cat="all"><span data-en="Every piece">كل القطع</span><svg class="q-ico q-ico--s q-ico--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            </ul></div></div>
+          </li>
+          <li style="--i:2"><a href="./#box"><span data-en="Their name on the box">اسم من تحب على العلبة</span><svg class="q-ico q-ico--s q-ico--dir" aria-hidden="true"><use href="#i-chevron"/></svg></a></li>
+        </ul>
+        <p class="q-menu-kick" style="--i:3"><span data-en="Qilada">قلادة</span></p>
+        <ul class="q-menu-list">
+          <li style="--i:4"><a href="story.html"><span data-en="Our story">قصتنا</span><svg class="q-ico q-ico--s q-ico--dir" aria-hidden="true"><use href="#i-chevron"/></svg></a></li>
+          <li style="--i:5"><a href="contact.html"><span data-en="Contact us">تواصل معنا</span><svg class="q-ico q-ico--s q-ico--dir" aria-hidden="true"><use href="#i-chevron"/></svg></a></li>
+          <li style="--i:6"><button type="button" data-menu-go="wishD"><span data-en="Wishlist">المفضلة</span><span class="q-menu-n" id="wishMenuN"></span><svg class="q-ico q-ico--s q-ico--dir" aria-hidden="true"><use href="#i-chevron"/></svg></button></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="q-drawer__foot q-menu-foot"><div class="q-lang-slot" id="langMenu"></div>
+      <div class="q-menu-reach">
+        <a class="q-btn" href="https://wa.me/9647749900735" target="_blank" rel="noopener noreferrer"><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-en="WhatsApp">واتساب</span></a>
+        <a class="q-btn q-btn--ghost" href="https://www.instagram.com/qilada.iq" target="_blank" rel="noopener noreferrer"><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-instagram"/></svg><span data-en="Instagram">إنستغرام</span></a>
+      </div>
+      <p class="q-menu-num" dir="ltr">0774 990 0735</p>
+    </div>
+  </div>
+</dialog>
+<dialog class="q-drawer q-drawer--end" id="bag" data-lenis-prevent aria-labelledby="bag-t">
+  <div class="q-drawer__scrim" data-close></div>
+  <div class="q-drawer__panel">
+    <div class="q-drawer__head"><h2 id="bag-t"><span data-en="Your bag">سلتك</span> <span class="q-price" id="bagN"></span></h2><button class="q-icon-btn" type="button" aria-label="إغلاق" data-en-label="Close" data-close><svg class="q-ico"><use href="#i-close"/></svg></button></div>
+    <div class="q-drawer__body" id="bagBody"></div>
+    <div class="q-drawer__foot" id="bagFoot"></div>
+  </div>
+</dialog>
+<dialog class="q-drawer q-drawer--end" id="wishD" data-lenis-prevent aria-labelledby="wish-t">
+  <div class="q-drawer__scrim" data-close></div>
+  <div class="q-drawer__panel">
+    <div class="q-drawer__head"><h2 id="wish-t"><span data-en="Wishlist">المفضلة</span> <span class="q-price" id="wishN"></span></h2><button class="q-icon-btn" type="button" aria-label="إغلاق" data-en-label="Close" data-close><svg class="q-ico"><use href="#i-close"/></svg></button></div>
+    <div class="q-drawer__body" id="wishBody"></div>
+  </div>
+</dialog>
+<dialog class="q-drawer q-search" id="search" data-lenis-prevent aria-label="البحث" data-en-label="Search">
+  <div class="q-drawer__scrim" data-close></div>
+  <div class="q-drawer__panel">
+    <div class="q-search__bar">
+      <div class="q-search__field"><svg class="q-ico q-ico--s"><use href="#i-search"/></svg>
+        <input type="search" id="q" autocomplete="off" enterkeyhint="search" aria-label="ابحث عن قطعة" data-en-label="Search for a piece" placeholder="ابحث عن قطعة أو خامة" data-en-placeholder="Search a piece or a metal" aria-controls="qResults"></div>
+      <button class="q-icon-btn" type="button" aria-label="إغلاق" data-en-label="Close" data-close><svg class="q-ico"><use href="#i-close"/></svg></button></div>
+    <div class="q-search__body">
+      <p class="q-search__hint"><span data-en="Try:">جرّب:</span><button type="button" data-q="قلادة" data-en="Necklace">قلادة</button><button type="button" data-q="خاتم" data-en="Ring">خاتم</button><button type="button" data-q="لؤلؤ" data-en="Pearl">لؤلؤ</button><button type="button" data-q="فضة" data-en="Silver">فضة</button><button type="button" data-q="غزال" data-en="Deer">غزال</button></p>
+      <p class="q-search__count" id="qCount" aria-live="polite"></p>
+      <div class="q-search__results" id="qResults"></div>
+    </div>
+  </div>
+</dialog>
+<div class="q-toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="contact.js?v=26cdfaef"></script>
+<script src="site.js?v=2857c2c1"></script>
+</body>
+</html>
