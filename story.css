@@ -121,30 +121,16 @@
 [lang="en"] .sroom__text .sroom__lead { font-family: var(--q-font-display-en); font-weight: 300; font-style: italic; }
 .sroom__text p { margin: 0; font-size: var(--t-lead); line-height: 2; color: rgba(246, 231, 202, .84); text-wrap: pretty; }
 [lang="en"] .sroom__text p { line-height: 1.6; }
-/* the scene: a desk under a dark sheet with one warm hole in it; the hole widens as the page comes down to it */
-.sroom__scene { position: relative; overflow: clip; aspect-ratio: 4 / 5; inline-size: calc(100% - 22px); max-inline-size: min(34rem, 64svh); margin-inline: auto;
-  background: #3a1d12; outline: 1px solid var(--hair); outline-offset: 10px; }
-.desk { position: absolute; inset: 0; background: radial-gradient(120% 80% at 30% 20%, #6b4229 0%, #4a2a1a 55%, #2f190f 100%); }
-.desk::before { content: ""; position: absolute; inset: 0; opacity: .35; background: repeating-linear-gradient(97deg, rgba(0,0,0,.18) 0 2px, transparent 2px 13px), repeating-linear-gradient(97deg, rgba(255,220,170,.06) 0 1px, transparent 1px 29px); }
-.desk__photo { position: absolute; margin: 0; padding: 3% 3% 9%; background: #f4ead6; box-shadow: 0 18px 30px -14px rgba(0,0,0,.7); }
-.desk__photo img { inline-size: 100%; block-size: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-.desk__photo.is-a { inline-size: 40%; top: 5%; right: 5%; rotate: 5deg; z-index: 1; }
-.desk__photo.is-b { inline-size: 37%; bottom: 5%; left: 5%; rotate: -6deg; z-index: 3; }
-.desk__book { position: absolute; z-index: 2; top: 20%; left: 24%; inline-size: 50%; aspect-ratio: 30 / 38; rotate: -2deg; background:
-  repeating-linear-gradient(transparent 0 23px, rgba(131, 2, 6, .14) 23px 24px) 0 34px / 100% 100% no-repeat, #f7efe0; box-shadow: 0 22px 34px -14px rgba(0,0,0,.75);
-  border-inline-start: 6px double rgba(131, 2, 6, .25); }
-.desk__sketch { position: absolute; inset: 4% 6%; inline-size: 88%; block-size: 92%; }
-.sk { stroke: #3c2a22; stroke-width: 1.6; }
-.sk__swan { stroke-width: 2.2; }
-.desk__note { position: absolute; margin: 0; font: 1.05rem/1.3 var(--q-font-body); color: var(--red); white-space: nowrap; }
-.desk__note--a { bottom: 9%; right: 10%; rotate: -4deg; }
-.desk__note--b { top: 6%; right: 8%; rotate: -2deg; font-size: .9rem; color: #3c2a22; }
-[lang="en"] .desk__note { font-family: var(--q-font-body-en); font-style: italic; }
-@media (max-width: 420px) { .desk__note { font-size: .85rem; } .desk__note--b { font-size: .75rem; } }
-/* warm, clear light: a soft lamp glow from the top corner and a very light shade at the edges only */
-.sroom__light { position: absolute; inset: 0; z-index: 4; pointer-events: none;
-  background: radial-gradient(70% 55% at 66% 22%, rgba(255, 214, 150, .16), transparent 70%), radial-gradient(130% 110% at 50% 45%, transparent 62%, rgba(31, 0, 2, .38) 100%);
-  mix-blend-mode: normal; }
+/* two clear photographs, each in a sand hairline frame with a short caption; the second sits lower, like pages laid on a desk */
+.sroom__pics { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, .5rem + 2vw, 2rem); align-items: start; inline-size: 100%; max-inline-size: 38rem; margin-inline: auto; }
+.spic { margin: 0; display: grid; gap: .85rem; }
+.spic--b { margin-block-start: clamp(3rem, 2rem + 6vw, 6.5rem); }
+.spic__frame { position: relative; padding: 8px; border: 1px solid var(--hair); }
+.spic__frame img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 4 / 5; object-fit: cover; filter: saturate(1.04) brightness(1.03); }
+.spic__frame::after { content: ""; position: absolute; inset: 8px; pointer-events: none; box-shadow: inset 0 0 40px rgba(31, 0, 2, .22); }
+.spic figcaption { display: flex; align-items: baseline; gap: .6rem; font: .875rem/1.5 var(--q-font-ui); color: rgba(246, 231, 202, .78); }
+.spic figcaption b { font: 300 .75rem/1 var(--q-font-display-en); font-style: italic; letter-spacing: .12em; color: var(--hair); }
+[lang="en"] .spic figcaption { font-family: var(--q-font-display-en); font-size: .6875rem; letter-spacing: .14em; text-transform: uppercase; }
 @media (min-width: 900px) {
   .sroom__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(3rem, 1rem + 5vw, 6.5rem); }
   .sroom__text { margin: 0; }
@@ -195,6 +181,7 @@
 .siraq__body { display: grid; inline-size: min(100%, 66rem); min-block-size: 0; block-size: 100%; }
 .siraq__stage { position: relative; block-size: 100%; min-block-size: 0; }
 .siraq__map { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
+.siraq__land { fill: rgba(233, 207, 159, .035); stroke: var(--hair); stroke-width: 1.6; stroke-linejoin: round; opacity: .55; }
 .siraq__ring { fill: none; stroke: var(--hair); stroke-width: 1.2; opacity: 0; }
 .siraq__line { fill: none; stroke: var(--hair); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .75; }
 .siraq__dot circle { fill: rgba(233, 207, 159, .2); transition: fill 500ms ease; }

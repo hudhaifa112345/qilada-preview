@@ -31,19 +31,17 @@ window.qiladaPage = (Q) => {
   const twin = (v) => QUICK.find((q) => q.includes(v));
   const shown = () => { const t = twin(name); return t ? t[Q.isEn() ? 1 : 0] : name; };
   const bdi = (s) => el("bdi", {}, [s]);
-  /* two forms of the one name (Arabic only; English stays as typed):
-     on the box (the print): the loving form stays, a possessive ـتي name goes back to its own name: أمي → أمي, فاطمتي → فاطمة
-     in the story (spoken to the man reading): kin words turn to "your": أمي → أمك, أبوي → والدك; فاطمتي → فاطمة
-     The story always puts the name after a preposition or in a construct (لأجل أمك، باسم فاطمة، قصة أمك), so the grammar holds for any name. */
-  const KIN = { "أمي": "أمك", "امي": "أمك", "يمّه": "أمك", "يمه": "أمك", "أبي": "والدك", "ابي": "والدك", "أبوي": "والدك", "ابوي": "والدك",
-    "حبيبتي": "حبيبتك", "حبيبي": "حبيبك", "أختي": "أختك", "اختي": "أختك", "أخوي": "أخوك", "اخوي": "أخوك", "أخي": "أخوك", "اخي": "أخوك",
-    "جدتي": "جدتك", "جدي": "جدك", "بيبيتي": "بيبيتك", "حبوبتي": "حبوبتك", "زوجتي": "زوجتك", "زوجي": "زوجك", "ابنتي": "ابنتك", "بنتي": "بنتك", "ابني": "ابنك",
-    "عمتي": "عمتك", "خالتي": "خالتك", "عمي": "عمك", "خالي": "خالك", "صديقتي": "صديقتك", "صديقي": "صديقك", "عمري": "عمرك", "روحي": "روحك", "قلبي": "قلبك" };
-  // names whose ـتي is their own, not "my", are left as they are (ليلى، هدى، مي never end in ـتي, so they pass untouched)
-  const OWN_TI = new Set(["كيتي", "هايتي", "بتي", "ستي"]);
-  const unMine = (n) => (!KIN[n] && !OWN_TI.has(n) && /^[\u0621-\u064A]{2,}تي$/.test(n) ? n.slice(0, -2) + "ة" : n);
-  const onBox = () => { const n = shown(); return n && !Q.isEn() ? unMine(n) : n; };
-  const toHim = () => { const n = shown(); return n && !Q.isEn() ? (KIN[n] || unMine(n)) : n; };
+  /* the name, spoken to the man reading (Arabic only; English stays as typed). One rule for the whole page:
+       a word of "my" turns to "your":  أمي → أمك، زيونتي → زيونتك، غزالتي → غزالتك، حبيبي → حبيبك
+       (kin words from a fixed list, and any name ending in the loving ـتي → ـتك). Plain names stay as they are: علي، مي، ليلى، فاطمة.
+       The page always puts the name after a preposition or in a construct (لأجل أمك، قصة زيونتك), so the grammar holds for any name. */
+  const KIN = { "أمي": "أمك", "امي": "أمك", "يمه": "أمك", "يمّه": "أمك", "أبي": "والدك", "ابي": "والدك", "أبوي": "والدك", "ابوي": "والدك",
+    "حبيبي": "حبيبك", "أخي": "أخوك", "اخي": "أخوك", "أخوي": "أخوك", "اخوي": "أخوك", "جدي": "جدك", "زوجي": "زوجك", "ابني": "ابنك", "عمي": "عمك", "خالي": "خالك",
+    "صديقي": "صديقك", "عمري": "عمرك", "روحي": "روحك", "قلبي": "قلبك", "عيوني": "عيونك", "بيبي": "بيبيك" };
+  // names whose ـتي is their own, not "my"
+  const OWN_TI = new Set(["كيتي", "هايتي", "بتي", "ستي", "بنتي"]);
+  const toYour = (n) => KIN[n] || (n === "بنتي" ? "بنتك" : !OWN_TI.has(n) && /^[\u0621-\u064A]{2,}تي$/.test(n) ? n.slice(0, -1) + "ك" : n);
+  const toHim = () => { const n = shown(); return n && !Q.isEn() ? toYour(n) : n; };
 
   function paintName() {
     const n = toHim();
@@ -52,7 +50,6 @@ window.qiladaPage = (Q) => {
     $("#firstAsk").replaceChildren(...(n
       ? (Q.isEn() ? ["And today, picture this box being opened for ", bdi(n), "."] : ["واليوم، تخيّل هذه العلبة وهي تُفتح لأجل ", bdi(n), "."])
       : [T("واليوم، تخيّل هذه العلبة وهي تُفتح لأجل من تحب.", "And today, picture this box being opened for the one you love.")]));
-    lid.set(onBox() || T("أمي", "Mum"));
     // 6: their chapter
     $("#t-yours").replaceChildren(...(n
       ? (Q.isEn() ? ["Our story ends here. ", el("em", {}, [bdi(n)]), "’s begins."] : ["قصتنا وصلت لهنا. قصة ", el("em", {}, [bdi(n)]), " تبدي من هنا."])
@@ -121,22 +118,15 @@ window.qiladaPage = (Q) => {
   }
 
   /* ================= 1. the room: a cinematic light that comes up with the scroll ================= */
-  const room = $("#room");
-  const sk = $(".sk__swan");
-  sk.setAttribute("d", PARTS.neck); sk.setAttribute("transform", "translate(28 40) scale(.19)"); sk.setAttribute("vector-effect", "non-scaling-stroke");
-  // the sketches draw themselves the first time the room is seen, like a pen on the page
-  once(room, () => {
-    if (reduce.matches) return;
-    $$(".sk > *", room).forEach((p, i) => { p.setAttribute("pathLength", "1"); p.style.strokeDasharray = "1";
-      p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: (i ? 1300 : 2800) * tempo(), delay: (400 + i * 380) * tempo(), easing: "cubic-bezier(0.45, 0, 0.2, 1)", fill: "backwards" }); });
-  }, .2);
 
   /* ================= 2. the first piece: the name prints itself on the real box, once, when it is seen ================= */
   const photo = $(".sfirst__box"), plane = $("#firstPlane"), lidName = $("#firstName");
   const lid = { set(n) { lidName.textContent = n; lidName.lang = /[؀-ۿ]/.test(n) ? "ar" : "en"; Q.fitLid(lidName); } };
   const bend = () => Q.bendLid(photo, plane);
   new ResizeObserver(bend).observe(photo);
+  lid.set(T("أمي", "Mum"));   // the first piece carried a mother's name: the box says so, whatever name the visitor wrote
   document.fonts.ready.then(() => Q.fitLid(lidName));
+  document.addEventListener("qilada:lang", () => lid.set(T("أمي", "Mum")));
   const ink = (v) => lidName.style.setProperty("--ink", v.toFixed(1));
   ink(reduce.matches ? 100 : 0);
   once(photo, () => {
@@ -164,6 +154,12 @@ window.qiladaPage = (Q) => {
   const iraq = $("#s-iraq"), nOut = $("#iraqN"), cityOut = $("#iraqCity"), list = $("#iraqList");
   [150, 300, 460].forEach((r) => $("#iraqRings").append(svg("circle", { class: "siraq__ring", cx: BX, cy: BY, r })));
   const rings = $$(".siraq__ring");
+  const BORDER = [[37.11, 42.36], [37.35, 42.78], [37.23, 43.38], [37.32, 43.95], [37.02, 44.27], [37.14, 44.78], [36.66, 45.05], [36.42, 45.28], [36.0, 45.55], [35.82, 46.05],
+    [35.6, 46.1], [35.2, 46.17], [34.92, 46.1], [34.62, 45.72], [34.35, 45.52], [33.95, 45.78], [33.68, 45.88], [33.4, 46.08], [33.1, 46.15], [32.7, 46.6], [32.42, 47.2],
+    [31.95, 47.55], [31.45, 47.7], [31.0, 47.68], [30.62, 47.98], [30.38, 48.05], [29.98, 48.55], [29.98, 48.1], [30.05, 47.95], [30.1, 47.62], [29.98, 47.2], [29.1, 46.55],
+    [29.5, 45.6], [29.95, 44.72], [30.4, 43.7], [31.1, 42.1], [31.6, 41.2], [32.15, 39.3], [32.75, 39.05], [33.37, 38.79], [33.95, 39.9], [34.42, 40.95], [34.75, 41.23],
+    [35.6, 41.27], [36.35, 41.3], [36.55, 41.75], [36.82, 42.15], [37.11, 42.36]];
+  $("#iraqLand").setAttribute("d", "M" + BORDER.map(([la, lo]) => `${(500 + (lo - 45.385) * COS * K).toFixed(1)} ${(95 + (36.95 - la) * K).toFixed(1)}`).join("L") + "Z");
   const lines = ORDER.map((i) => {
     const [x, y] = MAP[i], mx = (BX + x) / 2, my = (BY + y) / 2, len = far(i);
     // a soft bow, always to the same hand, so the lines read as threads rather than a diagram
