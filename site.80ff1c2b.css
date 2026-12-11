@@ -561,7 +561,7 @@ transition: color var(--q-dur-hover) ease, opacity var(--q-dur-hover) ease, tran
 .q-wish-rm .q-ico { inline-size: .95rem; block-size: .95rem; }
 .q-wish-rm:hover { color: var(--q-danger); opacity: 1; }
 .q-wish-rm:active { transform: scale(.9); }
-.q-wish-add { justify-self: start; margin-block-start: .7rem; min-block-size: 2.5rem; padding-inline: 1.1rem; font-size: var(--q-text-small); }
+.q-wish-add { justify-self: stretch; inline-size: 100%; margin-block-start: .7rem; min-block-size: 2.5rem; padding-inline: 1.1rem; font-size: var(--q-text-small); }
 .q-wish-foot { gap: 0; }
 .q-drawer__foot[hidden] { display: none; }
 .q-wish-ask { display: flex; align-items: center; gap: .7rem; padding-block: .35rem; color: var(--q-text-muted); text-decoration: none; font: var(--q-text-small)/1.6 var(--q-font-body); }

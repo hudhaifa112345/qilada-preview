@@ -466,7 +466,7 @@ html.q-locked, html.q-locked body { overflow: hidden !important; overscroll-beha
 .q-wish-rm:hover { color: var(--q-danger); opacity: 1; }
 .q-wish-rm:active { transform: scale(.9); }
 /* add to bag: a framed wine button, the clear first action */
-.q-wish-add { justify-self: start; margin-block-start: .7rem; min-block-size: 2.5rem; padding-inline: 1.1rem; font-size: var(--q-text-small); }
+.q-wish-add { justify-self: stretch; inline-size: 100%; margin-block-start: .7rem; min-block-size: 2.5rem; padding-inline: 1.1rem; font-size: var(--q-text-small); }
 /* the quiet word with the team, at the foot */
 .q-wish-foot { gap: 0; }
 .q-drawer__foot[hidden] { display: none; }
