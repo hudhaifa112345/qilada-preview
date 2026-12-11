@@ -163,10 +163,10 @@ window.qiladaPage = (Q) => {
   const BAGHDAD = 9;
   const iraq = $("#s-iraq"), map = $("#iraqMap"), govG = $("#iraqGovs"), namesG = $("#iraqNames");
   const govs = [];
-  $$(".siraq__gov", govG).forEach((p) => { govs[+p.dataset.g] = p; p.setAttribute("pathLength", "1"); });
+  $$(".siraq__gov", govG).forEach((p) => { govs[+p.dataset.g] = p; });
   // the country's edge: a thicker copy of every border behind the fills, so only the outer line reads strong
   const edge = svg("g", { class: "siraq__edge", "aria-hidden": "true" });
-  const edges = govs.map((p) => edge.appendChild(svg("path", { d: p.getAttribute("d"), pathLength: "1" })));
+  govs.forEach((p) => edge.append(svg("path", { d: p.getAttribute("d") })));
   map.insertBefore(edge, govG);
   const C = (i) => [+govs[i].dataset.cx, +govs[i].dataset.cy];
   const NUDGE = { 4: [-58, 4], 3: [-34, -12], 10: [-6, 4], 9: [0, -2], 2: [0, 8] };   // names that sit better a little off the centre
@@ -183,27 +183,19 @@ window.qiladaPage = (Q) => {
   govs[BAGHDAD].classList.add("is-capital");
   govs.forEach((p, i) => { p.setAttribute("tabindex", "0"); p.setAttribute("role", "button"); p.setAttribute("aria-label", T(GOV[i][0], GOV[i][1])); p.dataset.ar = GOV[i][0]; p.dataset.en = GOV[i][1]; });
 
-  // 0 → .45 the lines draw; .42 the land fills; .5 → .82 the names appear, Baghdad first; then the caption
-  let iraqP = -1, named = -1;
-  function iraqSync() {
-    const r = iraq.getBoundingClientRect(), span = r.height - innerHeight;
-    const p = reduce.matches ? 1 : span > 0 ? clamp(-r.top / span) : 1;
-    if (Math.abs(p - iraqP) < .0005) return; iraqP = p;
-    const d = easeIO(clamp(p / .45));
-    const off = String(1 - d);
-    govs.forEach((g) => { g.style.strokeDashoffset = off; });
-    edges.forEach((g) => { g.style.strokeDashoffset = off; });
-    iraq.classList.toggle("is-filled", p > .42);
-    const n = p < .5 ? 0 : Math.min(GOV.length, Math.ceil(clamp((p - .5) / .32) * GOV.length));
-    if (n !== named) { named = n; const on = new Set(SEQ.slice(0, n)); names.forEach((t, i) => t.classList.toggle("is-on", on.has(i))); }
-    iraq.classList.toggle("is-done", n === GOV.length && p > .86);
-  }
+  // once the map is on screen: Baghdad lights, then the light reaches every governorate, nearest first. CSS does the work (no per-frame drawing).
+  SEQ.forEach((i, k) => { const d = (k ? 450 + k * 105 : 0) * tempo() + "ms"; govs[i].style.setProperty("--d", d); names[i].style.setProperty("--d", d); });
+  once($(".siraq__stage", iraq), () => {
+    iraq.classList.add("is-play");
+    setTimeout(() => iraq.classList.add("is-done"), reduce.matches ? 0 : (450 + GOV.length * 105 + 700) * tempo());
+  }, .3);
+  function iraqSync() {}
   // point at or tap any governorate, at any time: it lights whole, and its name with it
   let hot = -1, pinned = -1;
   const paintHot = () => {
     const h = hot >= 0 ? hot : pinned;
     govs.forEach((g, i) => g.classList.toggle("is-hot", i === h));
-    names.forEach((t, i) => { t.classList.toggle("is-hot", i === h); if (i === h) t.classList.add("is-on"); else if (!SEQ.slice(0, named).includes(i)) t.classList.remove("is-on"); });
+    names.forEach((t, i) => t.classList.toggle("is-hot", i === h));
   };
   const gOf = (e) => { const t = e.target.closest("[data-g]"); return t ? +t.dataset.g : -1; };
   govG.addEventListener("pointerover", (e) => { if (e.pointerType === "mouse") { hot = gOf(e); paintHot(); } });
