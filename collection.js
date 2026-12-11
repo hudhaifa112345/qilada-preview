@@ -112,9 +112,9 @@ window.qiladaPage = (Q) => {
 
     if (animate && !reduce.matches) {
       (list.length ? [...grid.children] : [...empty.children]).forEach((n, i) => n.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }],
-        { duration: 650, delay: 55 * i, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "backwards" }));
+        { duration: 460, delay: 38 * i, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "backwards" }));
       if (!same) [title, intro].forEach((n, i) => n.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }],
-        { duration: 600, delay: 80 * i, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "backwards" }));
+        { duration: 440, delay: 55 * i, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "backwards" }));
     }
   }
 
@@ -128,7 +128,7 @@ window.qiladaPage = (Q) => {
     if (k === cur.k) return;
     // another collection opens like a new page: from its beginning (its name, then its pieces), never where the last one was left
     const open = () => { show(k, { push: true }); window.qiladaLenis ? window.qiladaLenis.scrollTo(0, { immediate: true, force: true }) : scrollTo(0, 0); };
-    inDrawer ? setTimeout(open, 450) : open();
+    inDrawer ? setTimeout(open, 360) : open();
   });
   addEventListener("popstate", () => show(new URLSearchParams(location.search).get("c") || "all"));
   sortSel.addEventListener("change", () => { sort = sortSel.value in SORTS ? sortSel.value : "gifted"; show(cur.k); });

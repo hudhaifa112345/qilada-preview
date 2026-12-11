@@ -64,7 +64,7 @@ window.qiladaPage = (Q) => {
   function go(to) {
     const t = $(to); if (!t) return;
     const off = -(($("#hdr")?.offsetHeight || 80));
-    if (window.qiladaLenis) window.qiladaLenis.scrollTo(t, { offset: off, duration: 1.6 }); else scrollTo({ top: t.getBoundingClientRect().top + scrollY + off, behavior: reduce.matches ? "auto" : "smooth" });
+    if (window.qiladaLenis) window.qiladaLenis.scrollTo(t, { offset: off, duration: 1.15 }); else scrollTo({ top: t.getBoundingClientRect().top + scrollY + off, behavior: reduce.matches ? "auto" : "smooth" });
   }
   const card = $("#sname");
   const written = () => card.classList.toggle("is-written", !!input.value.trim());
@@ -81,7 +81,7 @@ window.qiladaPage = (Q) => {
     setTimeout(() => go("#s-room"), 250);
   });
   $("#snameSkip").addEventListener("click", () => { name = ""; input.value = ""; keep(); paintName(); written(); go("#s-room"); });
-  $("#nameAgain").addEventListener("click", () => { go("#s-open"); setTimeout(() => input.focus({ preventScroll: true }), 1000); });
+  $("#nameAgain").addEventListener("click", () => { go("#s-open"); setTimeout(() => input.focus({ preventScroll: true }), 750); });
   if (name) input.value = shown();
   written();
 

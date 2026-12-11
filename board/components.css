@@ -40,7 +40,7 @@ body { caret-color: var(--q-accent); }
 .q-btn:lang(en), [lang="en"] .q-btn { font-family: var(--q-font-display-en); letter-spacing: var(--q-tracking-ui-en); text-transform: uppercase; font-size: .8125rem; }
 /* hover: a fill wipes in from the reading start (right in Arabic, left in English) */
 .q-btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--_wipe);
-  clip-path: inset(0 0 0 100%); transition: clip-path calc(560ms * var(--q-tempo)) var(--q-ease-expo); }
+  clip-path: inset(0 0 0 100%); transition: clip-path calc(440ms * var(--q-tempo)) var(--q-ease-expo); }
 .q-btn:dir(ltr)::before { clip-path: inset(0 100% 0 0); }
 @media (hover: hover) and (pointer: fine) {
   .q-btn:hover:not(:disabled):not([aria-busy="true"]) { color: var(--_wipe-fg); }
@@ -64,7 +64,7 @@ body { caret-color: var(--q-accent); }
 /* text link: the underline draws from the reading start */
 .q-link { color: var(--q-accent); text-decoration: none; font: var(--q-text-ui)/1.6 var(--q-font-ui); position: relative; display: inline-flex; align-items: center; gap: .45rem; padding-block: .3rem; }
 .q-link::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: .1rem; block-size: 1px; background: currentColor;
-  transform: scaleX(.35); transform-origin: right; transition: transform calc(500ms * var(--q-tempo)) var(--q-ease-expo); }
+  transform: scaleX(.35); transform-origin: right; transition: transform calc(400ms * var(--q-tempo)) var(--q-ease-expo); }
 .q-link:dir(ltr)::after { transform-origin: left; }
 .q-link .q-ico { transition: transform calc(500ms * var(--q-tempo)) var(--q-ease-expo); }
 @media (hover: hover) and (pointer: fine) {
@@ -158,7 +158,7 @@ body { caret-color: var(--q-accent); }
 .q-card__media img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
 .q-card__media .is-pack { mix-blend-mode: multiply; object-fit: contain; padding: 8%;
   transition: transform var(--q-dur-image-hover) var(--q-ease-expo), opacity calc(500ms * var(--q-tempo)) ease; }
-.q-card__media .is-worn { opacity: 0; transform: scale(1.08); transition: opacity calc(600ms * var(--q-tempo)) ease, transform calc(1200ms * var(--q-tempo)) var(--q-ease-expo); }
+.q-card__media .is-worn { opacity: 0; transform: scale(1.08); transition: opacity calc(450ms * var(--q-tempo)) ease, transform calc(900ms * var(--q-tempo)) var(--q-ease-expo); }
 @media (hover: hover) and (pointer: fine) {
   .q-card:hover .is-worn, .q-card:focus-visible .is-worn { opacity: 1; transform: scale(1); }
   .q-card:hover .is-pack { transform: scale(.96); }
@@ -283,8 +283,8 @@ html.q-locked, html.q-locked body { overflow: hidden !important; overscroll-beha
 @media (hover: none) { .q-menu-search kbd { display: none; } }
 .q-menu-search.is-pressed { box-shadow: inset 0 -2px 0 var(--q-accent); background: color-mix(in srgb, var(--q-accent) 6%, var(--q-surface)); }
 .q-menu-search:lang(en) { font: .875rem/1 var(--q-font-display-en); letter-spacing: .04em; }
-.q-menu-list li { opacity: 0; transform: translateY(14px); transition: opacity calc(500ms * var(--q-tempo)) ease, transform calc(700ms * var(--q-tempo)) var(--q-ease-expo); }
-.q-drawer.is-open .q-menu-list li { opacity: 1; transform: none; transition-delay: calc((180ms + var(--i, 0) * 60ms) * var(--q-tempo)); }
+.q-menu-list li { opacity: 0; transform: translateY(14px); transition: opacity calc(380ms * var(--q-tempo)) ease, transform calc(520ms * var(--q-tempo)) var(--q-ease-expo); }
+.q-drawer.is-open .q-menu-list li { opacity: 1; transform: none; transition-delay: calc((110ms + var(--i, 0) * 40ms) * var(--q-tempo)); }
 
 /* ---------- the menu (2026-12-11, round 2): every page its own row, a framed icon and its name in the display face ---------- */
 .q-menu-nav { display: grid; }
@@ -302,10 +302,10 @@ html.q-locked, html.q-locked body { overflow: hidden !important; overscroll-beha
 .q-menu-acc .q-menu-plus { margin-inline-start: 0 !important; color: var(--q-accent) !important; transition: transform calc(420ms * var(--q-tempo)) var(--q-ease-expo); }
 .q-menu-acc[aria-expanded="true"] { color: var(--q-accent); }
 .q-menu-acc[aria-expanded="true"] .q-menu-plus { transform: rotate(45deg); }
-.q-menu-sub { display: grid; grid-template-rows: 0fr; transition: grid-template-rows calc(520ms * var(--q-tempo)) var(--q-ease-expo); }
+.q-menu-sub { display: grid; grid-template-rows: 0fr; transition: grid-template-rows calc(400ms * var(--q-tempo)) var(--q-ease-expo); }
 .q-menu-sub.is-open { grid-template-rows: 1fr; }
 .q-menu-sub__in { overflow: hidden; min-block-size: 0; }
-.q-menu-sub:not(.is-open) .q-menu-sub__in { visibility: hidden; transition: visibility 0s calc(520ms * var(--q-tempo)); }
+.q-menu-sub:not(.is-open) .q-menu-sub__in { visibility: hidden; transition: visibility 0s calc(400ms * var(--q-tempo)); }
 .q-menu-cats { list-style: none; margin: 0; padding: .25rem 0 1rem; display: grid; gap: .5rem; border-block-end: var(--q-hairline) solid var(--q-line-soft); }
 .q-menu-cats li { opacity: 1 !important; transform: none !important; }
 .q-menu-list .q-menu-cats a { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; align-items: center; gap: 1rem; padding: .35rem; border: var(--q-hairline) solid transparent;
@@ -456,7 +456,7 @@ html.q-locked, html.q-locked body { overflow: hidden !important; overscroll-beha
 /* the photo stands the full height of its row, facing the name, details, price and button */
 .q-wish-item .q-wish-media { display: block; overflow: hidden; aspect-ratio: auto; block-size: 100%; min-block-size: 9rem; }
 .q-wish-item .q-wish-media .is-pack { padding: 6%; }
-.q-wish-media img { transition: transform calc(700ms * var(--q-tempo)) var(--q-ease-expo); }
+.q-wish-media img { transition: transform calc(550ms * var(--q-tempo)) var(--q-ease-expo); }
 @media (hover: hover) and (pointer: fine) { .q-wish-item:has(a:hover) .q-wish-media img { transform: scale(1.04); } }
 .q-wish-name { color: var(--q-text); text-decoration: none; background: linear-gradient(currentColor, currentColor) no-repeat 100% 100% / 0 1px; transition: background-size calc(420ms * var(--q-tempo)) var(--q-ease-expo); }
 .q-wish-name:dir(ltr) { background-position: 0 100%; }

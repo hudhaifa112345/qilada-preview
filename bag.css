@@ -72,7 +72,7 @@
 .bacc__split { display: grid; gap: .8rem; padding: 1rem; background: #fff; border: 1px solid color-mix(in srgb, var(--red) 12%, transparent); }
 .bacc__split-t { margin: 0; font: .9375rem/1.5 var(--q-font-ui); color: var(--q-ink); }
 .bacc__bar { block-size: 6px; border-radius: 3px; background: color-mix(in srgb, var(--gold) 35%, #fff); overflow: hidden; }
-.bacc__bar i { display: block; block-size: 100%; border-radius: inherit; background: var(--red); transform-origin: right; animation: bacc-grow calc(900ms * var(--q-tempo)) var(--q-ease-expo) 300ms backwards; }
+.bacc__bar i { display: block; block-size: 100%; border-radius: inherit; background: var(--red); transform-origin: right; animation: bacc-grow calc(700ms * var(--q-tempo)) var(--q-ease-expo) 180ms backwards; }
 [dir="ltr"] .bacc__bar i { transform-origin: left; }
 @keyframes bacc-grow { from { transform: scaleX(0); } }
 .bacc__pay { display: grid; grid-template-columns: .7rem minmax(0, 1fr) auto; align-items: start; gap: .65rem; }

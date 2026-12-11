@@ -70,7 +70,7 @@ window.qiladaPage = (Q) => {
     if (firstPaint && !reduce.matches) {   // the first time only: the lines settle in one after another, softly
       firstPaint = false;
       $$(".bacc > *", sRows).forEach((r, i) => r.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }],
-        { duration: 600, delay: 90 + i * 70, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "backwards" }));
+        { duration: 450, delay: 60 + i * 50, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "backwards" }));
     }
   }
   let firstPaint = true;
@@ -199,9 +199,9 @@ window.qiladaPage = (Q) => {
     form.hidden = true; inv.hidden = false;
     if (arrive) {
       const y = inv.getBoundingClientRect().top + scrollY - ($("#hdr").offsetHeight || 80) - 16;
-      window.qiladaLenis ? window.qiladaLenis.scrollTo(y, { duration: .8 }) : scrollTo({ top: y, behavior: reduce.matches ? "auto" : "smooth" });
+      window.qiladaLenis ? window.qiladaLenis.scrollTo(y, { duration: .6 }) : scrollTo({ top: y, behavior: reduce.matches ? "auto" : "smooth" });
       inv.focus({ preventScroll: true });
-      if (!reduce.matches) inv.firstChild.animate([{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], { duration: 700, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
+      if (!reduce.matches) inv.firstChild.animate([{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], { duration: 500, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
     }
   }
 

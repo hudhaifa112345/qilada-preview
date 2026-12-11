@@ -36,7 +36,7 @@
     // the fixed header's real height (it changes with the screen), so it never covers a section's title
     const go = () => { const off = -((document.querySelector("#hdr")?.offsetHeight || 80) + 8);
       if (window.qiladaLenis) window.qiladaLenis.scrollTo(t, { offset: off }); else t.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth" }); };
-    a.closest("dialog") ? setTimeout(go, 450) : go();   // from the menu: once the drawer has closed and the page can scroll again
+    a.closest("dialog") ? setTimeout(go, 360) : go();   // from the menu: once the drawer has closed and the page can scroll again
   });
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
@@ -259,7 +259,7 @@
         .finished.then(() => ring.remove(), () => ring.remove());
       to.animate([{ transform: "scale(1)" }, { transform: "scale(1.14)" }, { transform: "scale(1)" }], { duration: 420 * tempo(), easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
     };
-    return tile.animate(frames, { duration: 900 * tempo(), easing: "linear" }).finished.then(land, land);
+    return tile.animate(frames, { duration: 680 * tempo(), easing: "linear" }).finished.then(land, land);
   }
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-add]"); if (!b || b.getAttribute("aria-busy") === "true") return;
@@ -413,7 +413,7 @@
   // Lenis is loaded only after the page is up (and never on touch screens, where it does nothing): the first paint waits for no one
   function startLenis() {
     if (!window.Lenis || reduce.matches || window.qiladaLenis) return;
-    window.qiladaLenis = new Lenis({ autoRaf: true, lerp: 0.075, wheelMultiplier: 1, stopInertiaOnNavigate: true });
+    window.qiladaLenis = new Lenis({ autoRaf: true, lerp: 0.1, wheelMultiplier: 1, stopInertiaOnNavigate: true });
     window.qiladaLenis.on("scroll", onScroll);   // the header follows the smooth scroll too
   }
   const later = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 600));

@@ -98,12 +98,12 @@
   --q-dur-press:   calc(160ms * var(--q-tempo));
   --q-dur-hover:   calc(200ms * var(--q-tempo));
   --q-dur-ui:      calc(240ms * var(--q-tempo));
-  --q-dur-drawer:  calc(520ms * var(--q-tempo));
-  --q-dur-reveal:  calc(900ms * var(--q-tempo));
-  --q-dur-line:    calc(1000ms * var(--q-tempo));
-  --q-dur-image:   calc(1400ms * var(--q-tempo));
-  --q-dur-image-hover: calc(900ms * var(--q-tempo));
-  --q-stagger-line: 110ms;
+  --q-dur-drawer:  calc(420ms * var(--q-tempo));
+  --q-dur-reveal:  calc(650ms * var(--q-tempo));
+  --q-dur-line:    calc(720ms * var(--q-tempo));
+  --q-dur-image:   calc(1000ms * var(--q-tempo));
+  --q-dur-image-hover: calc(700ms * var(--q-tempo));
+  --q-stagger-line: 75ms;
   --q-stagger-item: 80ms;
   --q-rise: 28px;
 }

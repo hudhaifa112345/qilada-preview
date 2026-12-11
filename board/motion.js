@@ -21,7 +21,8 @@
   root.classList.add("q-motion");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const E = { expo: "cubic-bezier(0.16, 1, 0.3, 1)", out: "cubic-bezier(0.23, 1, 0.32, 1)", inout: "cubic-bezier(0.77, 0, 0.175, 1)" };
-  const D = { reveal: 800, line: 900, open: 1100, item: 70, lineStep: 100 };
+  const D = { reveal: 620, line: 700, open: 820, item: 50, lineStep: 70 };
+  const DELAY = 0.65;   // 2026-12-11: authored data-reveal-delay values are scaled down so sections arrive sooner (motion stays as visible, just quicker)
   let tempo = 1;
   const t = (ms) => ms * tempo;
   const rise = () => (reduce.matches ? 0 : 28);
@@ -69,14 +70,14 @@
       // the curtain never opens on an empty frame: it waits for the picture (at most 1.2 s), and stays closed meanwhile
       const open = () => {
         go(el, el, [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)" }], { duration: t(D.open), delay: t(d), easing: E.inout });
-        if (img) go(el, img, [{ transform: "scale(1.12)" }, { transform: "scale(1)" }], { duration: t(D.open + 400), delay: t(d), easing: E.expo });
+        if (img) go(el, img, [{ transform: "scale(1.12)" }, { transform: "scale(1)" }], { duration: t(D.open + 280), delay: t(d), easing: E.expo });
       };
       if (!img || img.tagName !== "IMG" || img.complete) return open();
       el.style.clipPath = "inset(0 0 100% 0)"; el.style.opacity = "1";
       const go2 = () => { if (go2.done) return; go2.done = true; el.style.clipPath = ""; el.style.opacity = ""; open(); };
       img.loading = "eager";
       (img.decode ? img.decode() : Promise.reject()).then(go2, () => img.addEventListener("load", go2, { once: true }));
-      setTimeout(go2, 1200);
+      setTimeout(go2, 900);
     },
     draw(el, d) {
       if (reduce.matches) return recipes.fade(el, d);
@@ -88,7 +89,7 @@
           // each line grows outward from the diamond
           const origin = (i === 0) === (s === 1) ? "right" : "left";
           keep(el, el.animate([{ transform: "scaleX(0)", transformOrigin: origin }, { transform: "scaleX(1)", transformOrigin: origin }],
-            { duration: t(D.reveal), delay: t(d + 250), easing: E.expo, fill: "backwards", pseudoElement: pe }));
+            { duration: t(D.reveal), delay: t(d + 160), easing: E.expo, fill: "backwards", pseudoElement: pe }));
         } catch (e) {}
       });
     },
@@ -100,7 +101,7 @@
 
   function reveal(el) {
     const kind = el.dataset.reveal || "rise";
-    const d = +(el.dataset.revealDelay || 0);
+    const d = +(el.dataset.revealDelay || 0) * DELAY;
     el.classList.add("q-in");
     (recipes[kind] || recipes.rise)(el, d);
     // a safety: if the browser is not painting frames (a tab opened in the background, a slow phone, a screenshot tool),

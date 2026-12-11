@@ -114,7 +114,7 @@
 .ocard, .ocard img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
 .ocard { flex: none; inline-size: min(42vw, 13rem); scroll-snap-align: start; display: grid; gap: .7rem; color: var(--q-ink); text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .ocard__media { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: #E6D3B3; }
-.ocard__media img { inline-size: 100%; block-size: 100%; object-fit: cover; transition: transform calc(1400ms * var(--q-tempo)) cubic-bezier(.22, .61, .36, 1); }
+.ocard__media img { inline-size: 100%; block-size: 100%; object-fit: cover; transition: transform calc(1000ms * var(--q-tempo)) cubic-bezier(.22, .61, .36, 1); }
 .ocard__media::after { content: ""; position: absolute; inset: 0; background: #E9D2AE; mix-blend-mode: multiply; opacity: .22; }
 .ocard__row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem .5rem; padding-block-end: .55rem; border-block-end: 1px solid color-mix(in srgb, var(--red) 30%, transparent); }
 .ocard h3 { margin: 0; font: 400 1.1875rem/1.4 var(--q-font-display); color: var(--red); white-space: nowrap; }

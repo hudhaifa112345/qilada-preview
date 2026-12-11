@@ -17,7 +17,7 @@
 [dir="rtl"] .hero__lamp { margin: -40vmax -40vmax 0 0; }
 /* the rug arrives whole, as a slow fade (opacity only, drawn by the GPU): a wipe could stall half-drawn until the page was scrolled */
 html.q-motion .hero__weave { opacity: 0; }
-html.q-motion .hero.is-woven .hero__weave { animation: q-weave calc(1400ms * var(--q-tempo)) var(--q-ease-out) forwards; }
+html.q-motion .hero.is-woven .hero__weave { animation: q-weave calc(1000ms * var(--q-tempo)) var(--q-ease-out) forwards; }
 @keyframes q-weave { to { opacity: .32; } }
 @media (prefers-reduced-motion: reduce) { html.q-motion .hero__weave { opacity: .32; animation: none !important; } }
 .hero__inner { position: relative; z-index: 1; display: grid; max-inline-size: 72rem; margin-inline: auto; }
@@ -67,7 +67,7 @@ html.q-motion .hero.is-woven .hero__weave { animation: q-weave calc(1400ms * var
 .cat { flex: none; inline-size: min(70vw, 17rem); scroll-snap-align: start; display: grid; grid-template-rows: auto auto auto; align-content: start; gap: .9rem; color: var(--q-ink); text-decoration: none; user-select: none; -webkit-user-drag: none; outline-offset: 4px; }
 .cat__media { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: #E6D3B3; isolation: isolate; }
 .cat__media img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; transform-origin: 50% 40%; filter: var(--cat-tone, none);
-  transition: transform calc(1600ms * var(--q-tempo)) cubic-bezier(.22, .61, .36, 1); }
+  transition: transform calc(1100ms * var(--q-tempo)) cubic-bezier(.22, .61, .36, 1); }
 /* one light for the whole strip: a warm veil, printed on the picture (multiply), so white studio walls turn to the house cream
    and the dark, warm pictures barely change; the bright ones get a deeper veil and a touch less light */
 .cat__media::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: #E9D2AE; mix-blend-mode: multiply; opacity: var(--cat-veil, .22); }
@@ -76,7 +76,7 @@ html.q-motion .hero.is-woven .hero__weave { animation: q-weave calc(1400ms * var
 .cat[data-cat-card="earrings"] { --cat-veil: .55; --cat-tone: brightness(.96); }
 .cat__row { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; min-block-size: 2.6rem; padding-block-end: .7rem; border-block-end: 1px solid color-mix(in srgb, var(--red) 30%, transparent); position: relative; }
 /* the line under the title fills from the reading side when the card is pointed at */
-.cat__row::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: -1px; block-size: 1px; background: var(--red); transform: scaleX(0); transform-origin: right; transition: transform calc(700ms * var(--q-tempo)) var(--q-ease-out); }
+.cat__row::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: -1px; block-size: 1px; background: var(--red); transform: scaleX(0); transform-origin: right; transition: transform calc(500ms * var(--q-tempo)) var(--q-ease-out); }
 [dir="ltr"] .cat__row::after { transform-origin: left; }
 .cat h3 { margin: 0; font: 400 var(--t-h3)/1.4 var(--q-font-display); color: var(--red); white-space: nowrap; }
 [lang="en"] .cat h3 { font-family: var(--q-font-display-en); font-size: 1.25rem; font-weight: 400; letter-spacing: .04em; }

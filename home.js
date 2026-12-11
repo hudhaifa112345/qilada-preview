@@ -157,7 +157,7 @@ window.qiladaPage = (Q) => {
     [[pTitle, c ? c.ar : TITLE.ar, c ? c.en : TITLE.en], [pSub, c ? c.lAr : SUB.ar, c ? c.lEn : SUB.en]].forEach(([n, ar, en]) => {
       n.dataset.ar = ar; n.dataset.en = en; n.textContent = Q.T(ar, en); });
     if (animate && !reduce.matches) (list.length ? list : [empty]).forEach((n, i) => n.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }],
-      { duration: 650, delay: 60 * i, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "backwards" }));
+      { duration: 460, delay: 40 * i, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "backwards" }));
   }
   showCat("all", false);
   filt.addEventListener("click", (e) => { const b = e.target.closest("[data-filter]"); if (b) showCat(b.dataset.filter); });
