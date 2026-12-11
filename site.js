@@ -111,7 +111,7 @@
   /* ---------- drawers on <dialog>: the browser traps and returns focus ---------- */
   function openDrawer(id) {
     const d = document.getElementById(id); if (!d || d.open) return;
-    d.showModal(); window.qiladaLenis?.stop();
+    d.showModal(); d.scrollLeft = d.scrollTop = 0; window.qiladaLenis?.stop();
     d.dispatchEvent(new Event("qilada:open"));
     requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add("is-open")));
   }
@@ -205,12 +205,35 @@
   }
   const busy = (btn, ms) => { btn.setAttribute("aria-busy", "true"); return new Promise((r) => setTimeout(() => { btn.removeAttribute("aria-busy"); r(); }, ms * tempo())); };
   const bump = (c) => { c.classList.remove("is-bump"); void c.offsetWidth; c.classList.add("is-bump"); };
+  /* add to bag: the bag does not open. The customer's gift box lifts off the button and flies in an arc to the bag icon,
+     shrinking as it goes, and disappears into it; then the bag gives a small bump and its count goes up.
+     Inside a drawer (wishlist) the icon is under the drawer, so there the bag just bumps. Reduced motion: no flight. */
+  function flyToBag(from) {
+    const to = $("#bagBtn");
+    if (reduce.matches || !to || from.closest("dialog")) return Promise.resolve();
+    const a = from.getBoundingClientRect(), z = to.getBoundingClientRect();
+    if (!z.width) return Promise.resolve();
+    const S = 56, x0 = a.left + a.width / 2 - S / 2, y0 = a.top + a.height / 2 - S / 2, x1 = z.left + z.width / 2 - S / 2, y1 = z.top + z.height / 2 - S / 2;
+    const box = el("div", { class: "q-fly", "aria-hidden": "true" }, [el("img", { src: "img/home/box-sm.webp", alt: "", width: "700", height: "875" })]);
+    document.body.append(box);
+    // a quadratic arc: it rises first, then swings across into the icon (the icon sits at the top, so the arc never leaves the screen)
+    const cx = x0 + (x1 - x0) * .2, cy = Math.max(8, y1 + (y0 - y1) * .12);
+    const frames = Array.from({ length: 21 }, (_, i) => {
+      const t = i / 20, u = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;   // ease-in-out along the path
+      const x = (1 - u) ** 2 * x0 + 2 * (1 - u) * u * cx + u * u * x1, y = (1 - u) ** 2 * y0 + 2 * (1 - u) * u * cy + u * u * y1;
+      const sc = t < .12 ? 1 + t * 1.2 : 1.14 - (t - .12) / .88 * .86;   // a small lift, then it shrinks into the icon
+      return { transform: `translate(${x}px, ${y}px) scale(${sc.toFixed(3)}) rotate(${(Math.sin(t * Math.PI) * -10).toFixed(2)}deg)`, opacity: t > .9 ? (1 - t) * 10 : 1 };
+    });
+    const land = () => { box.remove(); to.animate([{ transform: "scale(1)" }, { transform: "scale(1.18)" }, { transform: "scale(1)" }], { duration: 380 * tempo(), easing: "cubic-bezier(0.16, 1, 0.3, 1)" }); };
+    return box.animate(frames, { duration: 820 * tempo(), easing: "linear" }).finished.then(land, land);
+  }
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-add]"); if (!b || b.getAttribute("aria-busy") === "true") return;
-    e.preventDefault(); await busy(b, 650);
-    const k = b.dataset.add; setQty(k, (cart.get(k) || 0) + 1); bump(count);
+    e.preventDefault(); await busy(b, 220);
+    const k = b.dataset.add;
+    await flyToBag(b);
+    setQty(k, (cart.get(k) || 0) + 1); bump(count);
     say(T(`انضافت للسلة: ${byK(k).ar}`, `Added to your bag: ${byK(k).en}`));
-    if (!b.closest("dialog") && !b.hasAttribute("data-stay")) openDrawer("bag");
   });
 
   /* ---------- wishlist ---------- */

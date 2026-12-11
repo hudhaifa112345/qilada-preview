@@ -226,7 +226,9 @@ body { caret-color: var(--q-accent); }
 .q-drawer__foot .q-lang button { inline-size: 2.4rem; }
 
 /* ---------- drawers (menu, bag) on <dialog> ---------- */
-.q-drawer { position: fixed; inset: 0; inline-size: 100%; block-size: 100%; max-inline-size: none; max-block-size: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--q-text); overflow: hidden; }
+.q-drawer { position: fixed; inset: 0; inline-size: 100%; block-size: 100%; max-inline-size: none; max-block-size: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--q-text); overflow: hidden; overflow: clip; }
+/* clip, not hidden: showModal focuses a button inside the panel while it is still off-screen, and an overflow:hidden box can still be scrolled
+   to show it, so the whole drawer jumped sideways and then fought its own slide-in for a second or two */
 .q-drawer::backdrop { background: transparent; }
 .q-drawer__scrim { position: absolute; inset: 0; background: color-mix(in srgb, var(--q-ink) 45%, transparent); opacity: 0;
   transition: opacity calc(400ms * var(--q-tempo)) ease; }
@@ -409,3 +411,8 @@ body { caret-color: var(--q-accent); }
   transition: opacity var(--q-dur-hover) ease; }
 .q-engrave__name.is-sample { opacity: .45; }
 .q-engrave figcaption { color: var(--q-text-muted); font: var(--q-text-small)/1.5 var(--q-font-body); }
+
+/* add to bag: the gift box that flies from the button into the bag icon (site.js flyToBag) */
+.q-fly { position: fixed; left: 0; top: 0; z-index: 90; inline-size: 56px; block-size: 56px; border-radius: 50%; overflow: hidden; pointer-events: none;
+  background: #F6E7CA; box-shadow: 0 0 0 2px #F6E7CA, 0 10px 24px -8px rgba(40, 0, 2, .55); will-change: transform, opacity; }
+.q-fly img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 22%; transform: scale(1.35); }
