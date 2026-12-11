@@ -173,7 +173,7 @@ html.q-motion .hero.is-woven .hero__weave { animation: q-weave calc(1400ms * var
 .values b { font: 400 1.125rem/1.4 var(--q-font-display); color: var(--red); }
 [lang="en"] .values b { font-family: var(--q-font-display-en); }
 .values span { font-size: .9375rem; color: var(--q-ink-soft); text-align: end; }
-.story__actions { margin-block-start: .75rem; }
+.story__actions { margin-block-start: .75rem; display: flex; flex-wrap: wrap; gap: .75rem; }
 
 /* ================= wider screens ================= */
 @media (min-width: 700px) {

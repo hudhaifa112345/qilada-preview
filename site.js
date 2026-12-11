@@ -144,8 +144,12 @@
   function stepper(k, q) {
     const out = el("output", { "aria-live": "polite" }, [el("span", {}, [String(q)])]);
     const b = (d, icon, ar, en) => { const x = el("button", { class: "q-icon-btn", type: "button", "aria-label": T(ar, en) }, [ico(icon, "q-ico q-ico--s")]);
-      x.addEventListener("click", () => setQty(k, (cart.get(k) || 0) + d, d)); return x; };
-    return el("div", { class: "q-stepper", role: "group", "aria-label": T("العدد", "Quantity") }, [b(-1, "i-minus", "أنقص", "Decrease"), out, b(1, "i-plus", "زيد", "Increase")]);
+      x.addEventListener("click", () => setQty(k, Math.max(1, (cart.get(k) || 0) + d), d)); return x; };
+    // the stepper never takes a piece out: at one piece − is faded and shut; only «شيلها» removes it
+    const minus = b(-1, "i-minus", "أنقص", "Decrease"), plus = b(1, "i-plus", "زيد", "Increase");
+    if (q <= 1) { minus.disabled = true; minus.title = T("أقل شي قطعة وحدة. حتى تشيلها اضغط «شيلها»", "One piece is the least. To take it out, press Remove"); }
+    if (q >= 9) plus.disabled = true;
+    return el("div", { class: "q-stepper", role: "group", "aria-label": T("العدد", "Quantity") }, [minus, out, plus]);
   }
   function lineItem(k, q) {
     const p = byK(k);

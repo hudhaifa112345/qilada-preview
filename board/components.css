@@ -143,6 +143,8 @@ body { caret-color: var(--q-accent); }
 .q-stepper .q-icon-btn { block-size: auto; inline-size: 2.75rem; }
 .q-stepper output { min-inline-size: 2.5rem; display: grid; place-items: center; font: 1rem/1 var(--q-font-display-en); font-variant-numeric: tabular-nums; overflow: clip; }
 .q-stepper output span { display: block; }
+/* at one piece the − is shut: faded, a "not allowed" pointer, no hover; only «شيلها» takes the piece out */
+.q-stepper .q-icon-btn:disabled { opacity: .28; cursor: not-allowed; background: none; }
 
 /* ---------- price ---------- */
 .q-price { font-family: var(--q-font-ui); font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }

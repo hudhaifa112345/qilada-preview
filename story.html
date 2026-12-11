@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-season="winter">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قصتنا — قلادة</title>
+<link rel="stylesheet" href="site.71ea3db9.css">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="قصة قلادة: من غرفة صغيرة ودفتر رسومات ببغداد، إلى قطع فضة 925 توصل لكل محافظات العراق. قصة تبدي باسم شخص تحبه.">
+<meta name="theme-color" content="#5E0105">
+<link rel="icon" href="logo/svg/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ohoud-mob-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ohoud-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/najwa-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* ============================================================
+   QILADA — motion (phase 3)
+   One small layer for every page: scroll reveals, replay, and a tempo switch for review.
+   Load it in <head> WITHOUT defer, after tokens.css:  <script src="motion.js"><\/script>
+   It marks <html class="q-motion"> at once, so content is only hidden when this script runs.
+
+   Markup:
+     data-reveal="rise"     the element rises 28px and fades in
+     data-reveal="lines"    a heading or statement rises line by line out of a mask
+     data-reveal="curtain"  a picture opens from the bottom like a curtain and settles from a slight zoom
+     data-reveal="draw"     the ◇ divider: the two lines draw out from the diamond
+     data-reveal="stagger"  the children arrive one after another (lists, product grids)
+     data-reveal="fade"     opacity only
+     data-reveal-delay="150"  extra delay in ms (choreography inside a section: heading → text → picture)
+
+   API:  QiladaMotion.replay(el)   QiladaMotion.replayAll(scope)   QiladaMotion.setTempo(4)   QiladaMotion.reveal(el)
+   Only transform, opacity, clip-path and filter move. Reduced motion: fades only, no travel.
+   ============================================================ */
+(() => {
+  const root = document.documentElement;
+  root.classList.add("q-motion");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const E = { expo: "cubic-bezier(0.16, 1, 0.3, 1)", out: "cubic-bezier(0.23, 1, 0.32, 1)", inout: "cubic-bezier(0.77, 0, 0.175, 1)" };
+  const D = { reveal: 800, line: 900, open: 1100, item: 70, lineStep: 100 };
+  let tempo = 1;
+  const t = (ms) => ms * tempo;
+  const rise = () => (reduce.matches ? 0 : 28);
+
+  const run = new WeakMap();   // el -> its animations, so replay can cancel them
+  const keep = (el, a) => { (run.get(el) || run.set(el, []).get(el)).push(a); return a; };
+  const go = (el, node, frames, opts) => keep(el, node.animate(frames, { fill: "backwards", ...opts }));
+
+  /* split a heading into lines (by words, so Arabic shaping is never broken), animate, then put the text back */
+  function splitLines(el) {
+    if (el.dataset.qOriginal == null) el.dataset.qOriginal = el.innerHTML;
+    // text only, built with DOM nodes (never innerHTML from text): a heading from the CMS can carry no markup in here
+    const words = el.textContent.trim().split(/\s+/);
+    const span = (cls, text) => { const s = document.createElement("span"); s.className = cls; if (text != null) s.textContent = text; return s; };
+    el.replaceChildren(...words.flatMap((w, i) => (i ? [" ", span("q-w", w)] : [span("q-w", w)])));
+    const lines = [];
+    let top = null;
+    el.querySelectorAll(".q-w").forEach((w) => {
+      if (top === null || Math.abs(w.offsetTop - top) > 4) { lines.push([]); top = w.offsetTop; }
+      lines[lines.length - 1].push(w.textContent);
+    });
+    const inner = lines.map((l) => span("q-line-in", l.join(" ")));
+    el.replaceChildren(...inner.flatMap((n, i) => { const o = span("q-line"); o.append(n); return i ? [" ", o] : [o]; }));
+    return inner;
+  }
+  function restore(el) { if (el.dataset.qOriginal != null) { el.innerHTML = el.dataset.qOriginal; delete el.dataset.qOriginal; } }
+
+  const recipes = {
+    rise(el, d) {
+      go(el, el, [{ opacity: 0, transform: `translateY(${rise()}px)` }, { opacity: 1, transform: "none" }], { duration: t(D.reveal), delay: t(d), easing: E.expo });
+    },
+    fade(el, d) {
+      go(el, el, [{ opacity: 0 }, { opacity: 1 }], { duration: t(D.reveal * 0.8), delay: t(d), easing: E.out });
+    },
+    lines(el, d) {
+      if (reduce.matches) return recipes.fade(el, d);
+      const parts = splitLines(el);
+      const anims = parts.map((p, i) => go(el, p, [{ transform: "translateY(110%)", opacity: 0 }, { transform: "none", opacity: 1, offset: 1 }],
+        { duration: t(D.line), delay: t(d + i * D.lineStep), easing: E.expo }));
+      Promise.all(anims.map((a) => a.finished)).then(() => restore(el), () => {});
+    },
+    curtain(el, d) {
+      if (reduce.matches) return recipes.fade(el, d);
+      const img = el.querySelector("img, video");
+      // the curtain never opens on an empty frame: it waits for the picture (at most 1.2 s), and stays closed meanwhile
+      const open = () => {
+        go(el, el, [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)" }], { duration: t(D.open), delay: t(d), easing: E.inout });
+        if (img) go(el, img, [{ transform: "scale(1.12)" }, { transform: "scale(1)" }], { duration: t(D.open + 400), delay: t(d), easing: E.expo });
+      };
+      if (!img || img.tagName !== "IMG" || img.complete) return open();
+      el.style.clipPath = "inset(0 0 100% 0)"; el.style.opacity = "1";
+      const go2 = () => { if (go2.done) return; go2.done = true; el.style.clipPath = ""; el.style.opacity = ""; open(); };
+      img.loading = "eager";
+      (img.decode ? img.decode() : Promise.reject()).then(go2, () => img.addEventListener("load", go2, { once: true }));
+      setTimeout(go2, 1200);
+    },
+    draw(el, d) {
+      if (reduce.matches) return recipes.fade(el, d);
+      const s = getComputedStyle(el).direction === "rtl" ? -1 : 1;
+      const dia = el.querySelector("span");
+      if (dia) go(el, dia, [{ transform: "rotate(-135deg) scale(.4)", opacity: 0 }, { transform: "rotate(45deg) scale(1)", opacity: 1 }], { duration: t(D.reveal), delay: t(d), easing: E.expo });
+      ["::before", "::after"].forEach((pe, i) => {
+        try {
+          // each line grows outward from the diamond
+          const origin = (i === 0) === (s === 1) ? "right" : "left";
+          keep(el, el.animate([{ transform: "scaleX(0)", transformOrigin: origin }, { transform: "scaleX(1)", transformOrigin: origin }],
+            { duration: t(D.reveal), delay: t(d + 250), easing: E.expo, fill: "backwards", pseudoElement: pe }));
+        } catch (e) {}
+      });
+    },
+    stagger(el, d) {
+      [...el.children].forEach((c, i) => go(el, c, [{ opacity: 0, transform: `translateY(${rise()}px)` }, { opacity: 1, transform: "none" }],
+        { duration: t(D.reveal), delay: t(d + i * D.item), easing: E.expo }));
+    },
+  };
+
+  function reveal(el) {
+    const kind = el.dataset.reveal || "rise";
+    const d = +(el.dataset.revealDelay || 0);
+    el.classList.add("q-in");
+    (recipes[kind] || recipes.rise)(el, d);
+  }
+  function cancel(el) { (run.get(el) || []).forEach((a) => a.cancel()); run.set(el, []); restore(el); }
+  function replay(el) { cancel(el); el.classList.remove("q-in"); void el.offsetWidth; reveal(el); }
+  function replayAll(scope = document) { scope.querySelectorAll("[data-reveal]").forEach(replay); }
+
+  function setTempo(n) {
+    tempo = n;
+    root.style.setProperty("--q-tempo", n);
+    document.getAnimations().forEach((a) => { a.playbackRate = 1 / n; });
+    document.dispatchEvent(new CustomEvent("qilada:tempo", { detail: { tempo: n } }));
+  }
+
+  // an element starts as soon as it shows at the bottom edge: nothing waits half-hidden for an extra scroll
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); reveal(e.target); } }),
+    { rootMargin: "0px 0px 0px 0px", threshold: 0 });
+  function watch(scope = document) {
+    scope.querySelectorAll("[data-reveal]:not(.q-in)").forEach((n) => {
+      if (n.hasAttribute("data-hero")) reveal(n);   // the first screen is played whole at once, wherever its parts fall
+      else io.observe(n);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => watch()); else watch();
+
+  window.QiladaMotion = { reveal, replay, replayAll, setTempo, watch, get tempo() { return tempo; } };
+})();
+</script>
+</head>
+<body id="top" data-title-en="Our story — Qilada">
+<!--ICONS-->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8.5h13l-1 12h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.5s-7.5-4.4-7.5-9.8A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.3c0 5.4-7.5 9.8-7.5 9.8z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M20 12H4.5M10 6.5L4.5 12l5.5 5.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.3v.2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20 11.6a8 8 0 0 1-11.7 7.1L4 20l1.3-4.2A8 8 0 1 1 20 11.6z"/><path d="M9.2 8.6c.3 2.7 2.5 4.9 5.2 5.2l.9-1.2-1.6-.9-.8.7a3.6 3.6 0 0 1-2.3-2.3l.7-.8-.9-1.6z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4v.1"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h11v10H3zM14 9.5h3.8l3.2 3.4v3.6h-7"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17.2" cy="17.5" r="1.7"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4.5 11h15v9h-15zM3.5 7.5h17V11h-17zM12 7.5V20"/><path d="M12 7.5C11 4.6 7 4.2 7 6.3c0 1.2 2.5 1.2 5 1.2zm0 0c1-2.9 5-3.3 5-1.2 0 1.2-2.5 1.2-5 1.2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12.5"/><path d="M3 10h18M6.5 15h4"/></symbol>
+  <symbol id="i-diamond" viewBox="0 0 24 24"><path d="M12 3.5l8.5 8.5-8.5 8.5L3.5 12z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.1-5"/><path d="M6.5 3.5v3.8h3.8"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 4.5v15M4 16.5l3 3 3-3M17 19.5v-15M14 7.5l3-3 3 3"/></symbol>
+</svg>
+<!--/ICONS-->
+<a class="skip" href="#main" data-en="Skip to the page">تخطَّ إلى الصفحة</a>
+
+<!-- ================= HEADER (phase 3), see-through over the wine opening ================= -->
+<div class="top" data-season-ceiling>
+  <header class="q-header is-on-dark" id="hdr">
+    <div class="q-header__start">
+      <button class="q-icon-btn q-menu-btn" type="button" aria-label="القائمة" data-en-label="Menu" data-open="menu"><svg class="q-ico"><use href="#i-menu"/></svg></button>
+      <nav aria-label="الأقسام" data-en-label="Sections">
+        <a href="./#collections" data-en="Collections">المجموعات</a><a href="./#box" data-en="The box">العلبة</a><a href="collection.html" data-en="Pieces">القطع</a><a href="story.html" aria-current="page" data-en="Our story">قصتنا</a>
+      </nav>
+    </div>
+    <a class="q-header__logo" href="./" aria-label="قلادة، الرئيسية" data-en-label="Qilada, home">
+      <img class="logo-light" src="logo/svg/qilada-lockup-horizontal-notag-cream.svg" alt="" width="160" height="40">
+      <img class="logo-dark" src="logo/svg/qilada-lockup-horizontal-notag-red.svg" alt="" width="160" height="40">
+    </a>
+    <div class="q-header__end">
+      <div class="q-lang-slot" id="langTop"><div class="q-lang" role="group" aria-label="اللغة" data-en-label="Language">
+        <button type="button" lang="ar" aria-pressed="true" data-lang="ar">ع</button><button type="button" lang="en" aria-pressed="false" data-lang="en">EN</button><i aria-hidden="true"></i>
+      </div></div>
+      <button class="q-icon-btn" type="button" aria-label="المفضلة" data-en-label="Wishlist" data-open="wishD" id="wishBtn"><svg class="q-ico"><use href="#i-heart"/></svg><span class="q-count" id="wishCount"></span></button>
+      <button class="q-icon-btn" type="button" aria-label="السلة" data-en-label="Bag" data-open="bag" id="bagBtn"><svg class="q-ico"><use href="#i-bag"/></svg><span class="q-count" id="bagCount"></span></button>
+    </div>
+  </header>
+</div>
+
+<main id="main" class="story-page">
+  <!-- the thread down the page: one bead per chapter (desktop), a silver line under the header (phone) -->
+  <nav class="srail" id="srail" aria-label="فصول القصة" data-en-label="The story's chapters">
+    <span class="srail__line" aria-hidden="true"><i id="srailFill"></i></span>
+    <ol>
+      <li><a href="#s-open"><b aria-hidden="true"></b><span data-en="A name">اسم</span></a></li>
+      <li><a href="#s-room"><b aria-hidden="true"></b><span data-en="The room">الغرفة</span></a></li>
+      <li><a href="#s-first"><b aria-hidden="true"></b><span data-en="The first piece">أول قطعة</span></a></li>
+      <li><a href="#s-iraq"><b aria-hidden="true"></b><span data-en="All of Iraq">كل العراق</span></a></li>
+      <li><a href="#s-swans"><b aria-hidden="true"></b><span data-en="The swan">البجعة</span></a></li>
+      <li><a href="#s-yours"><b aria-hidden="true"></b><span data-en="Your chapter">فصلك</span></a></li>
+    </ol>
+  </nav>
+
+  <!-- ================= 0. A NAME: the visitor brings someone into the story (deep wine, the rug faint behind) ================= -->
+  <section class="sopen" id="s-open" aria-labelledby="t-open" data-season-host>
+    <div class="chero__rug" aria-hidden="true"></div>
+    <div class="sopen__in" data-hero>
+      <p class="skick" data-reveal="fade" data-hero data-en="Our story">قصتنا</p>
+      <h1 class="sopen__t" id="t-open" data-reveal="lines" data-hero data-en="Every Qilada begins with a name.">كل قلادة تبدي باسم.</h1>
+      <p class="sopen__p" data-reveal="rise" data-hero data-reveal-delay="200" data-en="Before we tell you our story, write the name of the first person who comes to mind. They will walk with us to the end.">قبل ما نحچيلك قصتنا، اكتب اسم أول شخص يجي على بالك هسه. راح يمشي ويانا للآخر.</p>
+      <form class="sname" id="sname" data-reveal="rise" data-hero data-reveal-delay="320" novalidate>
+        <label class="q-sr" for="sname-in" data-en="A name">الاسم</label>
+        <div class="sname__field">
+          <input id="sname-in" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="اسم شخص تحبه" data-en-placeholder="Someone you love">
+          <button class="q-btn q-btn--on-band" type="submit"><span data-en="Begin">ابدي القصة</span><svg class="q-ico q-ico--s q-ico--dir" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="sname__quick" id="snameQuick" role="group" aria-label="أسماء جاهزة" data-en-label="Ready names"></div>
+        <p class="sname__note"><button class="sname__skip" type="button" id="snameSkip" data-en="Go on without a name">كمّل بلا اسم</button><span data-en="The name stays on your device only.">الاسم يبقى بجهازك بس.</span></p>
+      </form>
+    </div>
+    <a class="sopen__down" href="#s-room" aria-label="انزل للفصل الأول" data-en-label="Down to chapter one"><span data-en="Scroll">انزل</span><i aria-hidden="true"></i></a>
+  </section>
+
+  <!-- ================= 1. THE ROOM: a dark room, a lamp in the visitor's hand ================= -->
+  <section class="sroom" id="s-room" aria-labelledby="t-room">
+    <header class="schap" data-reveal="rise">
+      <p class="schap__n"><b>01</b><span data-en="A small room">غرفة صغيرة</span></p>
+      <h2 class="schap__t" id="t-room" data-en="It started in a small room">بدت من غرفة صغيرة</h2>
+    </header>
+    <div class="sroom__grid">
+      <div class="sroom__text">
+        <p data-reveal="rise" data-en="For six months Qilada was only a small notebook on Ammar Al-Zubaidi's desk: drawings of pieces, names, and one idea on every page. A piece should become a memory, not just an ornament.">لستة أشهر، قلادة چانت مجرد دفتر صغير على طاولة عمار الزبيدي: رسومات قطع، وأسامي، وفكرة وحدة تتكرر بكل صفحة: القطعة لازم تصير ذكرى، مو بس زينة.</p>
+        <p data-reveal="rise" data-reveal-delay="120" data-en="In the summer of 2025 he began. He designed, photographed and posted, and made every order by hand: he wrapped each box himself and wrote each card in his own hand.">بصيف 2025 توكّل على الله وبدا. يصمم ويصوّر وينشر، ويجهّز كل طلب بإيده: يلف العلبة بنفسه، ويكتب الكارت بخطه.</p>
+        <button class="sroom__lamp q-link" type="button" id="lampBtn" aria-pressed="false"><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-diamond"/></svg><span data-en="Turn the light on">شعّل الضوء</span></button>
+      </div>
+      <div class="sroom__scene" id="room" role="img" aria-label="طاولة عمار: دفتر رسومات، يد تحط قلادة بعلبتها، وكارت مكتوب بخط اليد" data-en-label="Ammar's desk: a sketchbook, a hand placing a necklace in its box, and a handwritten card">
+        <div class="desk">
+          <figure class="desk__photo is-a"><img src="img/story/room-hands.webp" alt="" width="640" height="800" loading="lazy" decoding="async"></figure>
+          <div class="desk__book" aria-hidden="true">
+            <svg class="desk__sketch" viewBox="0 0 300 380">
+              <g class="sk" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path class="sk__swan" d=""/>
+                <circle cx="210" cy="96" r="30"/><circle cx="210" cy="96" r="18"/><path d="M180 46 Q210 30 240 46"/>
+                <path d="M40 300 Q90 250 140 300 Q190 350 240 300"/>
+                <path d="M196 170 l14 14 l14 -14 l-14 -14z"/>
+              </g>
+            </svg>
+            <p class="desk__note desk__note--a" data-en="a memory, not an ornament">ذكرى… مو زينة</p>
+            <p class="desk__note desk__note--b" data-en="her name, on the box?">اسمها على العلبة؟</p>
+          </div>
+          <figure class="desk__photo is-b"><img src="img/story/room-card.webp" alt="" width="640" height="800" loading="lazy" decoding="async"></figure>
+        </div>
+        <div class="sroom__dark" aria-hidden="true"></div>
+        <p class="sroom__hint" id="roomHint" aria-hidden="true"><span data-en="The room is dark. Move the light with your hand.">الغرفة مظلمة. حرّك الضوء بإيدك.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. THE FIRST PIECE: a mother's name; the visitor presses and holds to print their own on the real box ================= -->
+  <section class="sec sec--beige sfirst" id="s-first" aria-labelledby="t-first">
+    <header class="schap" data-reveal="rise">
+      <p class="schap__n"><b>02</b><span data-en="The first piece">أول قطعة</span></p>
+      <h2 class="schap__t" id="t-first" data-en="The first piece carried a mother's name">أول قطعة چانت باسم أم</h2>
+    </header>
+    <div class="sfirst__grid">
+      <div class="sfirst__text">
+        <p data-reveal="rise" data-en="The first piece to leave that room was a necklace with a mother's name on it. Her son gave it to her on Mother's Day. Since then, every piece of ours begins with a name.">أول قطعة طلعت من ذيچ الغرفة چانت قلادة عليها اسم أم. ابنها أهداها إلها بعيد الأم. ومن يومها، كل قطعة عدنا تبدي باسم.</p>
+        <p class="sfirst__try" data-reveal="rise" data-reveal-delay="120"><span id="firstAsk"></span></p>
+        <button class="shold" type="button" id="holdBtn" data-reveal="rise" data-reveal-delay="200">
+          <svg class="shold__ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle class="shold__p" id="holdP" cx="24" cy="24" r="21" pathLength="1"/></svg>
+          <span class="shold__t" id="holdT" data-en="Press and hold">اضغط وطوّل</span>
+        </button>
+        <p class="sfirst__done" id="firstDone" aria-live="polite"></p>
+      </div>
+      <figure class="sfirst__box" data-reveal="curtain">
+        <img src="img/home/box-sm.webp" srcset="img/home/box-sm.webp 700w, img/home/box.webp 1100w" sizes="(min-width: 1000px) 30rem, 90vw" alt="علبة قلادة الكريمية على حرير أحمر" data-en-alt="Qilada's cream box on red silk" width="1100" height="1375" loading="lazy" decoding="async">
+        <div class="boxtry__plane" id="firstPlane" aria-hidden="true"><span class="boxtry__name sfirst__name" id="firstName"></span></div>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="lidThin" x="-5%" y="-5%" width="110%" height="110%"><feMorphology operator="erode" radius="1.1"/></filter></svg>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= 3. ALL OF IRAQ: nineteen governorates on one silver thread, then the thread becomes a necklace (red, pinned while it plays) ================= -->
+  <section class="siraq" id="s-iraq" aria-labelledby="t-iraq">
+    <div class="siraq__pin">
+      <header class="schap schap--on-red">
+        <p class="schap__n"><b>03</b><span data-en="From one room to all of Iraq">من غرفة لكل العراق</span></p>
+        <h2 class="schap__t" id="t-iraq" data-en="The room became a workshop">الغرفة صارت ورشة</h2>
+        <p class="siraq__p" data-en="Little by little the one person became a team: someone to choose the pieces and care for them, someone to tell their stories, and someone to bring them to your door.">شوي شوي، الشخص الواحد صار فريق: واحد يختار القطع ويعتني بيها، وواحد يحچي حكاياتها، وواحد يوصّلها لباب بيتك.</p>
+      </header>
+      <div class="siraq__stage">
+        <svg class="siraq__map" id="iraqMap" viewBox="0 0 1000 1000" role="img" aria-labelledby="iraqCap">
+          <path class="siraq__clasp" id="iraqClasp" d=""/>
+          <path class="siraq__thread" id="iraqThread" d=""/>
+          <g id="iraqBeads"></g>
+          <g class="siraq__pendant" id="iraqPendant"></g>
+        </svg>
+        <div class="siraq__count" aria-hidden="true"><b id="iraqN">0</b><span id="iraqCity"></span></div>
+      </div>
+      <p class="siraq__cap" id="iraqCap"><span id="iraqCapT" data-en="Nineteen governorates, one thread. That is how Iraq became a necklace.">تسعطعش محافظة، وخيط واحد. هيچ صار العراق قلادة.</span></p>
+      <p class="siraq__hint" id="iraqHint" aria-hidden="true"><span data-en="Scroll slowly">انزل على مهلك</span></p>
+    </div>
+  </section>
+
+  <!-- ================= 4. THE SWAN: the visitor brings two swans together until they draw a heart (beige) ================= -->
+  <section class="sec sec--beige sswans" id="s-swans" aria-labelledby="t-swans">
+    <header class="schap" data-reveal="rise">
+      <p class="schap__n"><b>04</b><span data-en="A new chapter">فصل جديد</span></p>
+      <h2 class="schap__t" id="t-swans" data-en="The shape changed, the heart stayed">تغيّر الشكل، وبقي القلب</h2>
+      <p class="sswans__p" data-en="In our new chapter we chose the swan. A swan chooses its partner and stays true to it for life. And when two swans meet, they draw a heart.">بفصلنا الجديد اخترنا البجعة رمز. البجعة تختار رفيقها وتبقى وفية إله العمر كله. ولمن تتقابل بجعتين، يرسمن قلب.</p>
+    </header>
+    <div class="sswans__stage" id="swanStage">
+      <svg class="sswans__art" id="swanArt" viewBox="-300 -60 1777 1120" aria-hidden="true">
+        <g class="sswans__glow"><path id="heartGlow" d=""/></g>
+        <g class="sswans__swan is-l" id="swanL"></g>
+        <g class="sswans__swan is-r" id="swanR"></g>
+      </svg>
+      <p class="sswans__met" id="swanMet" aria-live="polite"></p>
+    </div>
+    <div class="sswans__ctl">
+      <label for="swanRange" class="sswans__lab" data-en="Bring the two swans together">قرّب البجعتين لبعض</label>
+      <input type="range" id="swanRange" min="0" max="100" value="0" dir="ltr">
+    </div>
+  </section>
+
+  <!-- ================= 5. WHAT WE PROMISE (red) ================= -->
+  <section class="sec sec--red spromise" aria-labelledby="t-promise">
+    <header class="sec__head">
+      <h2 class="sec__t" id="t-promise" data-reveal="lines" data-en="What we promise you">شنو نوعدك</h2>
+    </header>
+    <ol class="spromise__list" data-reveal="stagger">
+      <li><b data-en="Feeling">العاطفة</b><p data-en="Pieces that say love and thanks honestly, so every gift becomes a memory.">قطع تعبّر بصدق عن الحب والتقدير، فتصير كل هدية ذكرى.</p></li>
+      <li><b data-en="Elegance">الأناقة</b><p data-en="Modern, refined designs, Iraqi at heart.">تصاميم معاصرة وراقية، وعراقية بالروح.</p></li>
+      <li><b data-en="Craft">البراعة</b><p data-en="Fine 925 silver work and careful wrapping, a whole gift from start to finish.">صياغة فضة 925 دقيقة وتغليف فاخر، هدية كاملة من أولها لآخرها.</p></li>
+    </ol>
+  </section>
+
+  <!-- ================= 6. YOUR CHAPTER: our story ends, theirs begins (deep wine) ================= -->
+  <section class="syours" id="s-yours" aria-labelledby="t-yours">
+    <div class="syours__grid">
+      <figure class="syours__photo" data-reveal="curtain"><img src="img/story/yours.webp" alt="علبة قلادة مكتوب عليها غزالتي وقلادة الغزال" data-en-alt="A Qilada box printed with a name, and the deer necklace" width="900" height="1125" loading="lazy" decoding="async"></figure>
+      <div class="syours__text">
+        <p class="schap__n schap__n--on-red"><b>05</b><span data-en="Your chapter">فصلك</span></p>
+        <h2 class="syours__t" id="t-yours" data-reveal="lines"></h2>
+        <div class="scard" data-reveal="rise" data-reveal-delay="150">
+          <p class="scard__to" id="cardTo"></p>
+          <p class="scard__body" data-en="Every piece of ours is made to stay with you for years, and to bring back the ones you love each time you wear it.">كل قطعة عدنا تنسوى حتى تبقى وياك سنين، وكل ما تلبسها تذكّرك باللي تحبهم.</p>
+          <p class="scard__from" data-en="Ammar Al-Zubaidi, founder of Qilada">عمار الزبيدي، مؤسس قلادة</p>
+        </div>
+        <div class="syours__actions" data-reveal="rise" data-reveal-delay="250">
+          <a class="q-btn q-btn--on-band" href="collection.html" id="yoursGo"><span id="yoursGoT"></span><svg class="q-ico q-ico--s q-ico--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="q-btn q-btn--ghost syours__wa" href="https://wa.me/9647749900735" target="_blank" rel="noopener noreferrer"><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-en="Talk to us">احچي ويانا</span></a>
+        </div>
+        <button class="sname__skip syours__again" type="button" id="nameAgain" data-en="Write another name">اكتب اسم ثاني</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER (base.css .ft) ================= -->
+<footer class="q-footer ft">
+  <div class="ft__top">
+    <div class="ft__brand">
+      <p class="ft__promise" data-en="Love, memories, details.">حبّ، ذكريات، تفاصيل.</p>
+      <div class="ft__reach">
+        <a class="q-btn q-btn--on-band" href="https://wa.me/9647749900735" target="_blank" rel="noopener noreferrer"><svg class="q-ico q-ico--s"><use href="#i-whatsapp"/></svg><span data-en="Chat on WhatsApp">تواصل بالواتساب</span></a>
+        <a class="ft__ig" href="https://www.instagram.com/qilada.iq" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام قلادة" data-en-label="Qilada on Instagram"><svg class="q-ico"><use href="#i-instagram"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="q-footer__legal"><span data-en="© 2026 Qilada · Baghdad">© 2026 قلادة · بغداد</span><span data-en="Crafted in 925 silver · Delivered across Iraq">صياغة فضة 925 · توصيل لكل العراق</span></div>
+</footer>
+
+<!-- ================= DRAWERS (phase 3 components) ================= -->
+<dialog class="q-drawer q-drawer--start" id="menu" data-lenis-prevent aria-labelledby="menu-t">
+  <div class="q-drawer__scrim" data-close></div>
+  <div class="q-drawer__panel">
+    <div class="q-drawer__head"><h2 id="menu-t" data-en="Menu">القائمة</h2><button class="q-icon-btn" type="button" aria-label="سد" data-en-label="Close" data-close><svg class="q-ico"><use href="#i-close"/></svg></button></div>
+    <div class="q-drawer__body"><button class="q-menu-search" type="button" data-menu-go="search"><svg class="q-ico"><use href="#i-search"/></svg><span data-en="Search for a piece or a metal">ابحث عن قطعة أو خامة</span><kbd>/</kbd></button><ul class="q-menu-list">
+      <li style="--i:0"><a href="collection.html?c=necklaces"><span data-en="Necklaces">قلادات</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:1"><a href="collection.html?c=rings"><span data-en="Rings">خواتم</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:2"><a href="collection.html?c=earrings"><span data-en="Earrings">أقراط</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:3"><a href="collection.html?c=bracelets"><span data-en="Bracelets">أساور</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:4"><a href="./#box"><span data-en="Their name on the box">اسم من تحب على العلبة</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:5"><a href="story.html"><span data-en="Our story">قصتنا</span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></a></li>
+      <li style="--i:6"><button type="button" data-menu-go="wishD"><span data-en="Wishlist">المفضلة</span><span class="q-menu-n" id="wishMenuN"></span><svg class="q-ico q-ico--s q-ico--dir"><use href="#i-chevron"/></svg></button></li>
+    </ul></div>
+    <div class="q-drawer__foot"><div class="q-lang-slot" id="langMenu"></div>
+      <button class="q-link snow-toggle" type="button" data-season-toggle data-on-text="أطفئ الثلج" data-off-text="شغّل الثلج"><svg class="q-ico q-ico--s"><use href="#i-diamond"/></svg><span data-season-label>أطفئ الثلج</span></button>
+      <a class="q-link" href="https://wa.me/9647749900735" target="_blank" rel="noopener noreferrer"><svg class="q-ico q-ico--s"><use href="#i-whatsapp"/></svg><span data-en="WhatsApp 0774 990 0735">واتساب 0774 990 0735</span></a></div>
+  </div>
+</dialog>
+<dialog class="q-drawer q-drawer--end" id="bag" data-lenis-prevent aria-labelledby="bag-t">
+  <div class="q-drawer__scrim" data-close></div>
+  <div class="q-drawer__panel">
+    <div class="q-drawer__head"><h2 id="bag-t"><span data-en="Your bag">سلتك</span> <span class="q-price" id="bagN"></span></h2><button class="q-icon-btn" type="button" aria-label="سد" data-en-label="Close" data-close><svg class="q-ico"><use href="#i-close"/></svg></button></div>
+    <div class="q-drawer__body" id="bagBody"></div>
+    <div class="q-drawer__foot" id="bagFoot"></div>
+  </div>
+</dialog>
+<dialog class="q-drawer q-drawer--end" id="wishD" data-lenis-prevent aria-labelledby="wish-t">
+  <div class="q-drawer__scrim" data-close></div>
+  <div class="q-drawer__panel">
+    <div class="q-drawer__head"><h2 id="wish-t"><span data-en="Wishlist">المفضلة</span> <span class="q-price" id="wishN"></span></h2><button class="q-icon-btn" type="button" aria-label="سد" data-en-label="Close" data-close><svg class="q-ico"><use href="#i-close"/></svg></button></div>
+    <div class="q-drawer__body" id="wishBody"></div>
+  </div>
+</dialog>
+<dialog class="q-drawer q-search" id="search" data-lenis-prevent aria-label="البحث" data-en-label="Search">
+  <div class="q-drawer__scrim" data-close></div>
+  <div class="q-drawer__panel">
+    <div class="q-search__bar">
+      <div class="q-search__field"><svg class="q-ico q-ico--s"><use href="#i-search"/></svg>
+        <input type="search" id="q" autocomplete="off" enterkeyhint="search" aria-label="ابحث عن قطعة" data-en-label="Search for a piece" placeholder="ابحث عن قطعة أو خامة" data-en-placeholder="Search a piece or a metal" aria-controls="qResults"></div>
+      <button class="q-icon-btn" type="button" aria-label="سد" data-en-label="Close" data-close><svg class="q-ico"><use href="#i-close"/></svg></button></div>
+    <div class="q-search__body">
+      <p class="q-search__hint"><span data-en="Try:">جرّب:</span><button type="button" data-q="قلادة" data-en="Necklace">قلادة</button><button type="button" data-q="خاتم" data-en="Ring">خاتم</button><button type="button" data-q="لؤلؤ" data-en="Pearl">لؤلؤ</button><button type="button" data-q="فضة" data-en="Silver">فضة</button><button type="button" data-q="غزال" data-en="Deer">غزال</button></p>
+      <p class="q-search__count" id="qCount" aria-live="polite"></p>
+      <div class="q-search__results" id="qResults"></div>
+    </div>
+  </div>
+</dialog>
+<div class="q-toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="story.js?v=4b4afb03"></script>
+<script src="site.js?v=22583746"></script>
+</body>
+</html>
