@@ -412,7 +412,12 @@ body { caret-color: var(--q-accent); }
 .q-engrave__name.is-sample { opacity: .45; }
 .q-engrave figcaption { color: var(--q-text-muted); font: var(--q-text-small)/1.5 var(--q-font-body); }
 
-/* add to bag: the gift box that flies from the button into the bag icon (site.js flyToBag) */
-.q-fly { position: fixed; left: 0; top: 0; z-index: 90; inline-size: 56px; block-size: 56px; border-radius: 50%; overflow: hidden; pointer-events: none;
-  background: #F6E7CA; box-shadow: 0 0 0 2px #F6E7CA, 0 10px 24px -8px rgba(40, 0, 2, .55); will-change: transform, opacity; }
-.q-fly img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 22%; transform: scale(1.35); }
+/* add to bag: the piece flies from the button into the bag icon (site.js flyToBag).
+   A small cream tile, the packshot melted into its warm ground, a gold hairline set in from the edge like a mat, a soft long shadow. */
+.q-fly { position: fixed; left: 0; top: 0; z-index: 1000;   /* over the header, where the bag icon is */ inline-size: 72px; block-size: 72px; pointer-events: none; will-change: transform, opacity;
+  background: radial-gradient(ellipse 75% 65% at 50% 46%, #FFF9EF 0%, #F8EEDD 60%, #F1E3CB 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 14px 28px -12px rgba(60, 10, 4, .55), 0 2px 6px rgba(60, 10, 4, .18); }
+.q-fly::after { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(180, 138, 69, .6); pointer-events: none; }
+.q-fly img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: contain; padding: 10px; mix-blend-mode: multiply; }
+/* the ring that opens around the bag icon as the piece lands */
+.q-fly-ring { position: fixed; z-index: 1000; border-radius: 50%; border: 1px solid #E9CF9F; pointer-events: none; }

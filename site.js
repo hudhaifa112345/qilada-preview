@@ -205,33 +205,45 @@
   }
   const busy = (btn, ms) => { btn.setAttribute("aria-busy", "true"); return new Promise((r) => setTimeout(() => { btn.removeAttribute("aria-busy"); r(); }, ms * tempo())); };
   const bump = (c) => { c.classList.remove("is-bump"); void c.offsetWidth; c.classList.add("is-bump"); };
-  /* add to bag: the bag does not open. The customer's gift box lifts off the button and flies in an arc to the bag icon,
-     shrinking as it goes, and disappears into it; then the bag gives a small bump and its count goes up.
+  /* add to bag: the bag does not open. The piece itself, on a small cream tile with a gold hairline (like a framed packshot),
+     rises out of the button, swings in an arc to the bag icon, shrinks as it goes and sinks into it; a gold ring opens
+     around the icon as it lands, the icon gives one soft bump and the count goes up.
      Inside a drawer (wishlist) the icon is under the drawer, so there the bag just bumps. Reduced motion: no flight. */
-  function flyToBag(from) {
+  function flyToBag(from, k) {
     const to = $("#bagBtn");
     if (reduce.matches || !to || from.closest("dialog")) return Promise.resolve();
     const a = from.getBoundingClientRect(), z = to.getBoundingClientRect();
     if (!z.width) return Promise.resolve();
-    const S = 56, x0 = a.left + a.width / 2 - S / 2, y0 = a.top + a.height / 2 - S / 2, x1 = z.left + z.width / 2 - S / 2, y1 = z.top + z.height / 2 - S / 2;
-    const box = el("div", { class: "q-fly", "aria-hidden": "true" }, [el("img", { src: "img/home/box-sm.webp", alt: "", width: "700", height: "875" })]);
-    document.body.append(box);
+    const S = 72, x0 = a.left + a.width / 2 - S / 2, y0 = a.top + a.height / 2 - S / 2, x1 = z.left + z.width / 2 - S / 2, y1 = z.top + z.height / 2 - S / 2;
+    const tile = el("div", { class: "q-fly", "aria-hidden": "true" }, [el("img", { src: `img/p-${k}.webp`, alt: "", width: "720", height: "900" })]);
+    document.body.append(tile);
     // a quadratic arc: it rises first, then swings across into the icon (the icon sits at the top, so the arc never leaves the screen)
-    const cx = x0 + (x1 - x0) * .2, cy = Math.max(8, y1 + (y0 - y1) * .12);
-    const frames = Array.from({ length: 21 }, (_, i) => {
-      const t = i / 20, u = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;   // ease-in-out along the path
+    const cx = x0 + (x1 - x0) * .15, cy = Math.max(8, y1 + (y0 - y1) * .1);
+    const frames = Array.from({ length: 25 }, (_, i) => {
+      const t = i / 24;
+      const u = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;   // ease-in-out (cubic) along the path
       const x = (1 - u) ** 2 * x0 + 2 * (1 - u) * u * cx + u * u * x1, y = (1 - u) ** 2 * y0 + 2 * (1 - u) * u * cy + u * u * y1;
-      const sc = t < .12 ? 1 + t * 1.2 : 1.14 - (t - .12) / .88 * .86;   // a small lift, then it shrinks into the icon
-      return { transform: `translate(${x}px, ${y}px) scale(${sc.toFixed(3)}) rotate(${(Math.sin(t * Math.PI) * -10).toFixed(2)}deg)`, opacity: t > .9 ? (1 - t) * 10 : 1 };
+      // it opens out of the button (0.4 → 1), holds, then sinks into the icon (→ 0.22)
+      const sc = t < .16 ? .4 + .6 * (1 - Math.pow(1 - t / .16, 3)) : 1 - .78 * Math.pow((t - .16) / .84, 1.6);
+      const tilt = Math.sin(Math.min(1, t / .85) * Math.PI) * -8;
+      return { transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${sc.toFixed(3)}) rotate(${tilt.toFixed(2)}deg)`, opacity: t < .06 ? t / .06 : t > .92 ? (1 - t) / .08 : 1 };
     });
-    const land = () => { box.remove(); to.animate([{ transform: "scale(1)" }, { transform: "scale(1.18)" }, { transform: "scale(1)" }], { duration: 380 * tempo(), easing: "cubic-bezier(0.16, 1, 0.3, 1)" }); };
-    return box.animate(frames, { duration: 820 * tempo(), easing: "linear" }).finished.then(land, land);
+    const land = () => {
+      tile.remove();
+      const r = z.width * 1.1, ring = el("span", { class: "q-fly-ring", "aria-hidden": "true",
+        style: `left:${z.left + z.width / 2 - r / 2}px;top:${z.top + z.height / 2 - r / 2}px;width:${r}px;height:${r}px` });
+      document.body.append(ring);
+      ring.animate([{ transform: "scale(.5)", opacity: .9 }, { transform: "scale(1.6)", opacity: 0 }], { duration: 560 * tempo(), easing: "cubic-bezier(0.16, 1, 0.3, 1)" })
+        .finished.then(() => ring.remove(), () => ring.remove());
+      to.animate([{ transform: "scale(1)" }, { transform: "scale(1.14)" }, { transform: "scale(1)" }], { duration: 420 * tempo(), easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
+    };
+    return tile.animate(frames, { duration: 900 * tempo(), easing: "linear" }).finished.then(land, land);
   }
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-add]"); if (!b || b.getAttribute("aria-busy") === "true") return;
     e.preventDefault(); await busy(b, 220);
     const k = b.dataset.add;
-    await flyToBag(b);
+    await flyToBag(b, k);
     setQty(k, (cart.get(k) || 0) + 1); bump(count);
     say(T(`انضافت للسلة: ${byK(k).ar}`, `Added to your bag: ${byK(k).en}`));
   });
