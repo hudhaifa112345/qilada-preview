@@ -450,8 +450,10 @@ html.q-locked, html.q-locked body { overflow: hidden !important; overscroll-beha
 }
 
 /* ---------- wishlist drawer ---------- */
-.q-wish-item { grid-template-columns: 5.5rem minmax(0, 1fr); }
-.q-wish-media { display: block; overflow: hidden; }
+.q-wish-item { grid-template-columns: 7.25rem minmax(0, 1fr); align-items: stretch; }
+/* the photo stands the full height of its row, facing the name, details, price and button */
+.q-wish-item .q-wish-media { display: block; overflow: hidden; aspect-ratio: auto; block-size: 100%; min-block-size: 9rem; }
+.q-wish-item .q-wish-media .is-pack { padding: 6%; }
 .q-wish-media img { transition: transform calc(700ms * var(--q-tempo)) var(--q-ease-expo); }
 @media (hover: hover) and (pointer: fine) { .q-wish-item:has(a:hover) .q-wish-media img { transform: scale(1.04); } }
 .q-wish-name { color: var(--q-text); text-decoration: none; background: linear-gradient(currentColor, currentColor) no-repeat 100% 100% / 0 1px; transition: background-size calc(420ms * var(--q-tempo)) var(--q-ease-expo); }

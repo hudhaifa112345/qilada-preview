@@ -39,7 +39,7 @@ window.qiladaPage = (Q) => {
   if (p.note) { const n = $("#pNote"); tr(n, p.note[0], p.note[1]); n.hidden = false; }
   $("#pPrice").replaceChildren(el("b", {}, [fmt(p.price)]), tr(el("span"), "د.ع", "IQD"));
   $("#pAdd").dataset.add = p.k;
-  $("#pWish").dataset.k = p.k;
+  $("#pWish").dataset.k = p.k; Q.syncHearts();   // the key arrives after site.js marked the hearts: mark this one too, so a saved piece still shows saved after a refresh
 
   /* ---------- the pictures: the piece alone, then worn ---------- */
   const track = $("#pTrack"), dots = $("#pDots");
