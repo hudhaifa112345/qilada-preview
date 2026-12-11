@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>القطعة — قلادة</title>
-<link rel="stylesheet" href="site.f123720c.css">
+<link rel="stylesheet" href="site.ad9ef084.css">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="قطعة من قلادة: فضة عيار 925، طلاء روديوم، نقش الاسم على العلبة وأغنية QR مشمولة، وتوصيل مجاني لكل محافظات العراق.">
+<meta name="description" content="قطعة من قلادة: فضة عيار 925، نقش الاسم على العلبة وأغنية QR مشمولة، وتوصيل مجاني لكل محافظات العراق.">
 <meta name="theme-color" content="#5E0105">
 <link rel="icon" href="logo/svg/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/ohoud-mob-arabic.woff2" as="font" type="font/woff2" crossorigin>
@@ -204,16 +204,6 @@
 <main id="main">
   <!-- ================= 1. THE PIECE: its pictures, then everything about it (beige) ================= -->
   <section class="pmain" id="piece" aria-labelledby="p-title">
-    <div class="ptop">
-      <a class="q-back" href="collection.html" id="pBack" data-back><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-arrow"/></svg><span data-en="Back">رجوع</span></a>
-      <nav class="crumbs crumbs--ink" aria-label="أنت هنا" data-en-label="You are here">
-        <ol>
-          <li><a href="./" data-en="Home">الرئيسية</a></li>
-          <li><a href="collection.html" id="pCrumbCat"></a></li>
-          <li aria-current="page" id="pCrumbHere"></li>
-        </ol>
-      </nav>
-    </div>
 
     <div class="pwrap">
       <!-- the pictures: swipe on a phone, one under the other on a laptop -->
@@ -236,7 +226,7 @@
         <h2 class="pinfo__h" data-en="The price includes">السعر يشمل</h2>
         <ul class="pinc">
           <li><svg class="q-ico" aria-hidden="true"><use href="#i-diamond"/></svg><span data-en="925 sterling silver">فضة عيار 925</span></li>
-          <li><svg class="q-ico" aria-hidden="true"><use href="#i-sparkle"/></svg><span data-en="Rhodium plating">طلاء روديوم</span></li>
+          <li><svg class="q-ico" aria-hidden="true"><use href="#i-sparkle"/></svg><span id="pPlate"></span></li>
           <li><svg class="q-ico" aria-hidden="true"><use href="#i-gift"/></svg><span data-en="A name or a phrase engraved on the box">نقش اسم أو عبارة على العلبة</span><b data-en="Included">مشمول</b></li>
           <li><svg class="q-ico" aria-hidden="true"><use href="#i-music"/></svg><span data-en="A song of your choice, as a QR code">أغنية QR حسب طلبك</span><b data-en="Included">مشمول</b></li>
           <li><svg class="q-ico" aria-hidden="true"><use href="#i-truck"/></svg><span data-en="Delivery to every governorate">توصيل لكل المحافظات</span><b data-en="Free">مجاني</b></li>
@@ -256,11 +246,11 @@
           <button class="q-btn q-btn--ghost" type="button" id="pAdd"><span data-en="Add to bag">أضف للسلة</span></button>
           <button class="q-icon-btn q-wish pactions__wish" type="button" id="pWish" aria-label="احفظ بالمفضلة" data-en-label="Save to wishlist"><svg class="q-ico"><use href="#i-heart"/></svg></button>
         </div>
-        <p class="pinfo__dep"><span data-en="A 10,000 IQD deposit confirms the order; the rest is paid on delivery.">عربون 10,000 د.ع يثبّت الطلب، والباقي تدفعه عند الاستلام.</span> <a href="#deposit" data-en="How do I pay it?">شلون أحوّله؟</a></p>
+        <p class="pinfo__dep"><span data-en="A 10,000 IQD deposit confirms the order; the rest is paid on delivery.">عربون 10,000 د.ع يثبّت الطلب، والباقي تدفعه عند الاستلام.</span> <a href="#deposit" data-en="How does it go?">شلون يمشي الطلب؟</a></p>
 
         <dl class="pdet">
           <div><dt data-en="Metal">الخامة</dt><dd data-en="925 sterling silver">فضة عيار 925</dd></div>
-          <div><dt data-en="Finish">الطلاء</dt><dd data-en="Rhodium">روديوم</dd></div>
+          <div><dt data-en="Finish">الطلاء</dt><dd id="pPlate2"></dd></div>
           <div><dt data-en="Details">التفاصيل</dt><dd id="pDetail"></dd></div>
           <div><dt data-en="Comes in">يوصلك ويا</dt><dd data-en="Its box, a bag and a card">علبته، وكيس، وكارت</dd></div>
           <div><dt data-en="Ready in">يجهز خلال</dt><dd data-en="One or two days after the deposit">يوم أو يومين بعد العربون</dd></div>
@@ -273,7 +263,7 @@
   <section class="sec sec--red porder" id="order" aria-labelledby="t-order">
     <header class="sec__head">
       <h2 class="sec__t" id="t-order" data-en="Your order details">معلومات الطلب</h2>
-      <p class="sec__sub" data-en="Fill them in once; we send you the invoice and confirm on WhatsApp.">املاها مرة وحدة، ونطلعلك الفاتورة ونأكد ويّاك بالواتساب.</p>
+      <p class="sec__sub" data-en="Fill them in, then send the order to us on WhatsApp.">املاها، وبعدين أرسل الطلب إلنا بالواتساب.</p>
     </header>
 
     <form class="pform" id="pForm" novalidate>
@@ -322,19 +312,16 @@
         </fieldset>
 
         <fieldset class="pset" id="deposit">
-          <legend data-en="Paying the deposit">تحويل العربون</legend>
+          <legend data-en="How it goes">شلون يمشي الطلب</legend>
+          <ol class="pflow">
+            <li><b data-en="You send the order on WhatsApp">ترسل الطلب بالواتساب</b><span data-en="After “Complete the order”, one tap sends us its number and every detail.">بعد «أتمم الطلب»، بضغطة وحدة يوصلنا رقم الطلب وكل تفاصيله.</span></li>
+            <li><b data-en="We ask for the deposit">نطلب منك العربون</b><span data-en="A Qilada team member replies and asks for a 10,000 IQD deposit, and tells you how to send it.">موظف من قلادة يرد عليك ويطلب عربون 10,000 د.ع، ويكلك شلون تحوّله.</span></li>
+            <li><b data-en="We engrave and deliver">ننقش ونوصّل</b><span data-en="Once it arrives we confirm your order and start; the rest is paid on delivery.">أول ما يوصل نثبّت طلبك ونبدي، والباقي تدفعه عند الاستلام.</span></li>
+          </ol>
           <div class="pwhy">
-            <p data-en="Because the piece is engraved in your name, we need a 10,000 IQD deposit before we start: once engraved, we cannot sell it to anyone else.">بما إن القطعة تنسوى وتنقش باسمكم، نحتاج عربون <b>10,000 د.ع</b> قبل ما نبدي بالشغل، لأن بعد النقش ما نكدر نبيعها لشخص ثاني.</p>
-            <p data-en="As soon as the deposit arrives, we confirm your order and start right away.">أول ما يوصل العربون، نثبّت طلبكم ونبدي بالتنفيذ مباشرة.</p>
+            <p data-en="Why a deposit? The piece is engraved in your name: once engraved, we cannot sell it to anyone else.">ليش العربون؟ لأن القطعة تنقش باسمكم، وبعد النقش ما نكدر نبيعها لشخص ثاني.</p>
+            <p class="pwhy__pay"><span data-en="Ways to pay:">طرق التحويل:</span> <span data-en="Mastercard · Zain Cash · Asia Hawala · Athir">ماستر كارد · زين كاش · آسيا حوالة · أثير</span></p>
           </div>
-          <p class="pset__q" id="payQ" data-en="How will you send the deposit?">شلون راح تحوّل العربون؟</p>
-          <div class="pays" role="radiogroup" aria-labelledby="payQ">
-              <label class="pay"><input type="radio" name="pay" value="mastercard" required><span class="pay__box"><svg class="q-ico" aria-hidden="true"><use href="#i-card"/></svg><span data-en="Mastercard">ماستر كارد</span><svg class="q-ico q-ico--s pay__tick" aria-hidden="true"><use href="#i-check"/></svg></span></label>
-              <label class="pay"><input type="radio" name="pay" value="zaincash" required><span class="pay__box"><svg class="q-ico" aria-hidden="true"><use href="#i-phone"/></svg><span data-en="Zain Cash">زين كاش</span><svg class="q-ico q-ico--s pay__tick" aria-hidden="true"><use href="#i-check"/></svg></span></label>
-              <label class="pay"><input type="radio" name="pay" value="asiahawala" required><span class="pay__box"><svg class="q-ico" aria-hidden="true"><use href="#i-phone"/></svg><span data-en="Asia Hawala">آسيا حوالة</span><svg class="q-ico q-ico--s pay__tick" aria-hidden="true"><use href="#i-check"/></svg></span></label>
-              <label class="pay"><input type="radio" name="pay" value="athir" required><span class="pay__box"><svg class="q-ico" aria-hidden="true"><use href="#i-phone"/></svg><span data-en="Athir">أثير</span><svg class="q-ico q-ico--s pay__tick" aria-hidden="true"><use href="#i-check"/></svg></span></label>
-          </div>
-          <p class="pfield__err" id="oPay-e"></p>
         </fieldset>
       </div>
 
@@ -343,7 +330,7 @@
         <div class="psum__item" id="sItem"></div>
         <dl class="psum__rows" id="sRows"></dl>
         <button class="q-btn q-btn--block psum__go" type="submit"><span data-en="Complete the order">أتمم الطلب</span></button>
-        <p class="psum__note" data-en="Nothing is charged here: you send the deposit yourself, the way you chose.">ما ننسحب منك أي مبلغ هنا: العربون تحوّله انت بالطريقة اللي اخترتها.</p>
+        <p class="psum__note" data-en="Nothing is paid on the site: we agree on the deposit with you on WhatsApp.">ما تدفع أي شي بالموقع: العربون نتفق عليه ويّاك بالواتساب.</p>
       </aside>
     </form>
 
@@ -357,7 +344,7 @@
       <h2 class="sec__t" id="t-rel" data-en="You may also like">ممكن تعجبك</h2>
       <p class="sec__sub" data-en="Swipe to see more pieces.">اسحب حتى تشوف قطع ثانية.</p>
     </header>
-    <div class="pieces prel__row" id="pRel"></div>
+    <div class="pieces prel__row" id="pRel" data-hnav></div>
   </section>
 </main>
 
@@ -369,22 +356,6 @@
       <div class="ft__reach">
         <a class="q-btn q-btn--on-band" href="https://wa.me/9647749900735" target="_blank" rel="noopener noreferrer"><svg class="q-ico q-ico--s"><use href="#i-whatsapp"/></svg><span data-en="Chat on WhatsApp">تواصل بالواتساب</span></a>
         <a class="ft__ig" href="https://www.instagram.com/qilada.iq" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام قلادة" data-en-label="Qilada on Instagram"><svg class="q-ico"><use href="#i-instagram"/></svg></a>
-      </div>
-    </div>
-    <div class="ft__info">
-      <div class="ft__col">
-        <h2 class="ft__label" data-en="The deposit">العربون</h2>
-        <p data-en="10,000 IQD before we start the engraving: the piece is made in your name. The rest is paid on delivery.">10,000 د.ع قبل ما نبدي بالنقش، لأن القطعة تنسوى باسمكم. والباقي تدفعه عند الاستلام.</p>
-      </div>
-      <div class="ft__col">
-        <h2 class="ft__label" data-en="Ways to pay the deposit">طرق تحويل العربون</h2>
-        <ul class="ft__pay">
-          <li data-en="Mastercard">ماستر كارد</li><li data-en="Zain Cash">زين كاش</li><li data-en="Asia Hawala">آسيا حوالة</li><li data-en="Athir">أثير</li>
-        </ul>
-      </div>
-      <div class="ft__col">
-        <h2 class="ft__label" data-en="Delivery">التوصيل</h2>
-        <p data-en="Free to every governorate of Iraq, within one or two days.">مجاني لكل محافظات العراق، خلال يوم أو يومين.</p>
       </div>
     </div>
   </div>
@@ -441,7 +412,7 @@
 </dialog>
 <div class="q-toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="product.js?v=7017acaf"></script>
-<script src="site.js?v=97a2e8e6"></script>
+<script src="product.js?v=85a00499"></script>
+<script src="site.js?v=f1ed42a1"></script>
 </body>
 </html>

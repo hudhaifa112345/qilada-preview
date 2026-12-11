@@ -53,7 +53,7 @@ window.qiladaPage = (Q) => {
   }
 
   /* ---------- the page for one collection ---------- */
-  const title = $("#c-title"), intro = $("#c-intro"), count = $("#c-count"), nLine = $("#c-n"), here = $("#crumbHere"), crumbAll = $("#crumbAll");
+  const title = $("#c-title"), intro = $("#c-intro"), count = $("#c-count"), nLine = $("#c-n");
   const grid = $("#c-grid"), empty = $("#c-empty"), sortSel = $("#c-sort");
   const cards = Object.fromEntries(Q.PRODUCTS.map((p) => [p.k, Q.card(p)]));
   let cur = null, sort = "gifted";
@@ -83,8 +83,6 @@ window.qiladaPage = (Q) => {
     tr(title, c.ar, c.en); tr(intro, c.iAr, c.iEn); tr(count, nAr, nEn);
     tr(nLine, list.length ? nAr : "تنضاف قريباً", list.length ? nEn : "Coming soon");
     const mark = (n, on) => (on ? n.setAttribute("aria-current", "page") : n.removeAttribute("aria-current"));
-    here.hidden = c.k === "all"; mark(crumbAll, c.k === "all");
-    if (c.k !== "all") tr(here, c.ar, c.en);
     $$(".ctab", tabs).forEach((a) => mark(a, a.dataset.c === c.k));
     document.body.dataset.titleAr = `${c.ar} — قلادة`; document.body.dataset.titleEn = `${c.en} — Qilada`;
     document.title = T(document.body.dataset.titleAr, document.body.dataset.titleEn);
@@ -118,14 +116,12 @@ window.qiladaPage = (Q) => {
     const a = e.target.closest?.('a[href^="collection.html"]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     const k = new URL(a.href, location.href).searchParams.get("c") || "all";
-    const inTools = a.closest(".ctools"), inDrawer = a.closest("dialog");
+    const inDrawer = a.closest("dialog");
     if (inDrawer) Q.closeDrawer(inDrawer);
-    if (k !== cur.k) show(k, { push: true });
-    if (!inTools) {   // from further down the page or the menu: go up to the tools, so the new pieces are what you see
-      const go = () => { const y = $("#ctools").getBoundingClientRect().top + scrollY - ($("#hdr").offsetHeight || 80) + 1;
-        if (scrollY > y + 4 || inDrawer) window.qiladaLenis ? window.qiladaLenis.scrollTo(y, { duration: .8 }) : scrollTo({ top: y, behavior: reduce.matches ? "auto" : "smooth" }); };
-      inDrawer ? setTimeout(go, 450) : go();
-    }
+    if (k === cur.k) return;
+    // another collection opens like a new page: from its beginning (its name, then its pieces), never where the last one was left
+    const open = () => { show(k, { push: true }); window.qiladaLenis ? window.qiladaLenis.scrollTo(0, { immediate: true, force: true }) : scrollTo(0, 0); };
+    inDrawer ? setTimeout(open, 450) : open();
   });
   addEventListener("popstate", () => show(new URLSearchParams(location.search).get("c") || "all"));
   sortSel.addEventListener("change", () => { sort = sortSel.value in SORTS ? sortSel.value : "gifted"; show(cur.k); });

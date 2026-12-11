@@ -39,10 +39,7 @@ window.qiladaPage = (Q) => {
   tr($("#pMeta"), p.mAr, p.mEn);
   tr($("#pDetail"), p.mAr.replace(/^فضة 925 · /, ""), p.mEn.replace(/^Silver 925 · /, ""));
   if (p.note) { const n = $("#pNote"); tr(n, p.note[0], p.note[1]); n.hidden = false; }
-  const crumbCat = $("#pCrumbCat");
-  crumbCat.href = `collection.html?c=${p.cat}`; tr(crumbCat, cat?.ar || "المجموعات", cat?.en || "Collections");
-  tr($("#pCrumbHere"), p.ar, p.en);
-  $("#pBack").href = `collection.html?c=${p.cat}`;   // opened from outside: back goes to its collection
+  tr($("#pPlate"), p.plate[0], p.plate[1]); tr($("#pPlate2"), p.plate[0].replace("طلاء ", ""), p.plate[1].replace(" plating", ""));
   $("#pPrice").replaceChildren(el("b", {}, [fmt(p.price)]), tr(el("span"), "د.ع", "IQD"));
   $("#pAdd").dataset.add = p.k;
   const wish = $("#pWish"); wish.dataset.k = p.k;
@@ -121,16 +118,11 @@ window.qiladaPage = (Q) => {
   CHECKS.forEach(([sel, test, msg]) => $(sel).addEventListener("blur", () => { if ($(sel).value.trim() || $(sel).getAttribute("aria-invalid") === "true") check(sel, test, msg); }));
   CHECKS.forEach(([sel, test, msg]) => $(sel).addEventListener("input", () => { if ($(sel).getAttribute("aria-invalid") === "true") check(sel, test, msg); }));
   $("#oGov").addEventListener("change", () => check(...CHECKS[2]));
-  const pays = $(".pays"), payErr = $("#oPay-e");
-  const payChosen = () => form.querySelector('input[name="pay"]:checked');
-  pays.addEventListener("change", () => { pays.removeAttribute("aria-invalid"); payErr.textContent = ""; });
-  const PAYNAME = { mastercard: ["ماستر كارد", "Mastercard"], zaincash: ["زين كاش", "Zain Cash"], asiahawala: ["آسيا حوالة", "Asia Hawala"], athir: ["أثير", "Athir"] };
 
   let order = null;
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const bad = CHECKS.filter(([sel, test, msg]) => !check(sel, test, msg)).map(([sel]) => $(sel));
-    if (!payChosen()) { pays.setAttribute("aria-invalid", "true"); payErr.textContent = T("اختار طريقة تحويل العربون", "Choose how you will send the deposit"); bad.push(form.querySelector('input[name="pay"]')); }
     if (bad.length) { bad[0].focus({ preventScroll: true }); bad[0].scrollIntoView({ block: "center", behavior: reduce.matches ? "auto" : "smooth" });
       Q.say(T("كمّل المعلومات المؤشرة بالأحمر", "Complete the details marked in red")); return; }
     const now = new Date(), pad = (n) => String(n).padStart(2, "0");
@@ -140,8 +132,9 @@ window.qiladaPage = (Q) => {
       name: $("#oName").value.trim(), phone: phoneOf($("#oPhone").value), gov: $("#oGov").value,
       govEn: $("#oGov").selectedOptions[0]?.dataset.en || $("#oGov").value,
       addr: $("#oAddr").value.trim(), near: $("#oNear").value.trim(),
-      engrave: $("#oEngrave").value.trim(), song: $("#oSong").value.trim(), pay: payChosen().value, qty,
+      engrave: $("#oEngrave").value.trim(), song: $("#oSong").value.trim(), qty,
     };
+    Q.saveOrder({ ...order, piece: p.k, price: p.price, total: p.price * qty, deposit: DEPOSIT });   // → the dashboard, from phase 7
     renderInvoice(true);
   });
 
@@ -152,12 +145,13 @@ window.qiladaPage = (Q) => {
       `القطعة: ${p.ar}${o.qty > 1 ? ` × ${o.qty}` : ""}`, `السعر: ${fmt(total)} د.ع`,
       `النقش على العلبة: ${o.engrave || "بدون"}`, `الأغنية: ${o.song || "بدون"}`, "",
       `الاسم: ${o.name}`, `الرقم: ${o.phone}`, `المحافظة: ${o.gov}`, `العنوان: ${o.addr}`, `أقرب نقطة دالة: ${o.near}`, "",
-      `طريقة تحويل العربون: ${PAYNAME[o.pay][0]}`, `العربون: ${fmt(DEPOSIT)} د.ع`, `الباقي عند الاستلام: ${fmt(Math.max(0, total - DEPOSIT))} د.ع`, "التوصيل: مجاني",
+      `المجموع: ${fmt(total)} د.ع (التوصيل مجاني)`, "",
+      "أرجو تثبيت الطلب وإرسال طريقة تحويل العربون (10,000 د.ع).",
     ].join("\n");
   }
   function renderInvoice(arrive) {
     if (!order) return;
-    const o = order, total = p.price * o.qty, pay = T(...PAYNAME[o.pay]);
+    const o = order, total = p.price * o.qty;
     const dl = (rows) => el("dl", {}, rows.map(([a, b, cls]) => row(a, b, cls || "")));
     const sec = (h, rows) => el("div", { class: "inv__sec" }, [el("h3", {}, [h]), dl(rows)]);
     const logo = el("img", { src: $(".q-header__logo .logo-dark").getAttribute("src"), alt: T("قلادة", "Qilada"), width: "160", height: "40" });
@@ -170,12 +164,12 @@ window.qiladaPage = (Q) => {
       $("#order").scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth" }); });
     inv.replaceChildren(el("article", { class: "inv", "aria-labelledby": "invT" }, [
       el("header", { class: "inv__head" }, [logo,
-        el("p", { class: "inv__done" }, [ico("i-check", "q-ico q-ico--s"), T("انسجل طلبك", "Your order is ready")]),
+        el("p", { class: "inv__done" }, [ico("i-check", "q-ico q-ico--s"), T("طلبك جاهز للإرسال", "Your order is ready to send")]),
         el("h2", { class: "inv__t", id: "invT" }, [T("فاتورة الطلب", "Order invoice")]),
         el("p", { class: "inv__no" }, [T("رقم الطلب ", "Order no. "), el("b", { dir: "ltr" }, [o.no]), T(` · ${o.date}`, ` · ${o.date}`)])]),
       sec(T("القطعة", "The piece"), [
         [`${nameOf()}${o.qty > 1 ? ` × ${o.qty}` : ""}`, money(total)],
-        [T("الخامة", "Metal"), T("فضة عيار 925 · طلاء روديوم", "925 silver · rhodium plating")],
+        [T("الخامة", "Metal"), T(`فضة عيار 925 · ${p.plate[0]}`, `925 silver · ${p.plate[1].toLowerCase()}`)],
         [T("النقش على العلبة", "Engraving on the box"), o.engrave || T("بدون", "None")],
         [T("الأغنية (QR)", "Song (QR code)"), o.song || T("بدون", "None")],
         [T("العلبة والكيس والكارت", "Box, bag and card"), T("مشمولة", "Included")],
@@ -185,11 +179,11 @@ window.qiladaPage = (Q) => {
         [T("الاسم", "Name"), o.name], [T("الرقم", "Phone"), el("span", { dir: "ltr" }, [pretty(o.phone)])],
         [T("المحافظة", "Governorate"), T(o.gov, o.govEn)], [T("العنوان", "Address"), o.addr], [T("أقرب نقطة دالة", "Landmark"), o.near]]),
       el("div", { class: "inv__now" }, [
-        el("b", {}, [T(`المطلوب هسه: عربون ${fmt(DEPOSIT)} د.ع`, `Due now: a ${fmt(DEPOSIT)} IQD deposit`)]),
-        el("span", {}, [T(`عن طريق ${pay}. والباقي ${fmt(Math.max(0, total - DEPOSIT))} د.ع تدفعه عند الاستلام.`, `By ${pay}. The remaining ${fmt(Math.max(0, total - DEPOSIT))} IQD is paid on delivery.`)])]),
+        el("b", {}, [T("الخطوة الجاية: أرسل الطلب بالواتساب", "Next: send the order on WhatsApp")]),
+        el("span", {}, [T(`موظف قلادة يرد عليك ويطلب عربون ${fmt(DEPOSIT)} د.ع، والباقي ${fmt(Math.max(0, total - DEPOSIT))} د.ع عند الاستلام.`, `A Qilada team member replies and asks for a ${fmt(DEPOSIT)} IQD deposit; the remaining ${fmt(Math.max(0, total - DEPOSIT))} IQD is paid on delivery.`)])]),
       el("ol", { class: "inv__steps" }, [
-        el("li", {}, [T("اضغط «أرسل الطلب بالواتساب»، والطلب يوصلنا جاهز بكل معلوماته.", "Tap “Send the order on WhatsApp”; it reaches us with every detail.")]),
-        el("li", {}, [T(`نرسلك معلومات التحويل على ${pay}، وانت ترسلنا صورة التحويل.`, `We send you the ${pay} transfer details; you send us a photo of the transfer.`)]),
+        el("li", {}, [T("اضغط «أرسل الطلب بالواتساب»: يوصلنا رقم الطلب وكل تفاصيله جاهزة.", "Tap “Send the order on WhatsApp”: its number and every detail reach us ready.")]),
+        el("li", {}, [T("موظف قلادة يرد عليك، ويطلب العربون ويكلك شلون تحوّله (ماستر كارد، زين كاش، آسيا حوالة، أثير).", "A Qilada team member replies, asks for the deposit and tells you how to send it (Mastercard, Zain Cash, Asia Hawala, Athir).")]),
         el("li", {}, [T("أول ما يوصل العربون نثبّت طلبك ونبدي بالنقش، ويوصلك خلال يوم أو يومين.", "Once the deposit arrives we confirm and start the engraving; it reaches you within a day or two.")])]),
       el("div", { class: "inv__acts" }, [wa, el("div", { class: "inv__minor" }, [print, edit])])]));
     form.hidden = true; inv.hidden = false;

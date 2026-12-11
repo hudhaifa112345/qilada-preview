@@ -7,7 +7,7 @@ html, body { overflow-x: clip; max-inline-size: 100%; overscroll-behavior-x: non
 html { scroll-padding-top: calc(var(--q-header-h) + .5rem); scrollbar-gutter: stable; background: var(--q-red-deep); }
 /* one ground under everything: the footer's deep wine. Every band paints its own colour, so the page never shows cream past the last one
    (a phone's pull past the end, a short page, the browser bar tinted by the page) */
-body { margin: 0; touch-action: pan-y pinch-zoom; background: var(--q-red-deep); }
+body { margin: 0; touch-action: manipulation; background: var(--q-red-deep); }
 html[lang="en"] body { font-family: var(--q-font-body-en); font-size: var(--q-text-body-en); line-height: var(--q-leading-body-en); }
 img { max-inline-size: 100%; display: block; }
 figure { margin: 0; }
@@ -165,3 +165,19 @@ html.lenis, html.lenis body { height: auto; }
   .ft .q-footer__legal { justify-content: space-between; }
   .ft .q-footer__legal span + span::before { content: none; }
 }
+
+/* sideways rows: arrows + progress bar under the row (home strip, other collections, related pieces) */
+.slider__ui { display: flex; align-items: center; gap: 1rem; padding: 1.75rem var(--pad) 0; max-inline-size: 30rem; margin-inline: auto; }
+.slider__btn { flex: none; display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; border: 1px solid var(--red); background: transparent; color: var(--red); cursor: pointer;
+  transition: background-color var(--q-dur-hover) ease, color var(--q-dur-hover) ease, transform var(--q-dur-press) var(--q-ease-out), opacity var(--q-dur-hover) ease; }
+.slider__btn:active { transform: scale(.94); }
+.slider__btn[disabled] { opacity: .3; cursor: default; }
+@media (hover: hover) and (pointer: fine) { .slider__btn:not([disabled]):hover { background: var(--red); color: var(--q-cream-light); } }
+.slider__btn .q-ico { transform: scaleX(-1); }            /* RTL: "previous" points right */
+.slider__btn .is-next { transform: none; }
+[dir="ltr"] .slider__btn .q-ico { transform: none; }
+[dir="ltr"] .slider__btn .is-next { transform: scaleX(-1); }
+.slider__bar { flex: 1; block-size: 1px; background: color-mix(in srgb, var(--red) 25%, transparent); }
+.slider__bar i { display: block; block-size: 2px; margin-block-start: -.5px; background: var(--red); transform-origin: right; transform: scaleX(.1); transition: transform 200ms linear; }
+[dir="ltr"] .slider__bar i { transform-origin: left; }
+.slider__ui[hidden] { display: none; }

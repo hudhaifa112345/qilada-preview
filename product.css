@@ -96,6 +96,15 @@
   font: 400 var(--t-h3)/1.4 var(--q-font-display); color: var(--red); }
 [lang="en"] .pset legend { font-family: var(--q-font-display-en); font-size: 1.1875rem; letter-spacing: .03em; }
 .pset legend + * { clear: both; }
+/* how the order goes: three numbered steps, the deposit asked for on WhatsApp */
+.pflow { list-style: none; margin: 0; padding: 0; counter-reset: f; display: grid; gap: .9rem; }
+.pflow li { counter-increment: f; display: grid; grid-template-columns: 2rem 1fr; column-gap: .8rem; row-gap: .1rem; align-items: start; }
+.pflow li::before { content: counter(f); grid-row: span 2; display: grid; place-items: center; inline-size: 1.85rem; block-size: 1.85rem; border: 1px solid var(--red); border-radius: 50%;
+  color: var(--red); font: .875rem/1 var(--q-font-display-en); }
+.pflow b { font: 400 1.0625rem/1.5 var(--q-font-ui); color: var(--q-ink); }
+.pflow span { font-size: .9375rem; line-height: 1.7; color: var(--q-ink-soft); }
+.pwhy__pay { font-size: .9375rem !important; color: var(--q-ink-soft); }
+.pwhy__pay span:first-child { color: var(--red); font-family: var(--q-font-ui); }
 .pwhy { display: grid; gap: .5rem; padding: 1rem 1.1rem; background: color-mix(in srgb, var(--red) 6%, transparent); border-inline-start: 2px solid var(--red); }
 .pwhy p { margin: 0; font-size: 1rem; line-height: 1.8; }
 [lang="en"] .pwhy p { line-height: 1.45; }

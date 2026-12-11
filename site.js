@@ -44,14 +44,15 @@
   const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
                   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode: keep it for this visit only */ } } };
 
-  /* ---------- sample catalogue (fake until the client sends the real one) ---------- */
+  /* ---------- sample catalogue (fake until the client sends the real one). Prices 59,000 to 69,000 for now (Huthaifa, 2026-12-11).
+     plate: each piece's own plating (not every piece is rhodium); to be confirmed piece by piece with the client ---------- */
   const PRODUCTS = [
-    { k: "deer", ar: "قلادة الغزال", en: "Deer necklace", mAr: "فضة 925 · لون ذهبي", mEn: "Silver 925 · golden finish", price: 120000, cat: "necklaces" },
-    { k: "sun", ar: "قلادة شمس اللؤلؤ", en: "Pearl sun necklace", mAr: "فضة 925 · لؤلؤ", mEn: "Silver 925 · pearl", price: 140000, cat: "necklaces", note: ["جديد", "New"] },
-    { k: "infinity", ar: "قلادة اللانهاية", en: "Infinity necklace", mAr: "فضة 925 · لون ذهبي", mEn: "Silver 925 · golden finish", price: 95000, cat: "necklaces" },
-    { k: "ring", ar: "خاتم الربيع", en: "Spring ring", mAr: "فضة 925 · حجر أخضر", mEn: "Silver 925 · green stone", price: 210000, cat: "rings", note: ["قطعة أخيرة", "Last piece"] },
-    { k: "bird", ar: "قلادة طير الغصن", en: "Branch bird necklace", mAr: "فضة 925 · مينا ملوّنة", mEn: "Silver 925 · enamel", price: 165000, cat: "necklaces" },
-    { k: "butterfly", ar: "سوار الفراشة", en: "Butterfly bracelet", mAr: "فضة 925 · زركون", mEn: "Silver 925 · zircon", price: 110000, cat: "bracelets" },
+    { k: "deer", ar: "قلادة الغزال", en: "Deer necklace", mAr: "فضة 925 · لون ذهبي", mEn: "Silver 925 · golden finish", price: 65000, plate: ["طلاء ذهبي", "Gold plating"], cat: "necklaces" },
+    { k: "sun", ar: "قلادة شمس اللؤلؤ", en: "Pearl sun necklace", mAr: "فضة 925 · لؤلؤ", mEn: "Silver 925 · pearl", price: 69000, plate: ["طلاء ذهبي", "Gold plating"], cat: "necklaces", note: ["جديد", "New"] },
+    { k: "infinity", ar: "قلادة اللانهاية", en: "Infinity necklace", mAr: "فضة 925 · لون ذهبي", mEn: "Silver 925 · golden finish", price: 59000, plate: ["طلاء ذهبي", "Gold plating"], cat: "necklaces" },
+    { k: "ring", ar: "خاتم الربيع", en: "Spring ring", mAr: "فضة 925 · حجر أخضر", mEn: "Silver 925 · green stone", price: 69000, plate: ["طلاء روديوم", "Rhodium plating"], cat: "rings", note: ["قطعة أخيرة", "Last piece"] },
+    { k: "bird", ar: "قلادة طير الغصن", en: "Branch bird necklace", mAr: "فضة 925 · مينا ملوّنة", mEn: "Silver 925 · enamel", price: 65000, plate: ["طلاء روديوم", "Rhodium plating"], cat: "necklaces" },
+    { k: "butterfly", ar: "سوار الفراشة", en: "Butterfly bracelet", mAr: "فضة 925 · زركون", mEn: "Silver 925 · zircon", price: 62000, plate: ["طلاء ذهبي", "Gold plating"], cat: "bracelets" },
   ];
   /* the collections: one list for every page (home strip, collection page, menu). lAr/lEn: the short line; iAr/iEn: the collection page's opening line */
   const CATS = [
@@ -241,11 +242,19 @@
     const off = () => setTimeout(() => b.classList.remove("is-pressed"), 380 * tempo());
     addEventListener("pointerup", off, { once: true }); addEventListener("pointercancel", off, { once: true });
   }, { passive: true });
+  // a tap on a piece opens its page straight away; while the finger rests on it, the worn picture shows (no "first tap previews" step)
+  document.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse") return;
+    const c = e.target.closest(".q-card"); if (!c || e.target.closest("button")) return;
+    c.classList.add("is-touched");
+    const off = () => setTimeout(() => c.classList.remove("is-touched"), 260 * tempo());
+    addEventListener("pointerup", off, { once: true }); addEventListener("pointercancel", off, { once: true });
+  }, { passive: true });
+  // the whole card is one link: a tap anywhere on it (picture included) opens the piece
   document.addEventListener("click", (e) => {
-    if (!coarse.matches) return;
-    const c = e.target.closest(".q-card"); if (!c || c.classList.contains("is-sold") || e.target.closest("button")) return;
-    if (!c.classList.contains("is-touched")) { e.preventDefault(); $$(".q-card.is-touched").forEach((x) => x.classList.remove("is-touched")); c.classList.add("is-touched"); }
-  }, true);
+    const c = e.target.closest(".q-card"); if (!c || e.defaultPrevented || e.target.closest("a, button")) return;
+    const a = c.querySelector(".q-card__name a"); if (a && a.getAttribute("href") !== "#") location.href = a.href;
+  });
 
   /* ---------- search: normalised Arabic (أ إ آ → ا، ة → ه، ى → ي، no "ال"), English too ---------- */
   const CAT = { necklaces: ["قلادات", "necklace"], rings: ["خواتم", "ring"], bracelets: ["أساور", "bracelet"], earrings: ["أقراط", "earring"] };
@@ -340,9 +349,38 @@
       if (Math.abs(dx) > 5) { d.moved = true; row.classList.add("is-dragging"); } if (d.moved) row.scrollLeft = d.s - dx; });
     addEventListener("pointerup", () => { if (!d) return; const moved = d.moved; d = null; row.classList.remove("is-dragging");
       if (moved) row.addEventListener("click", (e) => { e.preventDefault(); e.stopImmediatePropagation(); }, { capture: true, once: true }); });
+    if ("hnav" in row.dataset) hnav(row);
+  }
+  // arrows + progress bar under a sideways row, so it is plain there is more and how to get to it
+  function hnav(row) {
+    const btn = (dir, ar, en) => el("button", { class: "slider__btn", type: "button", "aria-label": ar, "data-en-label": en, "aria-controls": row.id },
+      [ico("i-chevron", "q-ico q-ico--s" + (dir > 0 ? " is-next" : ""))]);
+    const prev = btn(-1, "السابق", "Previous"), next = btn(1, "التالي", "Next"), fill = el("i", {});
+    const ui = el("div", { class: "slider__ui" }, [prev, el("div", { class: "slider__bar", "aria-hidden": "true" }, [fill]), next]);
+    row.after(ui);
+    const rtl = () => getComputedStyle(row).direction === "rtl";
+    const step = () => { const c = row.firstElementChild; return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(row).columnGap || 16) : row.clientWidth * .8; };
+    const sync = () => {
+      const max = row.scrollWidth - row.clientWidth, pos = Math.abs(row.scrollLeft), p = max > 0 ? pos / max : 1;
+      ui.hidden = max <= 2;
+      fill.style.transform = `scaleX(${Math.max(.1, Math.min(1, row.clientWidth / row.scrollWidth + p * (1 - row.clientWidth / row.scrollWidth)))})`;
+      prev.disabled = pos <= 2; next.disabled = pos >= max - 2;
+    };
+    const go = (dir) => row.scrollBy({ left: dir * (rtl() ? -1 : 1) * step(), behavior: reduce.matches ? "auto" : "smooth" });
+    prev.addEventListener("click", () => go(-1)); next.addEventListener("click", () => go(1));
+    row.addEventListener("scroll", sync, { passive: true });
+    new ResizeObserver(sync).observe(row); new MutationObserver(() => requestAnimationFrame(sync)).observe(row, { childList: true });
+    document.addEventListener("qilada:lang", () => requestAnimationFrame(sync));
+    sync();
   }
 
-  window.Qilada = { PRODUCTS, CATS, countText, hscroll, el, ico, fmt, card, say, openDrawer, closeDrawer, isEn, T, priceNode, syncHearts, setLang, reduce, store };
+  /* ---------- orders → the dashboard ----------
+     Huthaifa (2026-12-11): the customer's details may leave the page only to Qilada's own dashboard (and the WhatsApp message the customer sends).
+     The dashboard and its database come in phases 5, 7 and 8; until then this does nothing, and nothing personal is stored in the browser.
+     Phase 7: POST the order to the server here (HTTPS, validated again on the server, rate-limited). */
+  function saveOrder(order) { return Promise.resolve({ saved: false, order }); }
+
+  window.Qilada = { PRODUCTS, CATS, countText, hscroll, saveOrder, el, ico, fmt, card, say, openDrawer, closeDrawer, isEn, T, priceNode, syncHearts, setLang, reduce, store };
   // the page builds its own content first (window.qiladaPage, defined before this file), then the language is applied to all of it
   window.qiladaPage?.(window.Qilada);
 
