@@ -1,11 +1,11 @@
 /* ============================================================
-   QILADA — our story (phase 4)
+   QILADA — our story (phase 4, round 2: an editorial story, not games)
    Runs from site.js through window.qiladaPage, before the language is applied.
-   The visitor writes one name at the start; it walks through every chapter:
-     the box they print it on (2), the swans' promise (4), the card and the last button (6).
+   The visitor writes one name on a gift card at the start; it walks through the story:
+     the box in the first piece (2), the swans' promise (4), the letter and the last link (6).
    The name stays in this tab only (sessionStorage), is cleaned to letters, and is only ever set with textContent.
-   Every scene works without the pointer: the lamp has a switch, the hold button answers the keyboard,
-   the swans have a real slider, and the Iraq necklace follows the scroll.
+   Nothing here asks the visitor to play: the room's light, the map and the swans all follow the scroll,
+   the name prints itself when the box is seen, and the signature draws once. Reduced motion shows every end state.
    ============================================================ */
 window.qiladaPage = (Q) => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -15,9 +15,9 @@ window.qiladaPage = (Q) => {
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const easeIO = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
   $("#hdr").classList.add("is-on-dark");
-  // a light tap in the hand on phones that allow it, only after the visitor has touched the page
-  const buzz = (p) => { try { if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(p); } catch {} };
+  const once = (node, fn, threshold = .45) => { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); fn(); } }, { threshold }); io.observe(node); };
 
   /* ================= the name ================= */
   const KEY = "q-story-name", MAX = 12;
@@ -35,10 +35,10 @@ window.qiladaPage = (Q) => {
   function paintName() {
     const n = shown();
     $$(".sname__chip", quick).forEach((b) => b.setAttribute("aria-pressed", String(!!name && (name === b.dataset.arName || name === b.dataset.enName))));
-    // 2: the ask above the hold button
+    // 2: under the museum piece, the visitor's name on the same box
     $("#firstAsk").replaceChildren(...(n
-      ? (Q.isEn() ? ["Your turn: press and hold, and we print “", bdi(n), "” on the box."] : ["هسه دورك: اضغط وطوّل، ونطبع «", bdi(n), "» على العلبة."])
-      : [T("هسه دورك: اضغط وطوّل، ونطبع الاسم على العلبة.", "Your turn: press and hold, and we print the name on the box.")]));
+      ? (Q.isEn() ? ["And on the same box, in the same silver: “", bdi(n), "”."] : ["وعلى نفس العلبة، وبنفس الفضي: «", bdi(n), "»."])
+      : [T("وعلى نفس العلبة، وبنفس الفضي، ينطبع اسم اللي تحبه.", "And on the same box, in the same silver, the name of the one you love.")]));
     lid.set(n || T("أمي", "Mum"));
     // 6: their chapter
     $("#t-yours").replaceChildren(...(n
@@ -51,7 +51,7 @@ window.qiladaPage = (Q) => {
   function go(to) {
     const t = $(to); if (!t) return;
     const off = -(($("#hdr")?.offsetHeight || 80));
-    if (window.qiladaLenis) window.qiladaLenis.scrollTo(t, { offset: off, duration: 1.4 }); else scrollTo({ top: t.getBoundingClientRect().top + scrollY + off, behavior: reduce.matches ? "auto" : "smooth" });
+    if (window.qiladaLenis) window.qiladaLenis.scrollTo(t, { offset: off, duration: 1.6 }); else scrollTo({ top: t.getBoundingClientRect().top + scrollY + off, behavior: reduce.matches ? "auto" : "smooth" });
   }
   input.addEventListener("input", () => { const v = clean(input.value); if (v !== input.value) input.value = v; });
   quick.addEventListener("click", (e) => { const b = e.target.closest(".sname__chip"); if (!b) return;
@@ -60,13 +60,13 @@ window.qiladaPage = (Q) => {
     e.preventDefault();
     const v = clean(input.value).trim();
     if (!v) { const f = $("#sname"); f.classList.remove("is-shake"); void f.offsetWidth; f.classList.add("is-shake"); input.focus();
-      Q.say(T("اكتب اسم، أو اضغط «كمّل بلا اسم».", "Write a name, or press “Go on without a name”.")); return; }
+      Q.say(T("اكتب اسم، أو اختار «كمّل بلا اسم».", "Write a name, or choose “Go on without a name”.")); return; }
     const t = twin(v); name = t ? t[0] : v; keep(); paintName(); input.blur();
     Q.say(T(`${shown()} ويانا بالقصة`, `${shown()} is with us now`));
     setTimeout(() => go("#s-room"), 250);
   });
   $("#snameSkip").addEventListener("click", () => { name = ""; input.value = ""; keep(); paintName(); go("#s-room"); });
-  $("#nameAgain").addEventListener("click", () => { go("#s-open"); setTimeout(() => input.focus({ preventScroll: true }), 900); });
+  $("#nameAgain").addEventListener("click", () => { go("#s-open"); setTimeout(() => input.focus({ preventScroll: true }), 1000); });
   if (name) input.value = shown();
 
   /* ================= the swan mark (the same paths as the signature motion), viewBox 0 0 588.53 1000 ================= */
@@ -95,7 +95,7 @@ window.qiladaPage = (Q) => {
   /* ================= the thread: which chapter you are in, how far along ================= */
   const rail = $("#srail"), fill = $("#srailFill"), links = $$("a", rail);
   const chapters = links.map((a) => $(a.getAttribute("href")));
-  const DARK = new Set(["s-open", "s-room", "s-iraq", "s-yours"]);
+  const DARK = new Set(["s-open", "s-room", "s-iraq", "s-promise"]);
   const desk = matchMedia("(min-width: 1100px)");
   function railSync() {
     const max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? clamp(scrollY / max) : 0;
@@ -103,102 +103,50 @@ window.qiladaPage = (Q) => {
     const mid = innerHeight * .45; let cur = 0;
     chapters.forEach((c, i) => { if (c && c.getBoundingClientRect().top <= mid) cur = i; });
     links.forEach((a, i) => (i === cur ? a.setAttribute("aria-current", "step") : a.removeAttribute("aria-current")));
-    // the beads change dress over the dark chapters (the rail sits over the page at mid height)
     const rr = rail.getBoundingClientRect(), under = document.elementsFromPoint(rr.left + rr.width / 2, innerHeight / 2).map((n) => n.closest("main > section")).find(Boolean);
     rail.classList.toggle("is-dark", !!under && DARK.has(under.id));
   }
 
-  /* ================= 1. the room: the visitor's hand is the lamp ================= */
-  const room = $("#room"), lampBtn = $("#lampBtn");
+  /* ================= 1. the room: a cinematic light that comes up with the scroll ================= */
+  const room = $("#room");
   const sk = $(".sk__swan");
   sk.setAttribute("d", PARTS.neck); sk.setAttribute("transform", "translate(28 40) scale(.19)"); sk.setAttribute("vector-effect", "non-scaling-stroke");
-  const lamp = { x: .5, y: .45, tx: .5, ty: .45, moved: 0, user: false, seen: false, raf: 0, t0: performance.now() };
-  function lampAim(cx, cy) {
+  let roomP = -1;
+  function roomSync() {
     const r = room.getBoundingClientRect(); if (!r.width) return;
-    const x = clamp((cx - r.left) / r.width), y = clamp((cy - r.top) / r.height);
-    lamp.moved += Math.hypot(x - lamp.tx, y - lamp.ty); lamp.tx = x; lamp.ty = y; lamp.user = true;
-    if (lamp.moved > .6) room.classList.add("is-found");
-    wakeLamp();
+    // 0 when the desk's top reaches the bottom of the screen, 1 when the desk sits in the middle
+    const p = reduce.matches ? 1 : clamp((innerHeight - r.top) / (innerHeight * .5 + r.height * .5));
+    if (Math.abs(p - roomP) < .001) return; roomP = p;
+    const e = easeOut(p), big = Math.max(r.width, r.height);
+    room.style.setProperty("--r", (lerp(.14, 1.3, e) * big).toFixed(0) + "px");
+    room.style.setProperty("--x", lerp(64, 50, e).toFixed(2) + "%");   // the lamp starts over the photo of the hands and settles on the whole desk
+    room.style.setProperty("--y", lerp(26, 48, e).toFixed(2) + "%");
+    room.style.setProperty("--dk", (1 - .82 * easeIO(clamp((p - .55) / .45))).toFixed(3));
   }
-  room.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") lampAim(e.clientX, e.clientY); });
-  room.addEventListener("pointerdown", (e) => lampAim(e.clientX, e.clientY));
-  room.addEventListener("touchmove", (e) => { const t = e.touches[0]; if (t) lampAim(t.clientX, t.clientY); }, { passive: true });
-  room.addEventListener("touchstart", (e) => { const t = e.touches[0]; if (t) lampAim(t.clientX, t.clientY); }, { passive: true });
-  function lampFrame(now) {
-    lamp.raf = 0;
-    if (!lamp.seen || room.classList.contains("is-lit")) return;
-    // nobody holding it: the lamp wanders slowly over the desk, so the room is alive on a phone too
-    if (!lamp.user && !reduce.matches) { const s = (now - lamp.t0) / 1000 / tempo(); lamp.tx = .5 + .3 * Math.sin(s * .55); lamp.ty = .48 + .26 * Math.sin(s * .37 + 1.2); }
-    lamp.x = lerp(lamp.x, lamp.tx, .12); lamp.y = lerp(lamp.y, lamp.ty, .12);
-    room.style.setProperty("--x", (lamp.x * 100).toFixed(2) + "%"); room.style.setProperty("--y", (lamp.y * 100).toFixed(2) + "%");
-    if (!lamp.user || Math.abs(lamp.x - lamp.tx) + Math.abs(lamp.y - lamp.ty) > .001) wakeLamp();
-  }
-  const wakeLamp = () => { if (!lamp.raf && !(reduce.matches && !lamp.user)) lamp.raf = requestAnimationFrame(lampFrame); };
-  new IntersectionObserver(([e]) => { lamp.seen = e.isIntersecting; if (lamp.seen) { wakeLamp(); drawSketch(); } }, { threshold: .15 }).observe(room);
-  function setLit(on) {
-    room.classList.toggle("is-lit", on); lampBtn.setAttribute("aria-pressed", String(on));
-    const s = $("span", lampBtn); s.dataset.ar = on ? "اطفي الضوء" : "شعّل الضوء"; s.dataset.en = on ? "Dim the light" : "Turn the light on"; s.textContent = T(s.dataset.ar, s.dataset.en);
-    if (!on) wakeLamp();
-  }
-  lampBtn.addEventListener("click", () => setLit(!room.classList.contains("is-lit")));
-  if (reduce.matches) setLit(true);
   // the sketches draw themselves the first time the room is seen, like a pen on the page
-  let sketched = false;
-  function drawSketch() {
-    if (sketched || reduce.matches) return; sketched = true;
+  once(room, () => {
+    if (reduce.matches) return;
     $$(".sk > *", room).forEach((p, i) => { p.setAttribute("pathLength", "1"); p.style.strokeDasharray = "1";
-      p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: (i ? 1100 : 2600) * tempo(), delay: (300 + i * 350) * tempo(), easing: "cubic-bezier(0.45, 0, 0.2, 1)", fill: "backwards" }); });
-  }
+      p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: (i ? 1300 : 2800) * tempo(), delay: (400 + i * 380) * tempo(), easing: "cubic-bezier(0.45, 0, 0.2, 1)", fill: "backwards" }); });
+  }, .2);
 
-  /* ================= 2. the first piece: press and hold, the name is printed on the real box ================= */
-  const photo = $(".sfirst__box"), plane = $("#firstPlane"), lidName = $("#firstName"), hold = $("#holdBtn"), holdT = $("#holdT"), done = $("#firstDone");
-  const lid = {
-    set(n) { lidName.textContent = n; lidName.lang = /[؀-ۿ]/.test(n) ? "ar" : "en"; Q.fitLid(lidName); },
-  };
+  /* ================= 2. the first piece: the name prints itself on the real box, once, when it is seen ================= */
+  const photo = $(".sfirst__box"), plane = $("#firstPlane"), lidName = $("#firstName");
+  const lid = { set(n) { lidName.textContent = n; lidName.lang = /[؀-ۿ]/.test(n) ? "ar" : "en"; Q.fitLid(lidName); } };
   const bend = () => Q.bendLid(photo, plane);
   new ResizeObserver(bend).observe(photo);
   document.fonts.ready.then(() => Q.fitLid(lidName));
-  const HOLD = 1500, DRAIN = 700;
-  let ink = 0, holding = false, last = 0, raf = 0, printed = false;
-  const paintInk = () => { const v = ink.toFixed(1); lidName.style.setProperty("--ink", v); hold.style.setProperty("--ink", v); };
-  function inkFrame(now) {
-    raf = 0; const dt = Math.min(64, now - last) / tempo(); last = now;
-    if (holding) ink = Math.min(100, ink + dt / HOLD * 100); else if (!printed) ink = Math.max(0, ink - dt / DRAIN * 100);
-    paintInk();
-    if (ink >= 100 && !printed) return finishPrint();
-    if (holding || (!printed && ink > 0)) raf = requestAnimationFrame(inkFrame);
-  }
-  const loop = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(inkFrame); } };
-  function finishPrint() {
-    printed = true; holding = false; hold.classList.remove("is-holding"); hold.classList.add("is-done");
-    holdT.dataset.ar = "انطبع، عيدها"; holdT.dataset.en = "Printed, again"; holdT.textContent = T(holdT.dataset.ar, holdT.dataset.en);
-    doneText();
-    buzz(18);
-    if (!reduce.matches) photo.animate([{ transform: "scale(1)" }, { transform: "scale(1.015)" }, { transform: "scale(1)" }], { duration: 520 * tempo(), easing: "cubic-bezier(0.16,1,0.3,1)" });
-  }
-  function doneText() {
-    holdT.textContent = T(holdT.dataset.ar, holdT.dataset.en);
-    const n = lidName.textContent;
-    done.replaceChildren(...(Q.isEn() ? ["“", bdi(n), "” is printed. That is how we print every box."] : ["انطبع «", bdi(n), "». هيچ بالضبط نطبع كل علبة."]));
-  }
-  function startHold() {
-    if (printed) {   // a second press starts over: the lid comes clean, then prints again
-      printed = false; ink = 0; paintInk(); hold.classList.remove("is-done"); done.textContent = "";
-      holdT.dataset.ar = "اضغط وطوّل"; holdT.dataset.en = "Press and hold"; holdT.textContent = T(holdT.dataset.ar, holdT.dataset.en);
-    }
-    holding = true; hold.classList.add("is-holding"); loop();
-  }
-  const stopHold = () => { if (!holding) return; holding = false; hold.classList.remove("is-holding"); loop(); };
-  hold.addEventListener("pointerdown", (e) => { if (e.button) return; e.preventDefault(); try { hold.setPointerCapture(e.pointerId); } catch {} startHold(); });
-  hold.addEventListener("pointerup", stopHold); hold.addEventListener("pointercancel", stopHold); hold.addEventListener("lostpointercapture", stopHold);
-  hold.addEventListener("contextmenu", (e) => e.preventDefault());
-  hold.addEventListener("keydown", (e) => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); startHold(); } });
-  hold.addEventListener("keyup", (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); stopHold(); } });
-  hold.addEventListener("click", (e) => e.preventDefault());
-  if (reduce.matches) { hold.addEventListener("click", () => { if (!printed) { ink = 100; paintInk(); finishPrint(); } }); }
+  const ink = (v) => lidName.style.setProperty("--ink", v.toFixed(1));
+  ink(reduce.matches ? 100 : 0);
+  once(photo, () => {
+    if (reduce.matches) return ink(100);
+    const t0 = performance.now(), ms = 2200 * tempo();
+    const step = (now) => { const t = clamp((now - t0 - 500 * tempo()) / ms); ink(100 * easeIO(t)); if (t < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }, .55);
 
-  /* ================= 3. all of Iraq: nineteen governorates, one thread, then a necklace ================= */
-  // each governorate at its capital (lat, lon), in the order the thread passes: north to south, Baghdad in the middle
+  /* ================= 3. all of Iraq: from Baghdad out to every governorate ================= */
+  // each governorate at its capital (lat, lon)
   const GOV = [
     ["دهوك", "Duhok", 36.87, 42.99], ["نينوى", "Nineveh", 36.34, 43.13], ["أربيل", "Erbil", 36.19, 44.01], ["السليمانية", "Sulaymaniyah", 35.56, 45.44],
     ["حلبجة", "Halabja", 35.18, 45.99], ["كركوك", "Kirkuk", 35.47, 44.39], ["صلاح الدين", "Salah al-Din", 34.6, 43.68], ["ديالى", "Diyala", 33.75, 44.64],
@@ -208,112 +156,89 @@ window.qiladaPage = (Q) => {
   ];
   const BAGHDAD = 9, K = 128, COS = Math.cos(33.6 * Math.PI / 180);
   const MAP = GOV.map(([, , la, lo]) => [500 + (lo - 45.385) * COS * K, 95 + (36.95 - la) * K]);
-  // the necklace: the beads hang on a curve under two clasp threads, Baghdad at the bottom with the swan pendant
-  const NECK = GOV.map((_, i) => { const a = Math.PI - (.1 * Math.PI + i * (.8 * Math.PI / 18)); return [500 + 360 * Math.cos(a), 150 + 560 * Math.sin(a)]; });
-  const iraq = $("#s-iraq"), thread = $("#iraqThread"), clasp = $("#iraqClasp"), beadsG = $("#iraqBeads"), pend = $("#iraqPendant"), nOut = $("#iraqN"), cityOut = $("#iraqCity");
-  const beads = GOV.map(([ar, en], i) => {
-    const [x, y] = MAP[i], left = x > 560 || (x > 470 && i % 2);
-    const t = svg("text", { "text-anchor": "middle", dy: "0" }); t.textContent = ar; t.dataset.ar = ar; t.dataset.en = en;
-    const g = svg("g", { class: "siraq__bead" + (i === BAGHDAD ? " is-capital" : "") });
-    g.append(svg("circle", { r: "7" }), t); beadsG.append(g);
-    return { g, c: g.firstChild, t, side: left ? 1 : -1 };
+  const [BX, BY] = MAP[BAGHDAD];
+  const far = (i) => Math.hypot(MAP[i][0] - BX, MAP[i][1] - BY);
+  // the thread reaches the nearest governorates first, then out to the edges
+  const ORDER = GOV.map((_, i) => i).filter((i) => i !== BAGHDAD).sort((a, b) => far(a) - far(b));
+  const iraq = $("#s-iraq"), nOut = $("#iraqN"), cityOut = $("#iraqCity"), list = $("#iraqList");
+  [150, 300, 460].forEach((r) => $("#iraqRings").append(svg("circle", { class: "siraq__ring", cx: BX, cy: BY, r })));
+  const rings = $$(".siraq__ring");
+  const lines = ORDER.map((i) => {
+    const [x, y] = MAP[i], mx = (BX + x) / 2, my = (BY + y) / 2, len = far(i);
+    // a soft bow, always to the same hand, so the lines read as threads rather than a diagram
+    const cx = mx + (-(y - BY) / len) * len * .07, cy = my + ((x - BX) / len) * len * .07;
+    const p = svg("path", { class: "siraq__line", d: `M${BX.toFixed(1)} ${BY.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`, pathLength: "1" });
+    $("#iraqLines").append(p); return p;
   });
-  markInto(pend, "", ["neck", "wing", "moon", "eye"]);
-  const pendInner = pend.firstElementChild;
+  const dots = GOV.map(([ar, en], i) => {
+    const [x, y] = MAP[i], cap = i === BAGHDAD;
+    const g = svg("g", { class: "siraq__dot" + (cap ? " is-capital" : "") });
+    if (cap) g.append(svg("circle", { class: "siraq__halo", cx: x, cy: y, r: 17 }));
+    g.append(svg("circle", { cx: x, cy: y, r: cap ? 8 : 6 }));
+    const t = svg("text", { x, y: cap ? y + 46 : y - 18, "text-anchor": "middle" }); t.textContent = ar; t.dataset.ar = ar; t.dataset.en = en; g.append(t);
+    $("#iraqDots").append(g); return g;
+  });
+  // the list beside the map (desktop): Baghdad first, then in the order the thread reaches them
+  const SEQ = [BAGHDAD, ...ORDER];
+  const rows = SEQ.map((i, k) => { const li = el("li", {}, [el("b", {}, [String(k + 1).padStart(2, "0")]), el("span", { "data-en": GOV[i][1] }, [GOV[i][0]])]); list.append(li); return li; });
   let iraqP = -1;
   function iraqSync() {
     const r = iraq.getBoundingClientRect(), span = r.height - innerHeight;
-    const p = span > 0 ? clamp(-r.top / span) : 1;
+    const p = reduce.matches ? 1 : span > 0 ? clamp(-r.top / span) : 1;
     if (Math.abs(p - iraqP) < .0005) return; iraqP = p;
-    const draw = clamp((p - .05) / .5), morph = easeIO(clamp((p - .6) / .26)), pendIn = clamp((p - .84) / .1);
-    const pos = MAP.map(([x, y], i) => [lerp(x, NECK[i][0], morph), lerp(y, NECK[i][1], morph)]);
-    // the thread runs through the beads lit so far, its tip between the last and the next
-    const reach = draw * (GOV.length - 1), whole = Math.floor(reach), frac = reach - whole;
-    const pts = pos.slice(0, whole + 1);
-    if (whole < GOV.length - 1) pts.push([lerp(pos[whole][0], pos[whole + 1][0], frac), lerp(pos[whole][1], pos[whole + 1][1], frac)]);
-    thread.setAttribute("d", draw > 0 ? "M" + pts.map(([x, y]) => x.toFixed(1) + " " + y.toFixed(1)).join("L") : "");
-    const lit = draw > 0 ? Math.min(GOV.length, whole + 1 + (frac > .98 ? 1 : 0)) : 0;
-    beads.forEach((b, i) => {
-      const [x, y] = pos[i], on = i < lit;
-      b.g.classList.toggle("is-on", on);
-      b.c.setAttribute("cx", x.toFixed(1)); b.c.setAttribute("cy", y.toFixed(1));
-      b.c.setAttribute("r", (lerp(i === BAGHDAD ? 11 : 8.5, i === BAGHDAD ? 16 : 12, morph)).toFixed(1));
-      b.t.setAttribute("x", (x + b.side * 0).toFixed(1)); b.t.setAttribute("y", (y - 20).toFixed(1));
-      b.t.style.opacity = String((i === lit - 1 ? 1 : on ? (i === BAGHDAD ? .9 : .42) : .2) * clamp(1 - morph * 2.5));
-    });
-    const last = lit ? GOV[lit - 1] : null;
+    const home = clamp((p - .02) / .08), spread = clamp((p - .1) / .66) * ORDER.length;
+    rings.forEach((c, k) => { const t = clamp(spread / ORDER.length * 1.4 - k * .25); c.style.opacity = String(.22 * Math.sin(Math.PI * Math.min(t, .999)) + (t >= 1 ? .08 : 0)); });
+    lines.forEach((l, k) => l.style.strokeDashoffset = String(1 - clamp(spread - k)));
+    let lit = home > .5 ? 1 : 0, cur = home > .5 ? BAGHDAD : -1;
+    dots[BAGHDAD].classList.toggle("is-on", home > .5);
+    ORDER.forEach((i, k) => { const on = spread - k >= .96; dots[i].classList.toggle("is-on", on); if (on) { lit++; cur = i; } });
+    dots.forEach((d, i) => d.classList.toggle("is-cur", i === cur && i !== BAGHDAD));
+    rows.forEach((li, k) => li.classList.toggle("is-on", k < lit));
     nOut.textContent = String(lit);
-    cityOut.textContent = morph > .4 ? T("محافظة، خيط واحد", "governorates, one thread") : last ? T(last[0], last[1]) : "";
-    // the clasp threads rise from the two end beads as the necklace forms
-    const a = pos[0], z = pos[GOV.length - 1];
-    clasp.setAttribute("d", `M${a[0].toFixed(1)} ${a[1].toFixed(1)}C${(a[0] - 30).toFixed(1)} ${(a[1] - 90).toFixed(1)} 330 60 400 30M${z[0].toFixed(1)} ${z[1].toFixed(1)}C${(z[0] + 30).toFixed(1)} ${(z[1] - 90).toFixed(1)} 670 60 600 30`);
-    clasp.style.opacity = String(morph);
-    const [bx, by] = pos[BAGHDAD], s = .15;
-    pendInner.setAttribute("transform", `translate(${(bx - MW * s / 2).toFixed(1)} ${(by + 18).toFixed(1)}) scale(${s})`);
-    pend.style.opacity = String(pendIn);
-    iraq.classList.toggle("is-going", p > .02);
-    iraq.classList.toggle("is-done", pendIn > .6);
+    cityOut.textContent = lit === GOV.length ? T("كل العراق", "All of Iraq") : cur >= 0 ? T(GOV[cur][0], GOV[cur][1]) : "";
+    iraq.classList.toggle("is-done", lit === GOV.length && p > .8);
   }
-  document.addEventListener("qilada:lang", () => { beads.forEach((b) => { b.t.textContent = T(b.t.dataset.ar, b.t.dataset.en); }); iraqP = -1; iraqSync(); });
+  document.addEventListener("qilada:lang", () => { dots.forEach((g) => { const t = g.querySelector("text"); t.textContent = T(t.dataset.ar, t.dataset.en); }); iraqP = -1; iraqSync(); });
 
-  /* ================= 4. the swans: bring them together and they draw a heart ================= */
-  const stage = $("#swanStage"), range = $("#swanRange"), sec = $("#s-swans"), metOut = $("#swanMet");
+  /* ================= 4. the swans: they come together as the page comes down, and draw a heart ================= */
+  const stage = $("#swanStage"), sec = $("#s-swans"), metOut = $("#swanMet");
   const L = $("#swanL"), R = $("#swanR");
   markInto(L, `translate(${MW} 0) scale(-1 1)`); markInto(R, `translate(${MW} 0)`);   // as in the signature: the two necks meet at the bottom and their heads make the heart's two lobes
   $("#heartGlow").setAttribute("d", "M588 990C210 780 -40 540 30 300C90 70 420 10 588 230C756 10 1086 70 1146 300C1216 540 966 780 588 990Z");
   const GAP = 290;
   const swans = {
-    d: 0, met: false,
-    set(v, from) {
-      this.d = clamp(v);
-      const o = (1 - this.d), tilt = 9 * o;
+    d: -1, met: false,
+    set(v) {
+      v = clamp(v); if (Math.abs(v - this.d) < .001) return; this.d = v;
+      const o = 1 - easeIO(v), tilt = 9 * o;
       L.setAttribute("transform", `translate(${(-GAP * o).toFixed(1)} 0) rotate(${(-tilt).toFixed(2)} ${MW / 2} 900)`);
       R.setAttribute("transform", `translate(${(GAP * o).toFixed(1)} 0) rotate(${tilt.toFixed(2)} ${MW * 1.5} 900)`);
-      if (from !== "range") range.value = String(Math.round(this.d * 100));
-      range.style.setProperty("--v", Math.round(this.d * 100) + "%");
-      range.setAttribute("aria-valuetext", this.d >= .97 ? T("التقتا", "Together") : T(`${Math.round(this.d * 100)}٪`, `${Math.round(this.d * 100)}%`));
-      if (this.d >= .97 && !this.met) this.meet(); else if (this.d < .8 && this.met) { this.met = false; sec.classList.remove("is-met"); metOut.textContent = ""; }
-    },
-    meet() {
-      this.met = true; sec.classList.add("is-met"); this.say();
-      if (this.d < 1) this.glide(1);
-      buzz([12, 60, 18]);
+      if (v >= .995 && !this.met) { this.met = true; sec.classList.add("is-met"); this.say(); }
+      else if (v < .8 && this.met) { this.met = false; sec.classList.remove("is-met"); metOut.textContent = ""; }
     },
     say() {
       const n = shown();
       metOut.replaceChildren(...(n ? (Q.isEn() ? ["Our heart, and our promise to ", bdi(n), "."] : ["هذا قلبنا، وهذا وعدنا لـ", bdi(n), "."]) : [T("هذا قلبنا، وهذا وعدنا.", "Our heart, and our promise.")]));
     },
-    glide(to, ms = 500) {
-      if (reduce.matches) return this.set(to);
-      const from = this.d, t0 = performance.now();
-      const step = (now) => { const t = clamp((now - t0) / (ms * tempo())); this.set(lerp(from, to, 1 - Math.pow(1 - t, 3))); if (t < 1) requestAnimationFrame(step); };
-      requestAnimationFrame(step);
-    },
   };
-  swans.set(0);
-  range.addEventListener("input", () => swans.set(+range.value / 100, "range"));
-  // drag on the stage: whichever swan you take, moving it toward the other brings them closer
-  let drag = null;
-  stage.addEventListener("pointerdown", (e) => { if (e.button) return; const r = stage.getBoundingClientRect();
-    drag = { x: e.clientX, d: swans.d, side: e.clientX < r.left + r.width / 2 ? 1 : -1, w: r.width * .38, id: e.pointerId }; stage.classList.add("is-drag"); nudged = true; });
-  addEventListener("pointermove", (e) => { if (!drag || e.pointerId !== drag.id) return; swans.set(drag.d + (e.clientX - drag.x) * drag.side / drag.w); });
-  const endDrag = () => { if (!drag) return; drag = null; stage.classList.remove("is-drag"); };
-  addEventListener("pointerup", endDrag); addEventListener("pointercancel", endDrag);
-  // the first time the stage is seen, the swans lean toward each other once and back: an invitation to finish the move
-  let nudged = false;
-  new IntersectionObserver(([e]) => { if (!e.isIntersecting || nudged || reduce.matches) return; nudged = true;
-    setTimeout(() => { if (swans.d === 0) { swans.glide(.22, 700); setTimeout(() => { if (!drag && swans.d <= .23) swans.glide(0, 800); }, 850 * tempo()); } }, 500);
-  }, { threshold: .6 }).observe(stage);
+  function swanSync() {
+    const r = stage.getBoundingClientRect();
+    // apart when the stage enters at the bottom; together by the time its middle reaches the middle of the screen
+    swans.set(reduce.matches ? 1 : (innerHeight * .95 - r.top) / (innerHeight * .45 + r.height * .5));
+  }
+
+  /* ================= 6. the signature draws once ================= */
+  once($("#sign"), () => $("#sign").classList.add("is-signed"), .8);
 
   /* ================= one frame loop for everything that follows the scroll ================= */
   let ticking = false;
-  const onScroll = () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; railSync(); iraqSync(); }); };
-  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", () => { iraqP = -1; onScroll(); });
+  const onScroll = () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; railSync(); roomSync(); iraqSync(); swanSync(); }); };
+  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", () => { iraqP = roomP = -1; onScroll(); });
   addEventListener("load", () => window.qiladaLenis?.on("scroll", onScroll));
   setTimeout(() => window.qiladaLenis?.on("scroll", onScroll), 3000);
   desk.addEventListener("change", onScroll);
 
   paintName();
-  document.addEventListener("qilada:lang", () => { if (name) input.value = shown(); paintName(); if (printed) doneText(); onScroll(); });
+  document.addEventListener("qilada:lang", () => { if (name) input.value = shown(); paintName(); onScroll(); });
   onScroll();
 };

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>قصتنا — قلادة</title>
-<link rel="stylesheet" href="site.71ea3db9.css">
+<link rel="stylesheet" href="site.8410f5e1.css">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="قصة قلادة: من غرفة صغيرة ودفتر رسومات ببغداد، إلى قطع فضة 925 توصل لكل محافظات العراق. قصة تبدي باسم شخص تحبه.">
 <meta name="theme-color" content="#5E0105">
@@ -197,7 +197,7 @@
 </div>
 
 <main id="main" class="story-page">
-  <!-- the thread down the page: one bead per chapter (desktop), a silver line under the header (phone) -->
+  <!-- the thread down the page: one bead per chapter (desktop), a hairline under the header (phone) -->
   <nav class="srail" id="srail" aria-label="فصول القصة" data-en-label="The story's chapters">
     <span class="srail__line" aria-hidden="true"><i id="srailFill"></i></span>
     <ol>
@@ -205,32 +205,35 @@
       <li><a href="#s-room"><b aria-hidden="true"></b><span data-en="The room">الغرفة</span></a></li>
       <li><a href="#s-first"><b aria-hidden="true"></b><span data-en="The first piece">أول قطعة</span></a></li>
       <li><a href="#s-iraq"><b aria-hidden="true"></b><span data-en="All of Iraq">كل العراق</span></a></li>
-      <li><a href="#s-swans"><b aria-hidden="true"></b><span data-en="The swan">البجعة</span></a></li>
+      <li><a href="#s-swans"><b aria-hidden="true"></b><span data-en="The swans">البجعتين</span></a></li>
+      <li><a href="#s-promise"><b aria-hidden="true"></b><span data-en="Our pledge">الميثاق</span></a></li>
       <li><a href="#s-yours"><b aria-hidden="true"></b><span data-en="Your chapter">فصلك</span></a></li>
     </ol>
   </nav>
 
-  <!-- ================= 0. A NAME: the visitor brings someone into the story (deep wine, the rug faint behind) ================= -->
+  <!-- ================= 0. A NAME, written on a gift card (deep wine) ================= -->
   <section class="sopen" id="s-open" aria-labelledby="t-open" data-season-host>
     <div class="chero__rug" aria-hidden="true"></div>
     <div class="sopen__in" data-hero>
       <p class="skick" data-reveal="fade" data-hero data-en="Our story">قصتنا</p>
       <h1 class="sopen__t" id="t-open" data-reveal="lines" data-hero data-en="Every Qilada begins with a name.">كل قلادة تبدي باسم.</h1>
-      <p class="sopen__p" data-reveal="rise" data-hero data-reveal-delay="200" data-en="Before we tell you our story, write the name of the first person who comes to mind. They will walk with us to the end.">قبل ما نحچيلك قصتنا، اكتب اسم أول شخص يجي على بالك هسه. راح يمشي ويانا للآخر.</p>
-      <form class="sname" id="sname" data-reveal="rise" data-hero data-reveal-delay="320" novalidate>
-        <label class="q-sr" for="sname-in" data-en="A name">الاسم</label>
-        <div class="sname__field">
-          <input id="sname-in" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="اسم شخص تحبه" data-en-placeholder="Someone you love">
-          <button class="q-btn q-btn--on-band" type="submit"><span data-en="Begin">ابدي القصة</span><svg class="q-ico q-ico--s q-ico--dir" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <p class="sopen__p" data-reveal="rise" data-hero data-reveal-delay="200" data-en="Before we tell you our story, write the name of the first person who comes to mind. They will walk with us to the end.">قبل ما نحچيلك قصتنا، اكتب اسم أول شخص يجي على بالك. راح يمشي ويانا للآخر.</p>
+      <form class="sname sgift" id="sname" data-reveal="rise" data-hero data-reveal-delay="320" novalidate>
+        <p class="sgift__kick" aria-hidden="true"><span data-en="A gift card">بطاقة إهداء</span></p>
+        <label class="sgift__to" for="sname-in" data-en="To">إلى</label>
+        <input class="sgift__in" id="sname-in" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="اسم من تحب" data-en-placeholder="Someone you love">
+        <div class="sgift__quick" id="snameQuick" role="group" aria-label="أسماء جاهزة" data-en-label="Ready names"></div>
+        <div class="sgift__foot">
+          <button class="sgift__skip" type="button" id="snameSkip" data-en="Go on without a name">كمّل بلا اسم</button>
+          <button class="sgift__go" type="submit"><span data-en="Begin the story">ابدي القصة</span><svg class="q-ico q-ico--s q-ico--dir" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
-        <div class="sname__quick" id="snameQuick" role="group" aria-label="أسماء جاهزة" data-en-label="Ready names"></div>
-        <p class="sname__note"><button class="sname__skip" type="button" id="snameSkip" data-en="Go on without a name">كمّل بلا اسم</button><span data-en="The name stays on your device only.">الاسم يبقى بجهازك بس.</span></p>
       </form>
+      <p class="sopen__note" data-reveal="fade" data-hero data-reveal-delay="420" data-en="The name stays on your device only.">الاسم يبقى بجهازك بس.</p>
     </div>
     <a class="sopen__down" href="#s-room" aria-label="انزل للفصل الأول" data-en-label="Down to chapter one"><span data-en="Scroll">انزل</span><i aria-hidden="true"></i></a>
   </section>
 
-  <!-- ================= 1. THE ROOM: a dark room, a lamp in the visitor's hand ================= -->
+  <!-- ================= 1. THE ROOM: the light comes up by itself as you scroll (the one night-dark chapter) ================= -->
   <section class="sroom" id="s-room" aria-labelledby="t-room">
     <header class="schap" data-reveal="rise">
       <p class="schap__n"><b>01</b><span data-en="A small room">غرفة صغيرة</span></p>
@@ -240,7 +243,6 @@
       <div class="sroom__text">
         <p data-reveal="rise" data-en="For six months Qilada was only a small notebook on Ammar Al-Zubaidi's desk: drawings of pieces, names, and one idea on every page. A piece should become a memory, not just an ornament.">لستة أشهر، قلادة چانت مجرد دفتر صغير على طاولة عمار الزبيدي: رسومات قطع، وأسامي، وفكرة وحدة تتكرر بكل صفحة: القطعة لازم تصير ذكرى، مو بس زينة.</p>
         <p data-reveal="rise" data-reveal-delay="120" data-en="In the summer of 2025 he began. He designed, photographed and posted, and made every order by hand: he wrapped each box himself and wrote each card in his own hand.">بصيف 2025 توكّل على الله وبدا. يصمم ويصوّر وينشر، ويجهّز كل طلب بإيده: يلف العلبة بنفسه، ويكتب الكارت بخطه.</p>
-        <button class="sroom__lamp q-link" type="button" id="lampBtn" aria-pressed="false"><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-diamond"/></svg><span data-en="Turn the light on">شعّل الضوء</span></button>
       </div>
       <div class="sroom__scene" id="room" role="img" aria-label="طاولة عمار: دفتر رسومات، يد تحط قلادة بعلبتها، وكارت مكتوب بخط اليد" data-en-label="Ammar's desk: a sketchbook, a hand placing a necklace in its box, and a handwritten card">
         <div class="desk">
@@ -260,36 +262,40 @@
           <figure class="desk__photo is-b"><img src="img/story/room-card.webp" alt="" width="640" height="800" loading="lazy" decoding="async"></figure>
         </div>
         <div class="sroom__dark" aria-hidden="true"></div>
-        <p class="sroom__hint" id="roomHint" aria-hidden="true"><span data-en="The room is dark. Move the light with your hand.">الغرفة مظلمة. حرّك الضوء بإيدك.</span></p>
       </div>
     </div>
   </section>
 
-  <!-- ================= 2. THE FIRST PIECE: a mother's name; the visitor presses and holds to print their own on the real box ================= -->
+  <!-- ================= 2. THE FIRST PIECE, shown like a museum piece in a double frame (beige) ================= -->
   <section class="sec sec--beige sfirst" id="s-first" aria-labelledby="t-first">
     <header class="schap" data-reveal="rise">
       <p class="schap__n"><b>02</b><span data-en="The first piece">أول قطعة</span></p>
       <h2 class="schap__t" id="t-first" data-en="The first piece carried a mother's name">أول قطعة چانت باسم أم</h2>
     </header>
     <div class="sfirst__grid">
+      <figure class="sexhibit" data-reveal="rise">
+        <div class="sexhibit__frame">
+          <div class="sfirst__box">
+            <img src="img/home/box-sm.webp" srcset="img/home/box-sm.webp 700w, img/home/box.webp 1100w" sizes="(min-width: 1000px) 28rem, 85vw" alt="علبة قلادة الكريمية على حرير أحمر" data-en-alt="Qilada's cream box on red silk" width="1100" height="1375" loading="lazy" decoding="async">
+            <div class="boxtry__plane" id="firstPlane" aria-hidden="true"><span class="boxtry__name sfirst__name" id="firstName"></span></div>
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="lidThin" x="-5%" y="-5%" width="110%" height="110%"><feMorphology operator="erode" radius="1.1"/></filter></svg>
+          </div>
+        </div>
+        <figcaption class="slabel">
+          <span class="slabel__no">N° 001</span>
+          <span class="slabel__t" data-en="A necklace with a mother's name">قلادة باسم أم</span>
+          <span class="slabel__meta"><span data-en="925 silver">فضة عيار 925</span><i aria-hidden="true"></i><span data-en="The name printed on the lid">الاسم مطبوع على الغطا</span><i aria-hidden="true"></i><span data-en="Mother's Day">عيد الأم</span></span>
+        </figcaption>
+      </figure>
       <div class="sfirst__text">
         <p data-reveal="rise" data-en="The first piece to leave that room was a necklace with a mother's name on it. Her son gave it to her on Mother's Day. Since then, every piece of ours begins with a name.">أول قطعة طلعت من ذيچ الغرفة چانت قلادة عليها اسم أم. ابنها أهداها إلها بعيد الأم. ومن يومها، كل قطعة عدنا تبدي باسم.</p>
-        <p class="sfirst__try" data-reveal="rise" data-reveal-delay="120"><span id="firstAsk"></span></p>
-        <button class="shold" type="button" id="holdBtn" data-reveal="rise" data-reveal-delay="200">
-          <svg class="shold__ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle class="shold__p" id="holdP" cx="24" cy="24" r="21" pathLength="1"/></svg>
-          <span class="shold__t" id="holdT" data-en="Press and hold">اضغط وطوّل</span>
-        </button>
-        <p class="sfirst__done" id="firstDone" aria-live="polite"></p>
+        <p data-reveal="rise" data-reveal-delay="100" data-en="The name is printed on the lid of the box in a matte silver, letter by letter, so the gift is read before it is opened.">الاسم ينطبع على غطا العلبة بفضي مطفي، حرف حرف، فالهدية تنقرا قبل ما تنفتح.</p>
+        <p class="sfirst__try" id="firstAsk" data-reveal="rise" data-reveal-delay="200"></p>
       </div>
-      <figure class="sfirst__box" data-reveal="curtain">
-        <img src="img/home/box-sm.webp" srcset="img/home/box-sm.webp 700w, img/home/box.webp 1100w" sizes="(min-width: 1000px) 30rem, 90vw" alt="علبة قلادة الكريمية على حرير أحمر" data-en-alt="Qilada's cream box on red silk" width="1100" height="1375" loading="lazy" decoding="async">
-        <div class="boxtry__plane" id="firstPlane" aria-hidden="true"><span class="boxtry__name sfirst__name" id="firstName"></span></div>
-        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="lidThin" x="-5%" y="-5%" width="110%" height="110%"><feMorphology operator="erode" radius="1.1"/></filter></svg>
-      </figure>
     </div>
   </section>
 
-  <!-- ================= 3. ALL OF IRAQ: nineteen governorates on one silver thread, then the thread becomes a necklace (red, pinned while it plays) ================= -->
+  <!-- ================= 3. ALL OF IRAQ: from Baghdad out to every governorate, one hairline at a time (wine, pinned while it plays) ================= -->
   <section class="siraq" id="s-iraq" aria-labelledby="t-iraq">
     <div class="siraq__pin">
       <header class="schap schap--on-red">
@@ -297,21 +303,22 @@
         <h2 class="schap__t" id="t-iraq" data-en="The room became a workshop">الغرفة صارت ورشة</h2>
         <p class="siraq__p" data-en="Little by little the one person became a team: someone to choose the pieces and care for them, someone to tell their stories, and someone to bring them to your door.">شوي شوي، الشخص الواحد صار فريق: واحد يختار القطع ويعتني بيها، وواحد يحچي حكاياتها، وواحد يوصّلها لباب بيتك.</p>
       </header>
-      <div class="siraq__stage">
-        <svg class="siraq__map" id="iraqMap" viewBox="0 0 1000 1000" role="img" aria-labelledby="iraqCap">
-          <path class="siraq__clasp" id="iraqClasp" d=""/>
-          <path class="siraq__thread" id="iraqThread" d=""/>
-          <g id="iraqBeads"></g>
-          <g class="siraq__pendant" id="iraqPendant"></g>
-        </svg>
-        <div class="siraq__count" aria-hidden="true"><b id="iraqN">0</b><span id="iraqCity"></span></div>
+      <div class="siraq__body">
+        <div class="siraq__stage">
+          <svg class="siraq__map" id="iraqMap" viewBox="190 40 620 920" role="img" aria-labelledby="iraqCap">
+            <g id="iraqRings"></g>
+            <g id="iraqLines"></g>
+            <g id="iraqDots"></g>
+          </svg>
+          <div class="siraq__count" aria-hidden="true"><p><b id="iraqN">0</b><small>/ 19</small></p><span id="iraqCity"></span></div>
+        </div>
+        <ol class="siraq__list" id="iraqList" aria-hidden="true"></ol>
       </div>
-      <p class="siraq__cap" id="iraqCap"><span id="iraqCapT" data-en="Nineteen governorates, one thread. That is how Iraq became a necklace.">تسعطعش محافظة، وخيط واحد. هيچ صار العراق قلادة.</span></p>
-      <p class="siraq__hint" id="iraqHint" aria-hidden="true"><span data-en="Scroll slowly">انزل على مهلك</span></p>
+      <p class="siraq__cap" id="iraqCap" data-en="From Baghdad to all nineteen governorates, wrapped by hand, to your door.">من بغداد لكل التسعطعش محافظة، ملفوفة باليد، ولباب بيتك.</p>
     </div>
   </section>
 
-  <!-- ================= 4. THE SWAN: the visitor brings two swans together until they draw a heart (beige) ================= -->
+  <!-- ================= 4. THE SWANS: they come together as you scroll (beige) ================= -->
   <section class="sec sec--beige sswans" id="s-swans" aria-labelledby="t-swans">
     <header class="schap" data-reveal="rise">
       <p class="schap__n"><b>04</b><span data-en="A new chapter">فصل جديد</span></p>
@@ -326,41 +333,60 @@
       </svg>
       <p class="sswans__met" id="swanMet" aria-live="polite"></p>
     </div>
-    <div class="sswans__ctl">
-      <label for="swanRange" class="sswans__lab" data-en="Bring the two swans together">قرّب البجعتين لبعض</label>
-      <input type="range" id="swanRange" min="0" max="100" value="0" dir="ltr">
-    </div>
   </section>
 
-  <!-- ================= 5. WHAT WE PROMISE (red) ================= -->
-  <section class="sec sec--red spromise" aria-labelledby="t-promise">
-    <header class="sec__head">
-      <h2 class="sec__t" id="t-promise" data-reveal="lines" data-en="What we promise you">شنو نوعدك</h2>
+  <!-- ================= 5. THE QILADA PLEDGE: three matching cards, each tied to the craft (wine) ================= -->
+  <section class="sec spact" id="s-promise" aria-labelledby="t-promise">
+    <header class="schap schap--on-red" data-reveal="rise">
+      <p class="schap__n"><span data-en="The Qilada pledge">ميثاق قلادة</span></p>
+      <h2 class="schap__t" id="t-promise" data-en="Three promises, in every piece">ثلاث وعود، بكل قطعة</h2>
     </header>
-    <ol class="spromise__list" data-reveal="stagger">
-      <li><b data-en="Feeling">العاطفة</b><p data-en="Pieces that say love and thanks honestly, so every gift becomes a memory.">قطع تعبّر بصدق عن الحب والتقدير، فتصير كل هدية ذكرى.</p></li>
-      <li><b data-en="Elegance">الأناقة</b><p data-en="Modern, refined designs, Iraqi at heart.">تصاميم معاصرة وراقية، وعراقية بالروح.</p></li>
-      <li><b data-en="Craft">البراعة</b><p data-en="Fine 925 silver work and careful wrapping, a whole gift from start to finish.">صياغة فضة 925 دقيقة وتغليف فاخر، هدية كاملة من أولها لآخرها.</p></li>
+    <ol class="spact__list" data-reveal="stagger">
+      <li class="spact__card">
+        <span class="spact__n" aria-hidden="true">I</span>
+        <h3 data-en="Feeling">العاطفة</h3>
+        <i class="spact__rule" aria-hidden="true"></i>
+        <p data-en="Pieces that say love and thanks honestly, so every gift becomes a memory.">قطع تعبّر بصدق عن الحب والتقدير، فتصير كل هدية ذكرى.</p>
+        <p class="spact__craft" data-en="The name of the one you love printed on the lid, and a song by QR inside the box.">اسم اللي تحبه مطبوع على الغطا، وأغنية بـ QR داخل البوكس.</p>
+      </li>
+      <li class="spact__card">
+        <span class="spact__n" aria-hidden="true">II</span>
+        <h3 data-en="Elegance">الأناقة</h3>
+        <i class="spact__rule" aria-hidden="true"></i>
+        <p data-en="Modern, refined designs, Iraqi at heart.">تصاميم معاصرة وراقية، وعراقية بالروح.</p>
+        <p class="spact__craft" data-en="Quiet lines, made to be worn every day and to suit every occasion.">خطوط هادئة، تنلبس كل يوم وتليق بكل مناسبة.</p>
+      </li>
+      <li class="spact__card">
+        <span class="spact__n" aria-hidden="true">III</span>
+        <h3 data-en="Craft">البراعة</h3>
+        <i class="spact__rule" aria-hidden="true"></i>
+        <p data-en="Fine work and careful wrapping, a whole gift from start to finish.">صياغة دقيقة وتغليف فاخر، هدية كاملة من أولها لآخرها.</p>
+        <p class="spact__craft" data-en="925 silver, a precise print, and a box that arrives ready to give.">فضة عيار 925، طباعة دقيقة، وعلبة توصلك جاهزة للإهداء.</p>
+      </li>
     </ol>
   </section>
 
-  <!-- ================= 6. YOUR CHAPTER: our story ends, theirs begins (deep wine) ================= -->
-  <section class="syours" id="s-yours" aria-labelledby="t-yours">
+  <!-- ================= 6. YOUR CHAPTER: a letter signed by Ammar, and one quiet invitation (beige) ================= -->
+  <section class="sec sec--beige syours" id="s-yours" aria-labelledby="t-yours">
     <div class="syours__grid">
-      <figure class="syours__photo" data-reveal="curtain"><img src="img/story/yours.webp" alt="علبة قلادة مكتوب عليها غزالتي وقلادة الغزال" data-en-alt="A Qilada box printed with a name, and the deer necklace" width="900" height="1125" loading="lazy" decoding="async"></figure>
+      <figure class="syours__photo" data-reveal="rise"><div class="syours__frame"><img src="img/story/yours.webp" alt="علبة قلادة مكتوب عليها غزالتي وقلادة الغزال" data-en-alt="A Qilada box printed with a name, and the deer necklace" width="900" height="1125" loading="lazy" decoding="async"></div></figure>
       <div class="syours__text">
-        <p class="schap__n schap__n--on-red"><b>05</b><span data-en="Your chapter">فصلك</span></p>
+        <p class="schap__n"><b>05</b><span data-en="Your chapter">فصلك</span></p>
         <h2 class="syours__t" id="t-yours" data-reveal="lines"></h2>
-        <div class="scard" data-reveal="rise" data-reveal-delay="150">
-          <p class="scard__to" id="cardTo"></p>
-          <p class="scard__body" data-en="Every piece of ours is made to stay with you for years, and to bring back the ones you love each time you wear it.">كل قطعة عدنا تنسوى حتى تبقى وياك سنين، وكل ما تلبسها تذكّرك باللي تحبهم.</p>
-          <p class="scard__from" data-en="Ammar Al-Zubaidi, founder of Qilada">عمار الزبيدي، مؤسس قلادة</p>
+        <div class="sletter" data-reveal="rise" data-reveal-delay="150">
+          <p class="sletter__to" id="cardTo"></p>
+          <p class="sletter__body" data-en="Every piece of ours is made to stay with you for years, and to bring back the ones you love each time you wear it.">كل قطعة عدنا تنسوى حتى تبقى وياك سنين، وكل ما تلبسها تذكّرك باللي تحبهم.</p>
+          <div class="ssign" id="sign">
+            <span class="ssign__name" data-en="Ammar Al-Zubaidi">عمار الزبيدي</span>
+            <svg class="ssign__flourish" viewBox="0 0 220 36" aria-hidden="true"><path pathLength="1" d="M214 22C180 30 150 8 118 18S70 34 44 20 12 12 4 26"/></svg>
+            <span class="ssign__role" data-en="Founder of Qilada">مؤسس قلادة</span>
+          </div>
         </div>
         <div class="syours__actions" data-reveal="rise" data-reveal-delay="250">
-          <a class="q-btn q-btn--on-band" href="collection.html" id="yoursGo"><span id="yoursGoT"></span><svg class="q-ico q-ico--s q-ico--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="q-btn q-btn--ghost syours__wa" href="https://wa.me/9647749900735" target="_blank" rel="noopener noreferrer"><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-en="Talk to us">احچي ويانا</span></a>
+          <a class="slink slink--main" href="collection.html" id="yoursGo"><span id="yoursGoT"></span><svg class="q-ico q-ico--s q-ico--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="slink" href="https://wa.me/9647749900735" target="_blank" rel="noopener noreferrer"><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-en="Talk to us">احچي ويانا</span></a>
         </div>
-        <button class="sname__skip syours__again" type="button" id="nameAgain" data-en="Write another name">اكتب اسم ثاني</button>
+        <button class="sgift__skip syours__again" type="button" id="nameAgain" data-en="Write another name">اكتب اسم ثاني</button>
       </div>
     </div>
   </section>
@@ -430,7 +456,7 @@
 </dialog>
 <div class="q-toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="story.js?v=4b4afb03"></script>
+<script src="story.js?v=f71dac14"></script>
 <script src="site.js?v=22583746"></script>
 </body>
 </html>
