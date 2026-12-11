@@ -112,6 +112,9 @@
   function openDrawer(id) {
     const d = document.getElementById(id); if (!d || d.open) return;
     d.showModal(); d.scrollLeft = d.scrollTop = 0; window.qiladaLenis?.stop();
+    // the browser puts the focus on the first button (the ×) and rings it in a square; the panel itself takes the focus instead,
+    // so nothing is ringed on opening. The ring still shows the moment the visitor moves with the keyboard (Tab).
+    const panel = $(".q-drawer__panel", d); if (panel) { panel.tabIndex = -1; panel.focus({ preventScroll: true }); }
     d.dispatchEvent(new Event("qilada:open"));
     requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add("is-open")));
   }
@@ -177,7 +180,7 @@
   function setPers(k, v) { persAll[k] = { ...pers(k), ...v }; store.set("q-pers", persAll); }
   function renderBag() {
     const n = pieces();
-    count.textContent = n || ""; $("#bagN").textContent = n ? `(${n})` : "";
+    count.textContent = n || ""; $("#bagN").textContent = n ? `(${n})` : ""; const bm = $("#bagMenuN"); if (bm) bm.textContent = n || "";
     const body = $("#bagBody"), foot = $("#bagFoot");
     if (!n) {
       editing = false; body.classList.remove("is-editing");
