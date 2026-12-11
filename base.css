@@ -4,7 +4,8 @@
    ============================================================ */
 * { box-sizing: border-box; min-inline-size: 0; }
 html, body { overflow-x: clip; max-inline-size: 100%; overscroll-behavior-x: none; }
-html { scroll-padding-top: calc(var(--q-header-h) + .5rem); scrollbar-gutter: stable; background: var(--q-red-deep); }
+html { scroll-padding-top: calc(var(--q-header-h) + .5rem); scrollbar-gutter: stable; background: var(--q-red-deep);
+  scrollbar-color: color-mix(in srgb, var(--red) 45%, var(--beige)) var(--beige); }   /* the track is beige, like most of the page: no thin wine line beside the beige sections */
 /* one ground under everything: the footer's deep wine. Every band paints its own colour, so the page never shows cream past the last one
    (a phone's pull past the end, a short page, the browser bar tinted by the page) */
 body { margin: 0; touch-action: manipulation; background: var(--q-red-deep); }

@@ -128,8 +128,8 @@ window.qiladaPage = (Q) => {
   });
   document.fonts.ready.then(fit);
   let saveT;
-  const save = () => { Q.store.set("q-engrave", clean(input.value)); document.dispatchEvent(new CustomEvent("qilada:engrave")); };   // the bag shows it
-  input.addEventListener("input", () => { paint(); clearTimeout(saveT); saveT = setTimeout(save, 300); });   // the order form picks it up later
+  const save = () => Q.store.set("q-engrave", clean(input.value));   // kept for this box only: the home page toy, never carried into an order
+  input.addEventListener("input", () => { paint(); clearTimeout(saveT); saveT = setTimeout(save, 300); });
   input.addEventListener("keydown", (e) => { if (e.key === " ") e.preventDefault(); if (e.key === "Enter") { e.preventDefault(); input.blur(); } });
   // when the keyboard opens, lift the page so the field sits under the header and the lid shows below it: the name is seen as it is typed
   input.addEventListener("focus", () => {

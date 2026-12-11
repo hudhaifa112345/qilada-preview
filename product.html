@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>القطعة — قلادة</title>
-<link rel="stylesheet" href="site.ad9ef084.css">
+<link rel="stylesheet" href="site.1a7757c8.css">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="قطعة من قلادة: فضة عيار 925، نقش الاسم على العلبة وأغنية QR مشمولة، وتوصيل مجاني لكل محافظات العراق.">
+<meta name="description" content="قطعة من قلادة: فضة عيار 925 بعلبة هدية، ونقش وأغنية QR إذا تحب، وتوصيل مجاني لكل محافظات العراق.">
 <meta name="theme-color" content="#5E0105">
 <link rel="icon" href="logo/svg/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/ohoud-mob-arabic.woff2" as="font" type="font/woff2" crossorigin>
@@ -144,7 +144,7 @@
 })();
 </script>
 </head>
-<body id="top" data-title-en="Piece — Qilada" data-order-url="board/#fields">
+<body id="top" data-title-en="Piece — Qilada">
 <!--ICONS-->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></symbol>
@@ -215,127 +215,38 @@
       <div class="pinfo">
         <p class="pinfo__note" id="pNote" hidden></p>
         <h1 class="pinfo__t" id="p-title"></h1>
-        <p class="pinfo__meta" id="pMeta"></p>
+        <p class="pprice" id="pPrice"></p>
 
-        <div class="pprice">
-          <span class="pprice__l" data-en="Price">السعر</span>
-          <p class="pprice__v" id="pPrice"></p>
-          <p class="pprice__free"><svg class="q-ico q-ico--s" aria-hidden="true"><use href="#i-truck"/></svg><span data-en="+ Free delivery to every governorate">+ توصيل مجاني لكل المحافظات</span></p>
-        </div>
-
-        <h2 class="pinfo__h" data-en="The price includes">السعر يشمل</h2>
-        <ul class="pinc">
-          <li><svg class="q-ico" aria-hidden="true"><use href="#i-diamond"/></svg><span data-en="925 sterling silver">فضة عيار 925</span></li>
-          <li><svg class="q-ico" aria-hidden="true"><use href="#i-sparkle"/></svg><span id="pPlate"></span></li>
-          <li><svg class="q-ico" aria-hidden="true"><use href="#i-gift"/></svg><span data-en="A name or a phrase engraved on the box">نقش اسم أو عبارة على العلبة</span><b data-en="Included">مشمول</b></li>
-          <li><svg class="q-ico" aria-hidden="true"><use href="#i-music"/></svg><span data-en="A song of your choice, as a QR code">أغنية QR حسب طلبك</span><b data-en="Included">مشمول</b></li>
-          <li><svg class="q-ico" aria-hidden="true"><use href="#i-truck"/></svg><span data-en="Delivery to every governorate">توصيل لكل المحافظات</span><b data-en="Free">مجاني</b></li>
-        </ul>
-
-        <div class="pfield">
-          <label for="pEngrave"><span data-en="Engraving on the box (a name or a phrase)">النقش على العلبة (اسم أو عبارة)</span><small id="pEngraveN" aria-live="polite">0/20</small></label>
-          <input id="pEngrave" maxlength="20" autocomplete="off" spellcheck="false" enterkeyhint="next" placeholder="مثلاً: زينب، أو: عمري" data-en-placeholder="e.g. Zainab, or: my love">
-        </div>
-        <div class="pfield">
-          <label for="pSong"><span data-en="The song (its name or its link)">الأغنية (اسمها أو رابطها)</span><small data-en="Optional">اختياري</small></label>
-          <input id="pSong" maxlength="160" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="مثلاً: يا ريت لكاظم الساهر" data-en-placeholder="e.g. a song title, or a YouTube link">
-        </div>
+        <!-- the piece's own touch: the engraving shows on the box lid as it is typed; the song becomes a QR code inside -->
+        <section class="ptouch" aria-labelledby="t-touch">
+          <h2 class="ptouch__t" id="t-touch" data-en="Engraved on its box">نقش على علبتها</h2>
+          <figure class="q-engrave ptouch__box" aria-hidden="true"><div class="q-engrave__lid"><span class="q-engrave__name is-sample" id="pLid">اسم من تحب</span></div></figure>
+          <div class="pfield">
+            <label for="pEngrave"><span data-en="A name or a phrase">اسم أو عبارة</span><small id="pEngraveN" aria-live="polite">0/20</small></label>
+            <input id="pEngrave" maxlength="20" autocomplete="off" spellcheck="false" enterkeyhint="next" placeholder="مثلاً: زينب، أو: عمري" data-en-placeholder="e.g. Zainab, or: my love">
+          </div>
+          <div class="pfield">
+            <label for="pSong"><span data-en="A song, as a QR code inside the box">أغنية بـ QR جوه العلبة</span><small data-en="Optional">اختياري</small></label>
+            <input id="pSong" maxlength="160" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="اسم الأغنية أو رابطها" data-en-placeholder="The song's title or link">
+          </div>
+        </section>
 
         <div class="pactions">
-          <a class="q-btn pactions__order" href="#order"><span data-en="Order now">اطلب هسه</span></a>
-          <button class="q-btn q-btn--ghost" type="button" id="pAdd"><span data-en="Add to bag">أضف للسلة</span></button>
+          <button class="q-btn" type="button" id="pAdd"><span data-en="Add to bag">أضف للسلة</span></button>
           <button class="q-icon-btn q-wish pactions__wish" type="button" id="pWish" aria-label="احفظ بالمفضلة" data-en-label="Save to wishlist"><svg class="q-ico"><use href="#i-heart"/></svg></button>
         </div>
-        <p class="pinfo__dep"><span data-en="A 10,000 IQD deposit confirms the order; the rest is paid on delivery.">عربون 10,000 د.ع يثبّت الطلب، والباقي تدفعه عند الاستلام.</span> <a href="#deposit" data-en="How does it go?">شلون يمشي الطلب؟</a></p>
+        <!-- complete the order: a small card to the bag, where the delivery details are asked for -->
+        <a class="pgo" href="bag.html" id="pGo">
+          <span class="pgo__txt"><b data-en="Complete the order">أتمم الطلب</b><span data-en="The delivery details go in on the bag page">معلومات التوصيل تكتبها بصفحة السلة</span></span>
+          <svg class="q-ico q-ico--dir" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
 
-        <dl class="pdet">
-          <div><dt data-en="Metal">الخامة</dt><dd data-en="925 sterling silver">فضة عيار 925</dd></div>
-          <div><dt data-en="Finish">الطلاء</dt><dd id="pPlate2"></dd></div>
-          <div><dt data-en="Details">التفاصيل</dt><dd id="pDetail"></dd></div>
-          <div><dt data-en="Comes in">يوصلك ويا</dt><dd data-en="Its box, a bag and a card">علبته، وكيس، وكارت</dd></div>
-          <div><dt data-en="Ready in">يجهز خلال</dt><dd data-en="One or two days after the deposit">يوم أو يومين بعد العربون</dd></div>
-        </dl>
+        <section class="pspec" aria-labelledby="t-spec">
+          <h2 class="pspec__h" id="t-spec" data-en="The piece in detail">تفاصيل القطعة</h2>
+          <table class="pspec__t"><tbody id="pSpec"></tbody></table>
+        </section>
       </div>
     </div>
-  </section>
-
-  <!-- ================= 2. THE ORDER: the details we need, the deposit, then the invoice (red band, cream paper) ================= -->
-  <section class="sec sec--red porder" id="order" aria-labelledby="t-order">
-    <header class="sec__head">
-      <h2 class="sec__t" id="t-order" data-en="Your order details">معلومات الطلب</h2>
-      <p class="sec__sub" data-en="Fill them in, then send the order to us on WhatsApp.">املاها، وبعدين أرسل الطلب إلنا بالواتساب.</p>
-    </header>
-
-    <form class="pform" id="pForm" novalidate>
-      <div class="pform__main">
-        <fieldset class="pset">
-          <legend data-en="Who receives it">المستلم</legend>
-          <div class="pfield"><label for="oName" data-en="Name">الاسم</label>
-            <input id="oName" name="name" required minlength="2" maxlength="60" autocomplete="name" enterkeyhint="next"><p class="pfield__err" id="oName-e"></p></div>
-          <div class="pfield"><label for="oPhone" data-en="Phone number">رقم الهاتف</label>
-            <input id="oPhone" name="phone" required inputmode="tel" maxlength="16" autocomplete="tel" enterkeyhint="next" placeholder="07xx xxx xxxx" dir="ltr"><p class="pfield__err" id="oPhone-e"></p></div>
-          <div class="pfield"><label for="oGov" data-en="Governorate">المحافظة</label>
-            <select id="oGov" name="gov" required autocomplete="address-level1">
-              <option value="" data-en="Choose the governorate">اختار المحافظة</option>
-              <option value="بغداد" data-en="Baghdad">بغداد</option>
-              <option value="البصرة" data-en="Basra">البصرة</option>
-              <option value="نينوى" data-en="Nineveh">نينوى</option>
-              <option value="أربيل" data-en="Erbil">أربيل</option>
-              <option value="السليمانية" data-en="Sulaymaniyah">السليمانية</option>
-              <option value="دهوك" data-en="Duhok">دهوك</option>
-              <option value="حلبجة" data-en="Halabja">حلبجة</option>
-              <option value="كركوك" data-en="Kirkuk">كركوك</option>
-              <option value="الأنبار" data-en="Anbar">الأنبار</option>
-              <option value="ديالى" data-en="Diyala">ديالى</option>
-              <option value="صلاح الدين" data-en="Salahuddin">صلاح الدين</option>
-              <option value="بابل" data-en="Babylon">بابل</option>
-              <option value="كربلاء" data-en="Karbala">كربلاء</option>
-              <option value="النجف" data-en="Najaf">النجف</option>
-              <option value="واسط" data-en="Wasit">واسط</option>
-              <option value="الديوانية" data-en="Diwaniyah">الديوانية</option>
-              <option value="ميسان" data-en="Maysan">ميسان</option>
-              <option value="ذي قار" data-en="Dhi Qar">ذي قار</option>
-              <option value="المثنى" data-en="Muthanna">المثنى</option>
-            </select><p class="pfield__err" id="oGov-e"></p></div>
-          <div class="pfield"><label for="oAddr" data-en="Address (area, street, house)">العنوان (المنطقة، الشارع، البيت)</label>
-            <input id="oAddr" name="addr" required minlength="3" maxlength="120" autocomplete="street-address" enterkeyhint="next"><p class="pfield__err" id="oAddr-e"></p></div>
-          <div class="pfield"><label for="oNear" data-en="Nearest landmark">أقرب نقطة دالة</label>
-            <input id="oNear" name="near" required minlength="2" maxlength="80" enterkeyhint="next" placeholder="مثلاً: قرب جامع ... أو مدرسة ..." data-en-placeholder="e.g. next to a mosque, a school, a shop"><p class="pfield__err" id="oNear-e"></p></div>
-        </fieldset>
-
-        <fieldset class="pset">
-          <legend data-en="Your touch">لمستك</legend>
-          <div class="pfield"><label for="oEngrave" data-en="Engrave the name">النقش باسم</label>
-            <input id="oEngrave" name="engrave" maxlength="20" autocomplete="off" spellcheck="false" enterkeyhint="next"></div>
-          <div class="pfield"><label for="oSong"><span data-en="The song">الأغنية</span><small data-en="Optional">اختياري</small></label>
-            <input id="oSong" name="song" maxlength="160" autocomplete="off" spellcheck="false" enterkeyhint="next"></div>
-        </fieldset>
-
-        <fieldset class="pset" id="deposit">
-          <legend data-en="How it goes">شلون يمشي الطلب</legend>
-          <ol class="pflow">
-            <li><b data-en="You send the order on WhatsApp">ترسل الطلب بالواتساب</b><span data-en="After “Complete the order”, one tap sends us its number and every detail.">بعد «أتمم الطلب»، بضغطة وحدة يوصلنا رقم الطلب وكل تفاصيله.</span></li>
-            <li><b data-en="We ask for the deposit">نطلب منك العربون</b><span data-en="A Qilada team member replies and asks for a 10,000 IQD deposit, and tells you how to send it.">موظف من قلادة يرد عليك ويطلب عربون 10,000 د.ع، ويكلك شلون تحوّله.</span></li>
-            <li><b data-en="We engrave and deliver">ننقش ونوصّل</b><span data-en="Once it arrives we confirm your order and start; the rest is paid on delivery.">أول ما يوصل نثبّت طلبك ونبدي، والباقي تدفعه عند الاستلام.</span></li>
-          </ol>
-          <div class="pwhy">
-            <p data-en="Why a deposit? The piece is engraved in your name: once engraved, we cannot sell it to anyone else.">ليش العربون؟ لأن القطعة تنقش باسمكم، وبعد النقش ما نكدر نبيعها لشخص ثاني.</p>
-            <p class="pwhy__pay"><span data-en="Ways to pay:">طرق التحويل:</span> <span data-en="Mastercard · Zain Cash · Asia Hawala · Athir">ماستر كارد · زين كاش · آسيا حوالة · أثير</span></p>
-          </div>
-        </fieldset>
-      </div>
-
-      <aside class="psum" aria-labelledby="t-sum">
-        <h3 class="psum__t" id="t-sum" data-en="Your order">طلبك</h3>
-        <div class="psum__item" id="sItem"></div>
-        <dl class="psum__rows" id="sRows"></dl>
-        <button class="q-btn q-btn--block psum__go" type="submit"><span data-en="Complete the order">أتمم الطلب</span></button>
-        <p class="psum__note" data-en="Nothing is paid on the site: we agree on the deposit with you on WhatsApp.">ما تدفع أي شي بالموقع: العربون نتفق عليه ويّاك بالواتساب.</p>
-      </aside>
-    </form>
-
-    <!-- the invoice: built by product.js after "complete the order" -->
-    <div class="pinv" id="pInvoice" hidden tabindex="-1"></div>
   </section>
 
   <!-- ================= 3. MORE PIECES (beige) ================= -->
@@ -412,7 +323,7 @@
 </dialog>
 <div class="q-toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="product.js?v=85a00499"></script>
-<script src="site.js?v=f1ed42a1"></script>
+<script src="product.js?v=e479debc"></script>
+<script src="site.js?v=f8e5efba"></script>
 </body>
 </html>

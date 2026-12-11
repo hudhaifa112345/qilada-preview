@@ -1,0 +1,164 @@
+/* ============================================================
+   QILADA — the bag page (phase 4): bag.html
+   Runs from site.js through window.qiladaPage, before the language is applied.
+   1 the pieces in the bag: count, remove, and each piece's engraving and song (the same ones typed on its page)
+   2 the delivery details, asked for once here: name, phone, governorate, address, nearest landmark
+   3 the account, the button, and how the order goes (the deposit is asked for on WhatsApp)
+   4 "complete the order": the fields are checked here, then an invoice is drawn; the visitor sends it to us on WhatsApp.
+     Q.saveOrder hands it to the dashboard (phase 7). Nothing personal is stored in the browser.
+   Every node is built with createElement/textContent: a name or an address can never inject markup.
+   ============================================================ */
+window.qiladaPage = (Q) => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { el, ico, T, fmt } = Q;
+  const reduce = Q.reduce;
+  const WA = "9647749900735", DEPOSIT = Q.bag.DEPOSIT;
+  $("#hdr").classList.add("is-on-dark");
+  const byK = (k) => Q.PRODUCTS.find((p) => p.k === k);
+  const nameOf = (p) => T(p.ar, p.en);
+  const money = (n) => el("span", { class: "q-price" }, [el("b", {}, [fmt(n)]), " " + T("د.ع", "IQD")]);
+  const row = (dt, dd, cls = "") => el("div", { class: cls }, [el("dt", {}, [dt]), el("dd", {}, [dd])]);
+  const clean = (s, n) => s.replace(/[<>{}\[\]\\`]/g, "").replace(/\s+/g, " ").slice(0, n);
+
+  const form = $("#bForm"), inv = $("#bInvoice"), empty = $("#bEmpty"), items = $("#bItems"), sRows = $("#sRows");
+
+  /* ---------- 1. the pieces ---------- */
+  function item([k, q]) {
+    const p = byK(k), pers = Q.bag.pers(k);
+    const minus = el("button", { class: "q-icon-btn", type: "button", "aria-label": T("أنقص", "Decrease") }, [ico("i-minus", "q-ico q-ico--s")]);
+    const plus = el("button", { class: "q-icon-btn", type: "button", "aria-label": T("زيد", "Increase") }, [ico("i-plus", "q-ico q-ico--s")]);
+    minus.disabled = q <= 1; plus.disabled = q >= 9;
+    minus.addEventListener("click", () => Q.bag.set(k, q - 1));
+    plus.addEventListener("click", () => Q.bag.set(k, q + 1));
+    const rm = el("button", { class: "bitem__rm", type: "button" }, [T("شيلها", "Remove")]);
+    rm.addEventListener("click", () => Q.bag.set(k, 0));
+    const field = (id, label, max, val, ph, key, opt) => {
+      const inp = el("input", { id, maxlength: String(max), autocomplete: "off", spellcheck: "false", value: val, placeholder: ph });
+      inp.addEventListener("input", () => { const v = clean(inp.value, max); if (inp.value !== v) inp.value = v; Q.bag.setPers(k, { [key]: v.trim() }); });
+      return el("div", { class: "pfield" }, [el("label", { for: id }, [el("span", {}, [label]), ...(opt ? [el("small", {}, [T("اختياري", "Optional")])] : [])]), inp]);
+    };
+    return el("article", { class: "bitem", "data-k": k }, [
+      el("a", { class: "bitem__img", href: `product.html?p=${k}` }, [el("img", { src: `img/p-${k}.webp`, alt: nameOf(p), width: "720", height: "900" })]),
+      el("div", { class: "bitem__info" }, [
+        el("div", { class: "bitem__top" }, [el("h3", {}, [el("a", { href: `product.html?p=${k}` }, [nameOf(p)])]), money(p.price * q)]),
+        el("p", { class: "bitem__meta" }, [T(p.mAr, p.mEn)]),
+        el("div", { class: "bitem__ctl" }, [el("div", { class: "q-stepper", role: "group", "aria-label": T("العدد", "Quantity") },
+          [minus, el("output", { "aria-live": "polite" }, [el("span", {}, [String(q)])]), plus]), rm])]),
+      el("div", { class: "bitem__touch" }, [
+        field(`e-${k}`, T("النقش على العلبة", "Engraving on the box"), 20, pers.engrave, T("اسم أو عبارة", "A name or a phrase"), "engrave", true),
+        field(`s-${k}`, T("أغنية QR", "Song QR code"), 160, pers.song, T("اسم الأغنية أو رابطها", "Its title or link"), "song", true)])]);
+  }
+
+  function render() {
+    if (order) return;
+    const list = Q.bag.list(), n = Q.bag.pieces(), total = Q.bag.total();
+    const [nAr, nEn] = Q.countText(n);
+    $("#bN").textContent = n ? T(`${nAr} بسلتك`, `${nEn} in your bag`) : "";
+    empty.hidden = !!n; form.hidden = !n;
+    if (!n) return;
+    const focused = document.activeElement?.id;
+    items.replaceChildren(...list.map(item));
+    if (focused && $("#" + focused)) $("#" + focused).focus();
+    sRows.replaceChildren(
+      ...list.map(([k, q]) => row(`${nameOf(byK(k))}${q > 1 ? ` × ${q}` : ""}`, money(byK(k).price * q))),
+      row(T("التوصيل", "Delivery"), T("مجاني", "Free")),
+      row(T("المجموع", "Total"), money(total), "is-total"),
+      row(T("العربون", "Deposit"), money(DEPOSIT), "is-now"),
+      row(T("الباقي عند الاستلام", "On delivery"), money(Math.max(0, total - DEPOSIT))));
+  }
+  document.addEventListener("qilada:bag", render);
+
+  /* ---------- 2. checking the fields ---------- */
+  const digits = (s) => s.replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/\D/g, "");
+  // an Iraqi mobile: 07xxxxxxxxx (11 digits); +964 / 00964 / 964 in front are understood
+  const phoneOf = (s) => { let d = digits(s); if (d.startsWith("00964")) d = d.slice(5); else if (d.startsWith("964")) d = d.slice(3); if (d.length === 10 && d[0] === "7") d = "0" + d; return /^07[3-9]\d{8}$/.test(d) ? d : ""; };
+  const pretty = (d) => `${d.slice(0, 4)} ${d.slice(4, 7)} ${d.slice(7)}`;
+  const CHECKS = [
+    ["#oName", (v) => v.length >= 2, ["اكتب الاسم الكامل", "Write the full name"]],
+    ["#oPhone", (v) => !!phoneOf(v), ["اكتب رقم عراقي صحيح، مثل 0770 123 4567", "Write a valid Iraqi number, like 0770 123 4567"]],
+    ["#oGov", (v) => !!v, ["اختار المحافظة", "Choose the governorate"]],
+    ["#oAddr", (v) => v.length >= 3, ["اكتب العنوان: المنطقة والشارع", "Write the address: area and street"]],
+    ["#oNear", (v) => v.length >= 2, ["اكتب أقرب نقطة دالة حتى يوصلك المندوب بسهولة", "Write a landmark so the courier finds you easily"]],
+  ];
+  const setErr = (n, errId, msg) => { n.setAttribute("aria-invalid", msg ? "true" : "false"); if (msg) n.setAttribute("aria-describedby", errId); else n.removeAttribute("aria-describedby"); $("#" + errId).textContent = msg || ""; };
+  function check(sel, test, msg) { const n = $(sel), ok = test(n.value.trim()); setErr(n, n.id + "-e", ok ? "" : T(...msg)); return ok; }
+  CHECKS.forEach(([sel, test, msg]) => $(sel).addEventListener("blur", () => { if ($(sel).value.trim() || $(sel).getAttribute("aria-invalid") === "true") check(sel, test, msg); }));
+  CHECKS.forEach(([sel, test, msg]) => $(sel).addEventListener("input", () => { if ($(sel).getAttribute("aria-invalid") === "true") check(sel, test, msg); }));
+  $("#oGov").addEventListener("change", () => check(...CHECKS[2]));
+
+  /* ---------- 3. complete the order → the invoice ---------- */
+  let order = null;
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const bad = CHECKS.filter(([sel, test, msg]) => !check(sel, test, msg)).map(([sel]) => $(sel));
+    if (bad.length) { bad[0].focus({ preventScroll: true }); bad[0].scrollIntoView({ block: "center", behavior: reduce.matches ? "auto" : "smooth" });
+      Q.say(T("كمّل المعلومات المؤشرة بالأحمر", "Complete the details marked in red")); return; }
+    const now = new Date(), pad = (n) => String(n).padStart(2, "0");
+    order = {
+      no: `QL-${String(now.getFullYear()).slice(2)}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${String(Math.floor(1000 + Math.random() * 9000))}`,
+      date: `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`,
+      name: $("#oName").value.trim(), phone: phoneOf($("#oPhone").value), gov: $("#oGov").value,
+      govEn: $("#oGov").selectedOptions[0]?.dataset.en || $("#oGov").value,
+      addr: $("#oAddr").value.trim(), near: $("#oNear").value.trim(),
+      items: Q.bag.list().map(([k, q]) => ({ k, q, price: byK(k).price, ...Q.bag.pers(k) })),
+    };
+    order.total = order.items.reduce((s, x) => s + x.price * x.q, 0);
+    Q.saveOrder({ ...order, deposit: DEPOSIT });   // → the dashboard, from phase 7
+    renderInvoice(true);
+  });
+
+  function waText(o) {
+    return [
+      "طلب جديد من موقع قلادة", `رقم الطلب: ${o.no}`, "",
+      ...o.items.flatMap((x, i) => [`${i + 1}. ${byK(x.k).ar}${x.q > 1 ? ` × ${x.q}` : ""}: ${fmt(x.price * x.q)} د.ع`,
+        ...(x.engrave ? [`   النقش على العلبة: ${x.engrave}`] : []), ...(x.song ? [`   الأغنية: ${x.song}`] : [])]), "",
+      `الاسم: ${o.name}`, `الرقم: ${o.phone}`, `المحافظة: ${o.gov}`, `العنوان: ${o.addr}`, `أقرب نقطة دالة: ${o.near}`, "",
+      `المجموع: ${fmt(o.total)} د.ع (التوصيل مجاني)`, "",
+      `أرجو تثبيت الطلب وإرسال طريقة تحويل العربون (${fmt(DEPOSIT)} د.ع).`,
+    ].join("\n");
+  }
+  function renderInvoice(arrive) {
+    if (!order) return;
+    const o = order;
+    const dl = (rows) => el("dl", {}, rows.map(([a, b, cls]) => row(a, b, cls || "")));
+    const sec = (h, kids) => el("div", { class: "inv__sec" }, [el("h3", {}, [h]), ...kids]);
+    const logo = el("img", { src: $(".q-header__logo .logo-dark").getAttribute("src"), alt: T("قلادة", "Qilada"), width: "160", height: "40" });
+    const wa = el("a", { class: "q-btn q-btn--block", href: `https://wa.me/${WA}?text=${encodeURIComponent(waText(o))}`, target: "_blank", rel: "noopener noreferrer" },
+      [ico("i-whatsapp", "q-ico q-ico--s"), el("span", {}, [T("أرسل الطلب بالواتساب", "Send the order on WhatsApp")])]);
+    wa.addEventListener("click", () => Q.bag.clear());   // sent: the bag starts empty next time
+    const print = el("button", { type: "button" }, [ico("i-print", "q-ico q-ico--s"), el("span", {}, [T("اطبع الفاتورة", "Print")])]);
+    const edit = el("button", { type: "button" }, [ico("i-edit", "q-ico q-ico--s"), el("span", {}, [T("عدّل", "Edit")])]);
+    print.addEventListener("click", () => window.print());
+    edit.addEventListener("click", () => { inv.hidden = true; order = null; render(); $("#oName").focus({ preventScroll: true });
+      form.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth" }); });
+    inv.replaceChildren(el("article", { class: "inv", "aria-labelledby": "invT" }, [
+      el("header", { class: "inv__head" }, [logo,
+        el("p", { class: "inv__done" }, [ico("i-check", "q-ico q-ico--s"), T("طلبك جاهز للإرسال", "Your order is ready to send")]),
+        el("h2", { class: "inv__t", id: "invT" }, [T("فاتورة الطلب", "Order invoice")]),
+        el("p", { class: "inv__no" }, [T("رقم الطلب ", "Order no. "), el("b", { dir: "ltr" }, [o.no]), ` · ${o.date}`])]),
+      sec(T("القطع", "The pieces"), o.items.map((x) => { const p = byK(x.k);
+        return el("div", { class: "inv__item" }, [dl([
+          [`${nameOf(p)}${x.q > 1 ? ` × ${x.q}` : ""}`, money(x.price * x.q)],
+          ...(x.engrave ? [[T("النقش على العلبة", "Engraving"), el("span", { dir: "auto" }, [x.engrave])]] : []),
+          ...(x.song ? [[T("الأغنية", "Song"), el("span", { dir: "auto" }, [x.song])]] : [])])]); }).concat([dl([
+          [T("التوصيل", "Delivery"), T("مجاني", "Free")],
+          [T("المجموع", "Total"), money(o.total), "is-total"]])])),
+      sec(T("المستلم", "Recipient"), [dl([
+        [T("الاسم", "Name"), o.name], [T("الرقم", "Phone"), el("span", { dir: "ltr" }, [pretty(o.phone)])],
+        [T("المحافظة", "Governorate"), T(o.gov, o.govEn)], [T("العنوان", "Address"), o.addr], [T("أقرب نقطة دالة", "Landmark"), o.near]])]),
+      el("div", { class: "inv__now" }, [
+        el("b", {}, [T("الخطوة الجاية: أرسل الطلب بالواتساب", "Next: send the order on WhatsApp")]),
+        el("span", {}, [T(`موظف قلادة يرد عليك ويطلب عربون ${fmt(DEPOSIT)} د.ع، والباقي ${fmt(Math.max(0, o.total - DEPOSIT))} د.ع عند الاستلام.`, `A Qilada team member replies and asks for a ${fmt(DEPOSIT)} IQD deposit; the remaining ${fmt(Math.max(0, o.total - DEPOSIT))} IQD is paid on delivery.`)])]),
+      el("div", { class: "inv__acts" }, [wa, el("div", { class: "inv__minor" }, [print, edit])])]));
+    form.hidden = true; inv.hidden = false;
+    if (arrive) {
+      const y = inv.getBoundingClientRect().top + scrollY - ($("#hdr").offsetHeight || 80) - 16;
+      window.qiladaLenis ? window.qiladaLenis.scrollTo(y, { duration: .8 }) : scrollTo({ top: y, behavior: reduce.matches ? "auto" : "smooth" });
+      inv.focus({ preventScroll: true });
+      if (!reduce.matches) inv.firstChild.animate([{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], { duration: 700, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
+    }
+  }
+
+  render();
+  document.addEventListener("qilada:lang", () => { render(); if (order) renderInvoice(false); });
+};

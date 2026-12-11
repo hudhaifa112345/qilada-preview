@@ -69,7 +69,7 @@
   ];
   // how many pieces, said the way people say it; a collection still empty in the sample says "soon", never "0"
   const countText = (n) => (n ? [n === 1 ? "قطعة وحدة" : n === 2 ? "قطعتين" : n <= 10 ? `${n} قطع` : `${n} قطعة`, `${n} piece${n > 1 ? "s" : ""}`] : ["قريباً", "Soon"]);
-  const ORDER_URL = document.body.dataset.orderUrl || "components.html#fields";
+  const ORDER_URL = "bag.html";   // the bag page: the delivery details are asked for there, once, for every piece
   const DEPOSIT = 10000;
   const fmt = (n) => n.toLocaleString("en-US");
   const isEn = () => document.documentElement.lang === "en";
@@ -85,8 +85,8 @@
   /* a product card (phase 3 .q-card): packshot, worn photo on hover/tap, heart, add to bag */
   function card(p, { worn = `img/e-${p.k}.webp`, href = `product.html?p=${p.k}` } = {}) {
     const kids = [
-      el("div", { class: "q-card__media" }, [el("img", { class: "is-pack", src: `img/p-${p.k}.webp`, alt: "", loading: "lazy", width: "720", height: "900" }),
-                                              el("img", { class: "is-worn", src: worn, alt: "", loading: "lazy", width: "720", height: "900" })]),
+      el("div", { class: "q-card__media" }, [el("img", { class: "is-pack", src: `img/p-${p.k}.webp`, alt: p.ar, "data-en-alt": p.en, loading: "lazy", width: "720", height: "900" }),
+                                              el("img", { class: "is-worn", src: worn, alt: `${p.ar} ملبوسة`, "data-en-alt": `${p.en}, worn`, loading: "lazy", width: "720", height: "900" })]),
       el("div", { class: "q-card__body" }, [
         el("h3", { class: "q-card__name" }, [el("a", { href, "data-en": p.en }, [p.ar])]),
         el("p", { class: "q-card__meta", "data-en": p.mEn }, [p.mAr]),
@@ -152,10 +152,11 @@
     const rm = el("button", { class: "q-remove", type: "button" }, [T("شيلها", "Remove")]);
     rm.addEventListener("click", () => { rm.closest(".q-line-item").classList.add("is-leaving"); setTimeout(() => setQty(k, 0), 260 * tempo()); });
     return el("div", { class: "q-line-item", "data-k": k }, [
-      el("div", { class: "q-card__media" }, [el("img", { class: "is-pack", src: `img/p-${k}.webp`, alt: "" })]),
+      el("div", { class: "q-card__media" }, [el("img", { class: "is-pack", src: `img/p-${k}.webp`, alt: name(p) })]),
       el("div", { class: "q-line-info" }, [
         el("div", { class: "q-line-top" }, [el("h3", {}, [name(p)]), priceNode(p.price * q)]),
         el("p", {}, [T(p.mAr, p.mEn)]),
+        ...(pers(k).engrave ? [el("p", { class: "q-line-eng" }, [T("النقش: ", "Engraving: "), el("b", { dir: "auto" }, [pers(k).engrave])])] : []),
         el("p", { class: "q-line-qty" }, [T(`العدد: ${q}`, `Quantity: ${q}`)]),
         el("div", { class: "q-line-ctl" }, [stepper(k, q), rm])]),
     ]);
@@ -164,8 +165,12 @@
     return el("div", { class: "q-empty" }, [ico(icon), el("p", {}, [T(ar, en)]),
       el("a", { class: "q-btn q-btn--ghost", href: "#pieces", "data-close-link": "" }, [el("span", {}, [T("شوف القطع", "See the pieces")])])]);
   }
-  const engraved = () => { const v = store.get("q-engrave"); return typeof v === "string" ? v.slice(0, 12) : ""; };
-  document.addEventListener("qilada:engrave", () => renderBag());
+  /* each piece's own touch: the name or phrase engraved on its box, and the song for its QR code.
+     Typed on the piece's page or in the bag, kept with the bag on this device only (never sent anywhere by the site) */
+  const persAll = (() => { const v = store.get("q-pers"); return v && typeof v === "object" ? v : {}; })();
+  const clip = (s, n) => (typeof s === "string" ? s.replace(/[<>{}\[\]\\`]/g, "").replace(/\s+/g, " ").slice(0, n) : "");
+  const pers = (k) => ({ engrave: clip(persAll[k]?.engrave, 20), song: clip(persAll[k]?.song, 160) });
+  function setPers(k, v) { persAll[k] = { ...pers(k), ...v }; store.set("q-pers", persAll); }
   function renderBag() {
     const n = pieces();
     count.textContent = n || ""; $("#bagN").textContent = n ? `(${n})` : "";
@@ -183,17 +188,13 @@
       el("div", { class: "q-bag-head" }, [el("span", {}, [isEn() ? `${n} ${n > 1 ? "pieces" : "piece"}` : `${n} ${n > 1 ? "قطع" : "قطعة"}`]), edit]),
       ...[...cart].map(([k, q]) => lineItem(k, q)),
       el("div", { class: "q-bag-sum" }, [
-        el("div", { class: "q-row is-muted" }, [el("span", {}, [T("التغليف والعلبة", "Gift wrapping and box")]), el("span", {}, [T("مشمول", "Included")])]),
-        el("div", { class: "q-row is-muted" }, [el("span", {}, [T("التوصيل", "Delivery")]), el("span", {}, [T("مجاني", "Free")])]),
-        // the name chosen in "their name on the box" rides along into the bag (same words as that section: printed on the lid)
-        ...(engraved() ? [el("div", { class: "q-row q-bag-name" }, [el("span", {}, [T("الاسم المطبوع على العلبة", "Name printed on the box")]), el("span", { class: "q-bag-name__v", dir: "auto" }, [engraved()])])] : [])]),
-      el("p", { class: "q-bag-note" }, [ico("i-gift", "q-ico q-ico--s"), el("span", {}, [engraved()
-        ? T("رمز الأغنية تضيفه بفورم الطلب، وتكدر تغيّر الاسم هناك.", "Add the song QR code in the order form; you can change the name there too.")
-        : T("الاسم المطبوع على العلبة ورمز الأغنية تضيفهم بفورم الطلب.", "Add the name printed on the box and the song QR code in the order form.")])]));
+        el("div", { class: "q-row is-muted" }, [el("span", {}, [T("التوصيل", "Delivery")]), el("span", {}, [T("مجاني لكل المحافظات", "Free, every governorate")])])]),
+      el("p", { class: "q-bag-note" }, [ico("i-gift", "q-ico q-ico--s"), el("span", {}, [T("النقش والأغنية لكل قطعة، ومعلومات التوصيل، تكتبهم بصفحة السلة.", "Each piece's engraving and song, and the delivery details, go in on the bag page.")])]));
     foot.replaceChildren(
       el("div", { class: "q-row q-bag-total" }, [el("span", {}, [T("المجموع", "Total")]), priceNode(total())]),
       el("div", { class: "q-row is-muted" }, [el("span", {}, [T("العربون لتثبيت الطلب", "Deposit to confirm")]), priceNode(DEPOSIT)]),
-      el("a", { class: "q-btn q-btn--block", href: ORDER_URL }, [el("span", {}, [T("أكمل الطلب", "Complete the order")])]));
+      el("a", { class: "q-btn q-btn--block", href: ORDER_URL }, [el("span", {}, [T("أتمم الطلب", "Complete the order")])]));
+    document.dispatchEvent(new Event("qilada:bag"));
   }
   function setQty(k, q, dir = 0) {
     q = Math.max(0, Math.min(9, q));
@@ -209,6 +210,7 @@
     e.preventDefault(); await busy(b, 650);
     const k = b.dataset.add; setQty(k, (cart.get(k) || 0) + 1); bump(count);
     say(T(`انضافت للسلة: ${byK(k).ar}`, `Added to your bag: ${byK(k).en}`));
+    if (!b.closest("dialog") && !b.hasAttribute("data-stay")) openDrawer("bag");
   });
 
   /* ---------- wishlist ---------- */
@@ -222,7 +224,7 @@
       const rm = el("button", { class: "q-remove", type: "button" }, [T("شيلها", "Remove")]);
       rm.addEventListener("click", () => { wishSet.delete(k); store.set("q-wish", [...wishSet]); syncHearts(); renderWish(); });
       return el("div", { class: "q-line-item" }, [
-        el("div", { class: "q-card__media" }, [el("img", { class: "is-pack", src: `img/p-${k}.webp`, alt: "" })]),
+        el("div", { class: "q-card__media" }, [el("img", { class: "is-pack", src: `img/p-${k}.webp`, alt: name(p) })]),
         el("div", { class: "q-line-info" }, [el("div", { class: "q-line-top" }, [el("h3", {}, [name(p)]), priceNode(p.price)]), el("p", {}, [T(p.mAr, p.mEn)]),
           el("div", { class: "q-wish-ctl" }, [el("button", { class: "q-link q-card__add", type: "button", "data-add": k }, [T("أضف للسلة", "Add to bag")]), rm])])]); }));
   }
@@ -380,7 +382,11 @@
      Phase 7: POST the order to the server here (HTTPS, validated again on the server, rate-limited). */
   function saveOrder(order) { return Promise.resolve({ saved: false, order }); }
 
-  window.Qilada = { PRODUCTS, CATS, countText, hscroll, saveOrder, el, ico, fmt, card, say, openDrawer, closeDrawer, isEn, T, priceNode, syncHearts, setLang, reduce, store };
+  // the bag page reads and changes the same bag the drawer shows
+  const bag = { list: () => [...cart], add: (k) => setQty(k, (cart.get(k) || 0) + 1), set: (k, q) => setQty(k, q), has: (k) => cart.has(k),
+    total, pieces, pers, setPers, clear: () => { cart.clear(); store.set("q-bag", []); renderBag(); }, DEPOSIT };
+
+  window.Qilada = { PRODUCTS, CATS, countText, hscroll, saveOrder, bag, el, ico, fmt, card, say, openDrawer, closeDrawer, isEn, T, priceNode, syncHearts, setLang, reduce, store };
   // the page builds its own content first (window.qiladaPage, defined before this file), then the language is applied to all of it
   window.qiladaPage?.(window.Qilada);
 

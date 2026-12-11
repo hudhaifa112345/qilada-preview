@@ -1,0 +1,67 @@
+/* ============================================================
+   QILADA — the bag page (phase 4): bag.html. Mobile first.
+   The pieces (each with its engraving and song) → the delivery details → the account, the button and how the order goes
+   → the invoice. Fields, summary and invoice come from order.css; base, header and footer from base.css.
+   ============================================================ */
+
+/* no wine band at the top of this page: the header wears its deep red from the first moment */
+.q-header.is-on-dark { background: rgba(70, 0, 3, .97); border-block-end: 1px solid rgba(233, 207, 159, .2) !important; }
+
+.border { background: var(--beige); color: var(--q-ink); padding: calc(var(--q-header-h) + 1.75rem) var(--pad) var(--sec-y); min-block-size: 70vh; }
+.bhead { max-inline-size: 72rem; margin: 0 auto 1.5rem; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  padding-block-end: 1rem; border-block-end: 1px solid color-mix(in srgb, var(--red) 25%, transparent); }
+.bhead__t { margin: 0; font: 400 var(--t-h2)/1.3 var(--q-font-display); color: var(--red); }
+[lang="en"] .bhead__t { font-family: var(--q-font-display-en); font-weight: 300; letter-spacing: .02em; }
+.bhead__n { margin: 0; font: .9375rem/1.5 var(--q-font-ui); color: var(--q-ink-soft); }
+
+/* the cards on beige: white paper with a hairline, so they read as forms to fill */
+.border .pset, .border .psum { background: #FFFBF4; border: 1px solid color-mix(in srgb, var(--red) 12%, transparent); }
+.border .pfield input, .border .pfield select { background: #fff; }
+
+/* one piece in the bag */
+.bitems { display: grid; }
+.bitem { display: grid; grid-template-columns: 5.5rem 1fr; gap: .9rem 1rem; padding-block: 1.1rem; border-block-end: 1px solid color-mix(in srgb, var(--red) 12%, transparent); }
+.bitem:first-child { padding-block-start: .25rem; }
+.bitem:last-child { border-block-end: 0; padding-block-end: 0; }
+.bitem__img { display: block; background: #fff; }
+.bitem__img img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 4 / 5; object-fit: contain; padding: 6%; }
+.bitem__info { display: grid; gap: .3rem; align-content: start; min-inline-size: 0; }
+.bitem__top { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; }
+.bitem h3 { margin: 0; font: 1.0625rem/1.45 var(--q-font-ui); }
+.bitem h3 a { color: var(--q-ink); text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .bitem h3 a:hover { color: var(--red); } }
+.bitem__top .q-price { flex: none; color: var(--red); }
+.bitem__meta { margin: 0; font-size: .875rem; color: var(--q-ink-soft); }
+.bitem__ctl { display: flex; align-items: center; gap: 1.25rem; margin-block-start: .35rem; }
+.bitem__rm { border: 0; background: none; padding: .5rem 0; min-block-size: 2.75rem; color: var(--q-ink-soft); cursor: pointer; font: .875rem/1 var(--q-font-ui);
+  text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 1px; }
+@media (hover: hover) and (pointer: fine) { .bitem__rm:hover { color: var(--red); } }
+.bitem__touch { grid-column: 1 / -1; display: grid; gap: .75rem; }
+.bitem__touch .pfield input { block-size: 2.9rem; font-size: 1rem; }
+
+/* how the order goes, under the button: dark ink on paper, easy to read */
+.bhow { display: grid; gap: .9rem; padding-block-start: 1.1rem; border-block-start: 1px solid color-mix(in srgb, var(--red) 18%, transparent); }
+.bhow__t { margin: 0; font: 400 1.1875rem/1.4 var(--q-font-display); color: var(--q-ink); }
+[lang="en"] .bhow__t { font-family: var(--q-font-display-en); font-size: 1rem; letter-spacing: .04em; }
+.bhow__why { margin: 0; padding: .8rem .95rem; background: color-mix(in srgb, var(--red) 6%, transparent); border-inline-start: 2px solid var(--red);
+  font-size: .9375rem; line-height: 1.75; color: var(--q-ink); }
+
+/* an empty bag */
+.bempty { max-inline-size: 30rem; margin: 2rem auto 0; display: grid; justify-items: center; gap: 1.1rem; text-align: center; }
+.bempty > .q-ico { inline-size: 2.5rem; block-size: 2.5rem; color: var(--red); }
+.bempty p { margin: 0; color: var(--q-ink-soft); line-height: 1.8; }
+
+/* the invoice's pieces: one block each */
+.inv__item + .inv__item { margin-block-start: .5rem; padding-block-start: .5rem; border-block-start: 1px dotted color-mix(in srgb, var(--red) 25%, transparent); }
+
+@media (min-width: 700px) {
+  .bitem { grid-template-columns: 7rem 1fr; }
+  .bitem__touch { grid-column: 2; grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1000px) {
+  .pform { grid-template-columns: minmax(0, 1fr) minmax(0, 23rem); align-items: start; gap: 1.5rem; }
+  .psum { position: sticky; inset-block-start: calc(var(--q-header-h) + 1.5rem); }
+}
+
+/* hidden means hidden, whatever display the block has */
+.bempty[hidden], .pform[hidden], .pinv[hidden] { display: none; }
