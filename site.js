@@ -359,7 +359,7 @@
   // Lenis is loaded only after the page is up (and never on touch screens, where it does nothing): the first paint waits for no one
   function startLenis() {
     if (!window.Lenis || reduce.matches || window.qiladaLenis) return;
-    window.qiladaLenis = new Lenis({ autoRaf: true, lerp: 0.1, wheelMultiplier: 1, stopInertiaOnNavigate: true });
+    window.qiladaLenis = new Lenis({ autoRaf: true, lerp: 0.075, wheelMultiplier: 1, stopInertiaOnNavigate: true });
     window.qiladaLenis.on("scroll", onScroll);   // the header follows the smooth scroll too
   }
   const later = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 600));

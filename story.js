@@ -163,10 +163,10 @@ window.qiladaPage = (Q) => {
   const BAGHDAD = 9;
   const iraq = $("#s-iraq"), map = $("#iraqMap"), govG = $("#iraqGovs"), namesG = $("#iraqNames");
   const govs = [];
-  $$(".siraq__gov", govG).forEach((p) => { govs[+p.dataset.g] = p; });
+  $$(".siraq__gov", govG).forEach((p) => { govs[+p.dataset.g] = p; p.setAttribute("pathLength", "1"); });
   // the country's edge: a thicker copy of every border behind the fills, so only the outer line reads strong
   const edge = svg("g", { class: "siraq__edge", "aria-hidden": "true" });
-  govs.forEach((p) => edge.append(svg("path", { d: p.getAttribute("d") })));
+  govs.forEach((p) => edge.append(svg("path", { d: p.getAttribute("d"), pathLength: "1" })));
   map.insertBefore(edge, govG);
   const C = (i) => [+govs[i].dataset.cx, +govs[i].dataset.cy];
   const NUDGE = { 4: [-58, 4], 3: [-34, -12], 10: [-6, 4], 9: [0, -2], 2: [0, 8] };   // names that sit better a little off the centre
@@ -183,12 +183,18 @@ window.qiladaPage = (Q) => {
   govs[BAGHDAD].classList.add("is-capital");
   govs.forEach((p, i) => { p.setAttribute("tabindex", "0"); p.setAttribute("role", "button"); p.setAttribute("aria-label", T(GOV[i][0], GOV[i][1])); p.dataset.ar = GOV[i][0]; p.dataset.en = GOV[i][1]; });
 
-  // once the map is on screen: Baghdad lights, then the light reaches every governorate, nearest first. CSS does the work (no per-frame drawing).
-  SEQ.forEach((i, k) => { const d = (k ? 450 + k * 105 : 0) * tempo() + "ms"; govs[i].style.setProperty("--d", d); names[i].style.setProperty("--d", d); });
+  // once nearly the whole map is on screen: every border is traced from Baghdad outwards, then the land fills and the names appear.
+  // Time-based and CSS-driven, so it plays the same whether the visitor stops or keeps scrolling.
+  const edgePaths = $$(".siraq__edge path", map);
+  SEQ.forEach((i, k) => {
+    const dd = k * 55 * tempo() + "ms", d = (k ? 1500 + k * 45 : 1150) * tempo() + "ms";
+    govs[i].style.setProperty("--dd", dd); edgePaths[i].style.setProperty("--dd", dd);
+    govs[i].style.setProperty("--d", d); names[i].style.setProperty("--d", d);
+  });
   once($(".siraq__stage", iraq), () => {
     iraq.classList.add("is-play");
-    setTimeout(() => iraq.classList.add("is-done"), reduce.matches ? 0 : (450 + GOV.length * 105 + 700) * tempo());
-  }, .3);
+    setTimeout(() => iraq.classList.add("is-done"), reduce.matches ? 0 : 3300 * tempo());
+  }, .7);
   function iraqSync() {}
   // point at or tap any governorate, at any time: it lights whole, and its name with it
   let hot = -1, pinned = -1;
@@ -216,12 +222,13 @@ window.qiladaPage = (Q) => {
   $("#heartGlow").setAttribute("d", "M588 990C210 780 -40 540 30 300C90 70 420 10 588 230C756 10 1086 70 1146 300C1216 540 966 780 588 990Z");
   const GAP = 290;
   const swans = {
-    d: -1, met: false,
+    d: -1, met: false, k: 1,
     set(v) {
       v = clamp(v); if (Math.abs(v - this.d) < .001) return; this.d = v;
       const o = 1 - easeIO(v), tilt = 9 * o;
-      L.setAttribute("transform", `translate(${(-GAP * o).toFixed(1)} 0) rotate(${(-tilt).toFixed(2)} ${MW / 2} 900)`);
-      R.setAttribute("transform", `translate(${(GAP * o).toFixed(1)} 0) rotate(${tilt.toFixed(2)} ${MW * 1.5} 900)`);
+      const px = GAP * o * this.k;
+      L.style.transform = `translate3d(${(-px).toFixed(2)}px,0,0) rotate(${(-tilt).toFixed(3)}deg)`;
+      R.style.transform = `translate3d(${px.toFixed(2)}px,0,0) rotate(${tilt.toFixed(3)}deg)`;
       if (v >= .995 && !this.met) { this.met = true; sec.classList.add("is-met"); this.say(); }
       else if (v < .8 && this.met) { this.met = false; sec.classList.remove("is-met"); metOut.textContent = ""; }
     },
@@ -246,10 +253,15 @@ window.qiladaPage = (Q) => {
 
   /* ================= one frame loop for everything that follows the scroll ================= */
   let ticking = false;
-  const onScroll = () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; railSync(); drawSync(); iraqSync(); swanSync(); }); };
-  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", () => { iraqP = -1; onScroll(); });
-  addEventListener("load", () => window.qiladaLenis?.on("scroll", onScroll));
-  setTimeout(() => window.qiladaLenis?.on("scroll", onScroll), 3000);
+  const sync = () => { railSync(); drawSync(); swanSync(); };
+  const onScroll = () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; sync(); }); };
+  const measure = () => { swans.k = stage.getBoundingClientRect().width / 1777; swans.d = -1; };
+  addEventListener("scroll", () => { if (!hooked) onScroll(); }, { passive: true });
+  addEventListener("resize", () => { measure(); onScroll(); });
+  measure();
+  let hooked = false;
+  const hook = () => { if (hooked || !window.qiladaLenis) return; hooked = true; window.qiladaLenis.on("scroll", sync); };
+  addEventListener("load", hook); setTimeout(hook, 1500); setTimeout(hook, 4000);
   desk.addEventListener("change", onScroll);
 
   paintName();

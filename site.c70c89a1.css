@@ -846,10 +846,12 @@ color: rgba(246, 231, 202, .6); text-decoration: none; font: .8125rem/1 var(--q-
 .siraq__body { inline-size: 100%; display: grid; justify-items: center; }
 .siraq__stage { inline-size: min(100%, 34rem); }
 .siraq__map { display: block; inline-size: 100%; block-size: auto; overflow: visible; }
-.siraq__edge path { fill: none; stroke: var(--hair); stroke-width: 2.2; vector-effect: non-scaling-stroke; stroke-linejoin: round; opacity: .9; }
-.siraq__gov { fill: rgba(233, 207, 159, .03); stroke: rgba(233, 207, 159, .42); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; cursor: pointer;
-transition: fill calc(900ms * var(--q-tempo)) var(--q-ease-out) var(--d, 0ms); }
-.siraq.is-play .siraq__gov { fill: color-mix(in srgb, var(--hair) 18%, var(--wine)); }
+.siraq__edge path { fill: none; stroke: var(--hair); stroke-width: 2.2; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; opacity: .9; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.siraq__gov { fill: rgba(233, 207, 159, 0); stroke: rgba(233, 207, 159, .5); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; cursor: pointer;
+stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: fill calc(1100ms * var(--q-tempo)) var(--q-ease-out) var(--d, 0ms); }
+@keyframes s-pen { to { stroke-dashoffset: 0; } }
+.siraq.is-play .siraq__gov, .siraq.is-play .siraq__edge path { animation: s-pen calc(1700ms * var(--q-tempo)) cubic-bezier(.5, .05, .3, 1) var(--dd, 0ms) both; }
+.siraq.is-play .siraq__gov { fill: color-mix(in srgb, var(--hair) 16%, var(--wine)); }
 .siraq.is-play .siraq__gov.is-capital { fill: color-mix(in srgb, var(--hair) 60%, var(--wine)); }
 .siraq .siraq__gov.is-hot { fill: color-mix(in srgb, var(--hair) 36%, var(--wine)); transition: fill 250ms ease; }
 .siraq .siraq__gov.is-capital.is-hot { fill: color-mix(in srgb, var(--hair) 72%, var(--wine)); }
@@ -881,7 +883,11 @@ opacity: 0; transform: translateY(14px); transition: opacity 800ms ease, transfo
 .sswans__pin { position: sticky; inset-block-start: 0; min-block-size: 100svh; display: grid; align-content: center; padding: calc(var(--q-header-h) + 1.25rem) 0 1.5rem; }
 .sswans .schap { margin-block-end: clamp(1.25rem, .8rem + 1.5vw, 2.25rem); }
 .sswans__stage { position: relative; inline-size: 100%; max-inline-size: min(34rem, 50svh); margin-inline: auto; }
-.sswans__art { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 1777 / 1120; overflow: visible; }
+.sswans__art { position: relative; inline-size: 100%; aspect-ratio: 1777 / 1120; }
+.sswans__layer { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
+.sswans__swan { will-change: transform; backface-visibility: hidden; }
+.sswans__swan.is-l { transform-origin: 33.44% 85.71%; }
+.sswans__swan.is-r { transform-origin: 66.56% 85.71%; }
 .sswans__swan path { fill: var(--red); fill-opacity: 0; stroke: var(--red); stroke-width: 1.4; vector-effect: non-scaling-stroke; transition: fill-opacity 1200ms ease, stroke-opacity 900ms ease; }
 .sswans.is-met .sswans__swan .m-neck, .sswans.is-met .sswans__swan .m-eye { fill-opacity: 1; }
 .sswans.is-met .sswans__swan .m-wing, .sswans.is-met .sswans__swan .m-moon { stroke-opacity: .22; }
@@ -954,6 +960,7 @@ font: .875rem/1.8 var(--q-font-ui); color: var(--hair); }
 .syours__photo { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
+.siraq__gov, .siraq__edge path { stroke-dashoffset: 0; animation: none !important; }
 .sopen__down i { animation: none; }
 .sswans.is-met .sswans__glow path { animation: none; }
 .ssign__pen, .ssign__slash { stroke-dashoffset: 0 !important; }
