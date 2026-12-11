@@ -146,10 +146,10 @@ window.qiladaPage = (Q) => {
   ink(reduce.matches ? 100 : 0);
   once(photo, () => {
     if (reduce.matches) return ink(100);
-    const t0 = performance.now(), ms = 2200 * tempo();
-    const step = (now) => { const t = clamp((now - t0 - 500 * tempo()) / ms); ink(100 * easeIO(t)); if (t < 1) requestAnimationFrame(step); };
+    const t0 = performance.now(), ms = 1500 * tempo();
+    const step = (now) => { const t = clamp((now - t0 - 120 * tempo()) / ms); ink(100 * easeIO(t)); if (t < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
-  }, .55);
+  }, .15);
 
   /* ================= 3. all of Iraq: from Baghdad out to every governorate ================= */
   // each governorate at its capital (lat, lon)
@@ -161,59 +161,62 @@ window.qiladaPage = (Q) => {
     ["البصرة", "Basra", 30.51, 47.78], ["ميسان", "Maysan", 31.84, 47.15], ["واسط", "Wasit", 32.51, 45.82],
   ];
   const BAGHDAD = 9;
-  const iraq = $("#s-iraq"), map = $("#iraqMap"), govG = $("#iraqGovs"), namesG = $("#iraqNames");
+  const iraq = $("#s-iraq"), map = $("#iraqMap"), govG = $("#iraqGovs"), stageI = $(".siraq__stage", iraq);
+  const VB = map.getAttribute("viewBox"), VW = map.viewBox.baseVal.width;
   const govs = [];
-  $$(".siraq__gov", govG).forEach((p) => { govs[+p.dataset.g] = p; p.setAttribute("pathLength", "1"); });
-  // the country's edge: a thicker copy of every border behind the fills, so only the outer line reads strong
+  $$(".siraq__gov", govG).forEach((p) => { govs[+p.dataset.g] = p; });
+  // the country's edge stays in the base map, behind the pieces: the fills cover its inner half, so only the outer line shows
   const edge = svg("g", { class: "siraq__edge", "aria-hidden": "true" });
-  govs.forEach((p) => edge.append(svg("path", { d: p.getAttribute("d"), pathLength: "1" })));
-  map.insertBefore(edge, govG);
+  govs.forEach((p) => edge.append(svg("path", { d: p.getAttribute("d") })));
+  map.append(edge); govG.remove();
   const C = (i) => [+govs[i].dataset.cx, +govs[i].dataset.cy];
   const NUDGE = { 4: [-58, 4], 3: [-34, -12], 10: [-6, 4], 9: [0, -2], 2: [0, 8] };   // names that sit better a little off the centre
   const [BX, BY] = C(BAGHDAD);
   const far = (i) => Math.hypot(C(i)[0] - BX, C(i)[1] - BY);
   const SEQ = [BAGHDAD, ...GOV.map((_, i) => i).filter((i) => i !== BAGHDAD).sort((a, b) => far(a) - far(b))];   // nearest first
-  const names = GOV.map((g, i) => {
+  // every governorate is its own layer (its border, its land and its name), so the GPU moves it: nothing is redrawn while it travels
+  const pieces = [], names = [];
+  GOV.forEach((g, i) => {
+    const piece = svg("svg", { class: "siraq__piece" + (i === BAGHDAD ? " is-capital" : ""), viewBox: VB, "data-g": String(i), "aria-hidden": "true" });
+    const p = govs[i]; p.removeAttribute("class"); p.setAttribute("class", "siraq__gov");
+    p.setAttribute("tabindex", "0"); p.setAttribute("role", "button"); p.setAttribute("aria-label", T(g[0], g[1]));
     const [dx, dy] = NUDGE[i] || [0, 0];
-    const t = svg("text", { x: (C(i)[0] + dx).toFixed(0), y: (C(i)[1] + dy).toFixed(0), "data-en": g[1] });
+    const t = svg("text", { x: (C(i)[0] + dx).toFixed(0), y: (C(i)[1] + dy).toFixed(0) });
     t.textContent = T(g[0], g[1]);
-    if (i === BAGHDAD) t.classList.add("is-capital");
-    namesG.append(t); return t;
+    piece.append(p, t); stageI.append(piece);
+    pieces[i] = piece; names[i] = t;
   });
-  govs[BAGHDAD].classList.add("is-capital");
-  govs.forEach((p, i) => { p.setAttribute("tabindex", "0"); p.setAttribute("role", "button"); p.setAttribute("aria-label", T(GOV[i][0], GOV[i][1])); p.dataset.ar = GOV[i][0]; p.dataset.en = GOV[i][1]; });
+  stageI.setAttribute("role", "img"); stageI.setAttribute("aria-labelledby", "iraqCap");
 
-  // once nearly the whole map is on screen: every border is traced from Baghdad outwards, then the land fills and the names appear.
-  // Time-based and CSS-driven, so it plays the same whether the visitor stops or keeps scrolling.
-  const edgePaths = $$(".siraq__edge path", map);
-  SEQ.forEach((i, k) => {
-    const dd = k * 55 * tempo() + "ms", d = (k ? 1500 + k * 45 : 1150) * tempo() + "ms";
-    govs[i].style.setProperty("--dd", dd); edgePaths[i].style.setProperty("--dd", dd);
-    govs[i].style.setProperty("--d", d); names[i].style.setProperty("--d", d);
-  });
-  once($(".siraq__stage", iraq), () => {
-    iraq.classList.add("is-play");
-    setTimeout(() => iraq.classList.add("is-done"), reduce.matches ? 0 : 3300 * tempo());
-  }, .7);
-  function iraqSync() {}
-  // point at or tap any governorate, at any time: it lights whole, and its name with it
+  // as the page comes down (the section holds still): Baghdad first, then every governorate glides into its place from beyond it, nearest first
+  let px = 1, iraqP = -1;
+  const measureIraq = () => { px = stageI.getBoundingClientRect().width / VW; iraqP = -1; };
+  function iraqSync() {
+    const r = iraq.getBoundingClientRect(), span = r.height - innerHeight;
+    const p = reduce.matches ? 1 : span > 0 ? clamp(-r.top / span) : 1;
+    if (Math.abs(p - iraqP) < .0004) return; iraqP = p;
+    SEQ.forEach((i, k) => {
+      const e = easeOut(clamp((p - .03 - k * .03) / .24));
+      const [cx, cy] = C(i), f = (1 - e) * .55 * px;
+      const s = i === BAGHDAD ? .55 + .45 * e : .9 + .1 * e;
+      pieces[i].style.transform = `translate3d(${((cx - BX) * f).toFixed(1)}px,${((cy - BY) * f).toFixed(1)}px,0) scale(${s.toFixed(3)})`;
+      pieces[i].style.opacity = e.toFixed(3);
+    });
+    iraq.classList.toggle("is-done", p > .86);
+  }
+  measureIraq();
+
+  // point at or tap any governorate: it lights whole, and its name with it
   let hot = -1, pinned = -1;
-  const paintHot = () => {
-    const h = hot >= 0 ? hot : pinned;
-    govs.forEach((g, i) => g.classList.toggle("is-hot", i === h));
-    names.forEach((t, i) => t.classList.toggle("is-hot", i === h));
-  };
+  const paintHot = () => { const h = hot >= 0 ? hot : pinned; pieces.forEach((pc, i) => pc.classList.toggle("is-hot", i === h)); };
   const gOf = (e) => { const t = e.target.closest("[data-g]"); return t ? +t.dataset.g : -1; };
-  govG.addEventListener("pointerover", (e) => { if (e.pointerType === "mouse") { hot = gOf(e); paintHot(); } });
-  govG.addEventListener("pointerout", (e) => { if (e.pointerType === "mouse" && !govG.contains(e.relatedTarget)) { hot = -1; paintHot(); } });
-  govG.addEventListener("focusin", (e) => { hot = gOf(e); paintHot(); });
-  govG.addEventListener("focusout", () => { hot = -1; paintHot(); });
-  govG.addEventListener("click", (e) => { const i = gOf(e); if (i < 0) return; pinned = pinned === i ? -1 : i; paintHot(); });
-  govG.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".siraq__gov")) { e.preventDefault(); e.target.click(); } });
-  document.addEventListener("qilada:lang", () => {
-    govs.forEach((p, i) => p.setAttribute("aria-label", T(GOV[i][0], GOV[i][1])));
-    names.forEach((t, i) => { t.textContent = T(GOV[i][0], GOV[i][1]); });
-  });
+  stageI.addEventListener("pointerover", (e) => { if (e.pointerType === "mouse") { hot = gOf(e); paintHot(); } });
+  stageI.addEventListener("pointerout", (e) => { if (e.pointerType === "mouse" && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(".siraq__piece"))) { hot = -1; paintHot(); } });
+  stageI.addEventListener("focusin", (e) => { hot = gOf(e); paintHot(); });
+  stageI.addEventListener("focusout", () => { hot = -1; paintHot(); });
+  stageI.addEventListener("click", (e) => { const i = gOf(e); if (i < 0) return; pinned = pinned === i ? -1 : i; paintHot(); });
+  stageI.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".siraq__gov")) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", { bubbles: true })); } });
+  document.addEventListener("qilada:lang", () => GOV.forEach((g, i) => { govs[i].setAttribute("aria-label", T(g[0], g[1])); names[i].textContent = T(g[0], g[1]); }));
 
   /* ================= 4. the swans: they come together as the page comes down, and draw a heart ================= */
   const stage = $("#swanStage"), sec = $("#s-swans"), metOut = $("#swanMet");
@@ -253,9 +256,9 @@ window.qiladaPage = (Q) => {
 
   /* ================= one frame loop for everything that follows the scroll ================= */
   let ticking = false;
-  const sync = () => { railSync(); drawSync(); swanSync(); };
+  const sync = () => { railSync(); drawSync(); iraqSync(); swanSync(); };
   const onScroll = () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; sync(); }); };
-  const measure = () => { swans.k = stage.getBoundingClientRect().width / 1777; swans.d = -1; };
+  const measure = () => { swans.k = stage.getBoundingClientRect().width / 1777; swans.d = -1; measureIraq(); };
   addEventListener("scroll", () => { if (!hooked) onScroll(); }, { passive: true });
   addEventListener("resize", () => { measure(); onScroll(); });
   measure();

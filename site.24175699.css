@@ -831,8 +831,9 @@ color: rgba(246, 231, 202, .6); text-decoration: none; font: .8125rem/1 var(--q-
 .slabel { grid-area: label; justify-self: center; }
 .sfirst__text { grid-area: text; align-self: center; text-align: start; margin: 0; }
 }
-.siraq { background: var(--wine); color: var(--q-cream-light); padding: clamp(5rem, 3rem + 6vw, 8.5rem) var(--pad); overflow: clip; }
-.siraq__pin { display: grid; justify-items: center; row-gap: 2.25rem; max-inline-size: 76rem; margin-inline: auto; }
+.siraq { position: relative; block-size: 280vh; background: var(--wine); color: var(--q-cream-light); }
+.siraq__pin { position: sticky; inset-block-start: 0; block-size: 100svh; display: grid; justify-items: center; align-content: center; row-gap: 1.75rem;
+max-inline-size: 76rem; margin-inline: auto; padding: calc(var(--q-header-h) + 1rem) var(--pad) 1.25rem; overflow: clip; }
 .siraq .schap { margin: 0; gap: .6rem; }
 .siraq .schap::after { margin-block-start: .1rem; }
 .siraq__p { margin: 0; max-inline-size: 34rem; font-size: 1rem; line-height: 1.8; color: rgba(246, 231, 202, .8); text-wrap: pretty; }
@@ -844,33 +845,39 @@ color: rgba(246, 231, 202, .6); text-decoration: none; font: .8125rem/1 var(--q-
 .siraq__key .is-land i { background: color-mix(in srgb, var(--hair) 18%, var(--wine)); }
 [lang="en"] .siraq__key { font-family: var(--q-font-display-en); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
 .siraq__body { inline-size: 100%; display: grid; justify-items: center; }
-.siraq__stage { inline-size: min(100%, 34rem); }
-.siraq__map { display: block; inline-size: 100%; block-size: auto; overflow: visible; }
-.siraq__edge path { fill: none; stroke: var(--hair); stroke-width: 2.2; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; opacity: .9; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
-.siraq__gov { fill: rgba(233, 207, 159, 0); stroke: rgba(233, 207, 159, .5); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; cursor: pointer;
-stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: fill calc(1100ms * var(--q-tempo)) var(--q-ease-out) var(--d, 0ms); }
-@keyframes s-pen { to { stroke-dashoffset: 0; } }
-.siraq.is-play .siraq__gov, .siraq.is-play .siraq__edge path { animation: s-pen calc(1700ms * var(--q-tempo)) cubic-bezier(.5, .05, .3, 1) var(--dd, 0ms) both; }
-.siraq.is-play .siraq__gov { fill: color-mix(in srgb, var(--hair) 16%, var(--wine)); }
-.siraq.is-play .siraq__gov.is-capital { fill: color-mix(in srgb, var(--hair) 60%, var(--wine)); }
-.siraq .siraq__gov.is-hot { fill: color-mix(in srgb, var(--hair) 36%, var(--wine)); transition: fill 250ms ease; }
-.siraq .siraq__gov.is-capital.is-hot { fill: color-mix(in srgb, var(--hair) 72%, var(--wine)); }
+.siraq__stage { position: relative; aspect-ratio: 1094 / 1115; inline-size: min(100%, 34rem, calc((100svh - var(--q-header-h) - 19rem) * 1094 / 1115)); }
+.siraq__map, .siraq__piece { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; pointer-events: none; }
+.siraq__piece { opacity: 0; will-change: transform, opacity; backface-visibility: hidden; }
+.siraq__edge path { fill: none; stroke: var(--hair); stroke-width: 2.4; vector-effect: non-scaling-stroke; stroke-linejoin: round; opacity: 0; transition: opacity calc(900ms * var(--q-tempo)) ease; }
+.siraq.is-done .siraq__edge path { opacity: .9; }
+.siraq__gov { pointer-events: visiblePainted; cursor: pointer; fill: color-mix(in srgb, var(--hair) 16%, var(--wine)); stroke: rgba(233, 207, 159, .55); stroke-width: 1;
+vector-effect: non-scaling-stroke; stroke-linejoin: round; transition: fill 250ms ease; }
+.siraq__piece.is-capital .siraq__gov { fill: color-mix(in srgb, var(--hair) 60%, var(--wine)); }
+.siraq__piece.is-hot .siraq__gov { fill: color-mix(in srgb, var(--hair) 36%, var(--wine)); stroke: var(--hair); }
+.siraq__piece.is-capital.is-hot .siraq__gov { fill: color-mix(in srgb, var(--hair) 72%, var(--wine)); }
 .siraq__gov:focus-visible { outline: none; stroke: var(--q-cream-light); }
-.siraq__names text { fill: rgba(246, 231, 202, .9); font: 400 19px/1 var(--q-font-ui); text-anchor: middle; dominant-baseline: middle; pointer-events: none;
-paint-order: stroke; stroke: var(--wine); stroke-width: 4px; stroke-linejoin: round;
-opacity: 0; transition: opacity calc(700ms * var(--q-tempo)) ease calc(var(--d, 0ms) + 250ms), fill 250ms ease; }
-.siraq.is-play .siraq__names text { opacity: 1; }
-.siraq__names text.is-capital { font-family: var(--q-font-display); font-size: 25px; fill: var(--q-cream-light); }
-.siraq__names text.is-hot { fill: #fff; }
-[lang="en"] .siraq__names text { font-family: var(--q-font-display-en); font-weight: 300; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; }
-[lang="en"] .siraq__names text.is-capital { font-size: 18px; font-weight: 400; }
+.siraq__piece text { fill: rgba(246, 231, 202, .92); font: 400 19px/1 var(--q-font-ui); text-anchor: middle; dominant-baseline: middle; pointer-events: none;
+paint-order: stroke; stroke: color-mix(in srgb, var(--hair) 16%, var(--wine)); stroke-width: 4px; stroke-linejoin: round; }
+.siraq__piece.is-capital text { font-family: var(--q-font-display); font-size: 25px; fill: var(--wine); stroke: none; }
+.siraq__piece.is-hot text { fill: #fff; stroke: color-mix(in srgb, var(--hair) 36%, var(--wine)); }
+.siraq__piece.is-capital.is-hot text { fill: var(--wine); }
+[lang="en"] .siraq__piece text { font-family: var(--q-font-display-en); font-weight: 300; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; }
+[lang="en"] .siraq__piece.is-capital text { font-size: 18px; font-weight: 500; }
+@media (max-width: 699px) {
+.siraq__p { display: none; }
+.siraq__stage { inline-size: min(100%, calc((100svh - var(--q-header-h) - 17rem) * 1094 / 1115)); }
+.siraq__piece text { font-size: 26px; stroke-width: 5px; }
+.siraq__piece.is-capital text { font-size: 32px; }
+[lang="en"] .siraq__piece text { font-size: 22px; letter-spacing: .02em; }
+[lang="en"] .siraq__piece.is-capital text { font-size: 26px; }
+}
 @media (min-width: 1000px) {
 .siraq__pin { grid-template-columns: minmax(20rem, 26rem) minmax(0, 1fr); grid-template-areas: "head map" "cap map"; align-items: center; justify-items: stretch;
 column-gap: clamp(2.5rem, 1rem + 4vw, 6rem); row-gap: 0; }
 .siraq__body { display: contents; }
 .siraq .schap { grid-area: head; align-self: end; justify-items: start; text-align: start; max-inline-size: none; }
 .siraq__key { justify-content: flex-start; flex-direction: column; align-items: flex-start; }
-.siraq__stage { grid-area: map; inline-size: 100%; max-inline-size: 40rem; justify-self: center; }
+.siraq__stage { grid-area: map; justify-self: center; inline-size: min(100%, 40rem, calc((100svh - var(--q-header-h) - 3.5rem) * 1094 / 1115)); }
 .siraq__cap { grid-area: cap; align-self: start; text-align: start; margin-block-start: 2rem; }
 }
 .siraq__cap { margin: 0; max-inline-size: 30rem; min-block-size: 3.2em; text-align: center; font: 400 clamp(1.0625rem, .95rem + .5vw, 1.3rem)/1.7 var(--q-font-display); color: var(--q-cream-light);
@@ -960,7 +967,7 @@ font: .875rem/1.8 var(--q-font-ui); color: var(--hair); }
 .syours__photo { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-.siraq__gov, .siraq__edge path { stroke-dashoffset: 0; animation: none !important; }
+.siraq__piece { opacity: 1 !important; transform: none !important; }
 .sopen__down i { animation: none; }
 .sswans.is-met .sswans__glow path { animation: none; }
 .ssign__pen, .ssign__slash { stroke-dashoffset: 0 !important; }
