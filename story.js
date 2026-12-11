@@ -30,17 +30,20 @@ window.qiladaPage = (Q) => {
   // a ready name follows the language (أمي ↔ Mum); a typed name stays as typed
   const twin = (v) => QUICK.find((q) => q.includes(v));
   const shown = () => { const t = twin(name); return t ? t[Q.isEn() ? 1 : 0] : name; };
-  const bdi = (s) => el("bdi", {}, [s]);
+  const bdi = (s) => el("bdi", /[\u0686\u06AF\u067E\u06A4\u0698]/.test(s) ? { class: "q-ext" } : {}, [s]);   // چ گ پ ڤ ژ: set in Najwa, which has them
   /* the name, spoken to the man reading (Arabic only; English stays as typed). One rule for the whole page:
-       a word of "my" turns to "your":  أمي → أمك، زيونتي → زيونتك، غزالتي → غزالتك، حبيبي → حبيبك
-       (kin words from a fixed list, and any name ending in the loving ـتي → ـتك). Plain names stay as they are: علي، مي، ليلى، فاطمة.
-       The page always puts the name after a preposition or in a construct (لأجل أمك، قصة زيونتك), so the grammar holds for any name. */
+       kin and endearment words: "my" becomes "your":  أمي → أمك، حبيبتي → حبيبتك، زيونتي → زيونتك، غزالتي → غزالتك
+       a proper name ending in the loving ـتي goes back to the name itself:  فاطمتي → فاطمة، سارتي → سارة، نورتي → نورة
+       plain names stay as they are: علي، مي، ليلى، هدى، فاطمة.
+       The page always puts the name after a preposition or in a construct (لأجل أمك، حكاية فاطمة), so the grammar holds for any name. */
   const KIN = { "أمي": "أمك", "امي": "أمك", "يمه": "أمك", "يمّه": "أمك", "أبي": "والدك", "ابي": "والدك", "أبوي": "والدك", "ابوي": "والدك",
     "حبيبي": "حبيبك", "أخي": "أخوك", "اخي": "أخوك", "أخوي": "أخوك", "اخوي": "أخوك", "جدي": "جدك", "زوجي": "زوجك", "ابني": "ابنك", "عمي": "عمك", "خالي": "خالك",
-    "صديقي": "صديقك", "عمري": "عمرك", "روحي": "روحك", "قلبي": "قلبك", "عيوني": "عيونك", "بيبي": "بيبيك" };
-  // names whose ـتي is their own, not "my"
-  const OWN_TI = new Set(["كيتي", "هايتي", "بتي", "ستي", "بنتي"]);
-  const toYour = (n) => KIN[n] || (n === "بنتي" ? "بنتك" : !OWN_TI.has(n) && /^[\u0621-\u064A]{2,}تي$/.test(n) ? n.slice(0, -1) + "ك" : n);
+    "صديقي": "صديقك", "عمري": "عمرك", "روحي": "روحك", "قلبي": "قلبك", "عيوني": "عيونك", "حبي": "حبك", "ملاكي": "ملاكك", "قمري": "قمرك", "دنيتي": "دنيتك" };
+  // words that end in ـتي and mean "my …": they take "your" (ـتك)
+  const DEAR = new Set(["حبيبتي", "أختي", "اختي", "جدتي", "زوجتي", "ابنتي", "بنتي", "خالتي", "عمتي", "صديقتي", "حبوبتي", "بيبيتي", "زيونتي", "غزالتي", "حياتي",
+    "أميرتي", "اميرتي", "ملكتي", "نجمتي", "وردتي", "غاليتي", "حلوتي", "بنوتي", "غناتي", "شمعتي", "دنيتي", "عزيزتي", "حبيبتي", "قطتي", "فراشتي", "ضحكتي", "فرحتي", "نبضتي", "جنتي", "كنزتي"]);
+  const OWN_TI = new Set(["كيتي", "هايتي", "بتي", "ستي"]);   // names whose ـتي is their own
+  const toYour = (n) => KIN[n] || (DEAR.has(n) ? n.slice(0, -1) + "ك" : !OWN_TI.has(n) && /^[\u0621-\u064A]{2,}تي$/.test(n) ? n.slice(0, -2) + "ة" : n);
   const toHim = () => { const n = shown(); return n && !Q.isEn() ? toYour(n) : n; };
 
   function paintName() {
@@ -52,8 +55,8 @@ window.qiladaPage = (Q) => {
       : [T("واليوم، تخيّل هذه العلبة وهي تُفتح لأجل من تحب.", "And today, picture this box being opened for the one you love.")]));
     // 6: their chapter
     $("#t-yours").replaceChildren(...(n
-      ? (Q.isEn() ? ["Our story ends here. ", el("em", {}, [bdi(n)]), "’s begins."] : ["قصتنا وصلت لهنا. قصة ", el("em", {}, [bdi(n)]), " تبدي من هنا."])
-      : [T("قصتنا وصلت لهنا. وقصتك تبدي من هنا.", "Our story ends here. Yours begins.")]));
+      ? (Q.isEn() ? ["Our story ends here. ", el("em", {}, [bdi(n)]), "’s begins."] : ["هنا تنتهي حكايتنا، ومن هنا تبدأ حكاية ", el("em", {}, [bdi(n)]), "."])
+      : [T("هنا تنتهي حكايتنا، ومن هنا تبدأ حكايتك.", "Our story ends here. Yours begins.")]));
     $("#cardTo").replaceChildren(...(n ? [T("لأجل ", "For "), bdi(n), T("،", ",")] : [T("لأجلك،", "For you,")]));
     $("#yoursGoT").replaceChildren(...(n ? [T("اختر قطعة لأجل ", "Choose a piece for "), bdi(n)] : [T("اختر قطعتك", "Choose your piece")]));
     if (swans.met) swans.say();
@@ -65,16 +68,16 @@ window.qiladaPage = (Q) => {
   }
   const card = $("#sname");
   const written = () => card.classList.toggle("is-written", !!input.value.trim());
-  input.addEventListener("input", () => { const v = clean(input.value); if (v !== input.value) input.value = v; written(); });
+  input.addEventListener("input", () => { const v = clean(input.value); if (v !== input.value) input.value = v; input.classList.toggle("q-ext", /[\u0686\u06AF\u067E\u06A4\u0698]/.test(v)); written(); });
   quick.addEventListener("click", (e) => { const b = e.target.closest(".sname__chip"); if (!b) return;
     input.value = Q.isEn() ? b.dataset.enName : b.dataset.arName; name = b.dataset.arName; keep(); paintName(); written(); });
   $("#sname").addEventListener("submit", (e) => {
     e.preventDefault();
     const v = clean(input.value).trim();
     if (!v) { const f = $("#sname"); f.classList.remove("is-shake"); void f.offsetWidth; f.classList.add("is-shake"); input.focus();
-      Q.say(T("اكتب اسم، أو اختار «كمّل بلا اسم».", "Write a name, or choose “Go on without a name”.")); return; }
+      Q.say(T("اكتب اسماً، أو اختر «المتابعة دون اسم».", "Write a name, or choose “Continue without a name”.")); return; }
     const t = twin(v); name = t ? t[0] : v; keep(); paintName(); input.blur();
-    Q.say(T(`${toHim()} ويانا بالقصة`, `${toHim()} is with us now`));
+    Q.say(T(`${toHim()} معنا في الحكاية`, `${toHim()} is with us now`));
     setTimeout(() => go("#s-room"), 250);
   });
   $("#snameSkip").addEventListener("click", () => { name = ""; input.value = ""; keep(); paintName(); written(); go("#s-room"); });
@@ -157,51 +160,61 @@ window.qiladaPage = (Q) => {
     ["النجف", "Najaf", 32.03, 44.35], ["القادسية", "Qadisiyah", 31.99, 44.92], ["المثنى", "Muthanna", 31.31, 45.28], ["ذي قار", "Dhi Qar", 31.04, 46.26],
     ["البصرة", "Basra", 30.51, 47.78], ["ميسان", "Maysan", 31.84, 47.15], ["واسط", "Wasit", 32.51, 45.82],
   ];
-  const BAGHDAD = 9, K = 128, COS = Math.cos(33.6 * Math.PI / 180);
-  const P = (la, lo) => [500 + (lo - 45.385) * COS * K, 95 + (36.95 - la) * K];
-  const [BX, BY] = P(GOV[BAGHDAD][2], GOV[BAGHDAD][3]);
-  // the outline of Iraq (Natural Earth, simplified; lon, lat), drawn as one hairline
-  const BORDER = [[45.42, 35.98], [46.08, 35.68], [46.15, 35.09], [45.65, 34.75], [45.42, 33.97], [46.11, 33.02], [47.33, 32.47], [47.85, 31.71], [47.69, 30.98], [48.0, 30.99],
-    [48.01, 30.45], [48.57, 29.93], [47.97, 29.98], [47.3, 30.06], [46.57, 29.1], [44.71, 29.18], [41.89, 31.19], [40.4, 31.89], [39.2, 32.16], [38.79, 33.38], [41.01, 34.42],
-    [41.38, 35.63], [41.29, 36.36], [41.84, 36.61], [42.35, 37.23], [42.78, 37.39], [43.94, 37.26], [44.29, 37.0], [44.77, 37.17]];
-  const land = "M" + BORDER.map(([lo, la]) => P(la, lo).map((v) => v.toFixed(1)).join(" ")).join("L") + "Z";
-  $("#iraqLand").setAttribute("d", land); $("#iraqClipPath").setAttribute("d", land);
-  // each governorate's name sits in the middle of the governorate, not on one town: the reach covers the whole of it
-  const MID = [[36.95, 43.0], [36.0, 42.55], [36.4, 44.3], [35.75, 45.25], [35.25, 46.0], [35.35, 44.2], [34.6, 43.7], [34.0, 45.0], [33.25, 41.7], [33.31, 44.36], [32.5, 43.6],
-    [32.6, 44.65], [30.9, 43.6], [31.9, 45.05], [30.4, 45.1], [31.2, 46.3], [30.4, 47.3], [31.9, 47.0], [32.7, 45.75]];
-  const SPOT = MID.map(([la, lo]) => P(la, lo));
-  const far = (i) => Math.hypot(SPOT[i][0] - BX, SPOT[i][1] - BY);
-  const ORDER = GOV.map((_, i) => i).filter((i) => i !== BAGHDAD).sort((a, b) => far(a) - far(b));
-  const SEQ = [BAGHDAD, ...ORDER];
-  const REACH = 660, GAP_W = 44;
-  const iraq = $("#s-iraq"), nOut = $("#iraqN"), cityOut = $("#iraqCity"), list = $("#iraqList"), wash = $("#iraqWash");
-  wash.setAttribute("cx", BX.toFixed(1)); wash.setAttribute("cy", BY.toFixed(1));
-  const waves = Array.from({ length: Math.ceil(REACH / GAP_W) }, (_, k) => { const c = svg("circle", { class: "siraq__wave", cx: BX.toFixed(1), cy: BY.toFixed(1), r: ((k + 1) * GAP_W).toFixed(0) }); $("#iraqWaves").append(c); return c; });
-  $("#iraqHome").setAttribute("d", `M${BX} ${BY - 9}L${BX + 9} ${BY}L${BX} ${BY + 9}L${BX - 9} ${BY}Z`);   // Baghdad: the brand's small diamond
-  const names = GOV.map(([ar, en], i) => {
-    const [x, y] = SPOT[i], cap = i === BAGHDAD;
-    const t = svg("text", { class: "siraq__name" + (cap ? " is-capital" : ""), x: x.toFixed(1), y: (cap ? y + 40 : y + 8).toFixed(1), "text-anchor": "middle" });
-    t.textContent = ar; t.dataset.ar = ar; t.dataset.en = en; $("#iraqNames").append(t); return t;
+  const BAGHDAD = 9;
+  const iraq = $("#s-iraq"), map = $("#iraqMap"), govG = $("#iraqGovs"), label = $("#iraqLabelT"), nOut = $("#iraqN"), cityOut = $("#iraqCity"), list = $("#iraqList");
+  const govs = [];
+  $$(".siraq__gov", govG).forEach((p) => { govs[+p.dataset.g] = p; });
+  // the country's outline: a thicker copy of every border behind, half covered by the fills, so only the outer edge reads strong
+  const edge = svg("g", { class: "siraq__edge", "aria-hidden": "true" });
+  govs.forEach((p) => edge.append(svg("path", { d: p.getAttribute("d") })));
+  map.insertBefore(edge, govG);
+  const C = (i) => [+govs[i].dataset.cx, +govs[i].dataset.cy];
+  const [BX, BY] = C(BAGHDAD);
+  const far = (i) => Math.hypot(C(i)[0] - BX, C(i)[1] - BY);
+  const SEQ = [BAGHDAD, ...GOV.map((_, i) => i).filter((i) => i !== BAGHDAD).sort((a, b) => far(a) - far(b))];   // nearest first
+  govs[BAGHDAD].classList.add("is-capital");
+  govs.forEach((p, i) => { p.setAttribute("tabindex", "0"); p.setAttribute("role", "button"); p.setAttribute("aria-label", GOV[i][0]); p.dataset.ar = GOV[i][0]; p.dataset.en = GOV[i][1]; });
+  const rows = SEQ.map((i, k) => {
+    const li = el("li", {}, [el("button", { type: "button", class: "siraq__row", "data-g": String(i) }, [el("b", {}, [String(k + 1).padStart(2, "0")]), el("span", { "data-en": GOV[i][1] }, [GOV[i][0]])])]);
+    list.append(li); return li;
   });
-  const rows = SEQ.map((i, k) => { const li = el("li", {}, [el("b", {}, [String(k + 1).padStart(2, "0")]), el("span", { "data-en": GOV[i][1] }, [GOV[i][0]])]); list.append(li); return li; });
+  let lit = 0, hot = -1, pinned = -1;
+  const W = map.viewBox.baseVal.width;
+  function paintIraq() {
+    const on = new Set(SEQ.slice(0, lit));
+    const show = hot >= 0 ? hot : pinned >= 0 ? pinned : lit && lit < GOV.length ? SEQ[lit - 1] : -1;
+    govs.forEach((p, i) => { p.classList.toggle("is-on", on.has(i)); p.classList.toggle("is-hot", i === hot || (hot < 0 && i === pinned)); });
+    rows.forEach((li, k) => { li.classList.toggle("is-on", k < lit); li.classList.toggle("is-hot", SEQ[k] === hot || (hot < 0 && SEQ[k] === pinned)); });
+    if (show >= 0) {
+      let [x, y] = C(show);
+      if (show === 4) x -= 46;                        // Halabja sits on the eastern border: its name goes inland
+      x = clamp(x, 70, W - 70);
+      label.setAttribute("x", x.toFixed(0)); label.setAttribute("y", (y + 7).toFixed(0)); label.textContent = T(GOV[show][0], GOV[show][1]); label.style.opacity = "1";
+    } else label.style.opacity = "0";
+    nOut.textContent = String(lit);
+    cityOut.textContent = hot >= 0 ? T(GOV[hot][0], GOV[hot][1]) : lit === GOV.length ? T("العراق كلّه", "All of Iraq") : lit ? T(GOV[SEQ[lit - 1]][0], GOV[SEQ[lit - 1]][1]) : "";
+  }
   let iraqP = -1;
   function iraqSync() {
     const r = iraq.getBoundingClientRect(), span = r.height - innerHeight;
     const p = reduce.matches ? 1 : span > 0 ? clamp(-r.top / span) : 1;
     if (Math.abs(p - iraqP) < .0005) return; iraqP = p;
-    const reach = REACH * easeIO(clamp((p - .04) / .74));
-    wash.setAttribute("r", reach.toFixed(1));
-    // the lines behind the front stay faint; the newest ones near the front are clearest
-    waves.forEach((c, k) => { const rr = (k + 1) * GAP_W, d = reach - rr; c.style.opacity = d < 0 ? "0" : (.12 + .3 * clamp(1 - d / 220)).toFixed(3); });
-    let lit = 0, cur = -1;
-    SEQ.forEach((i) => { const d = i === BAGHDAD ? 0 : far(i), on = reach >= d + 4 || (i === BAGHDAD && p > .03);
-      names[i].style.opacity = on ? (i === BAGHDAD ? "1" : clamp((reach - d) / 40).toFixed(2)) : "0"; if (on) { lit++; cur = i; } });
-    rows.forEach((li, k) => li.classList.toggle("is-on", k < lit));
-    nOut.textContent = String(lit);
-    cityOut.textContent = lit === GOV.length ? T("كل العراق", "All of Iraq") : cur >= 0 ? T(GOV[cur][0], GOV[cur][1]) : "";
-    iraq.classList.toggle("is-done", lit === GOV.length && p > .8);
+    const n = p < .03 ? 0 : Math.min(GOV.length, 1 + Math.floor(clamp((p - .03) / .7) * GOV.length));
+    iraq.classList.toggle("is-done", n === GOV.length && p > .78);
+    if (n !== lit) { lit = n; paintIraq(); }
   }
-  document.addEventListener("qilada:lang", () => { names.forEach((t) => { t.textContent = T(t.dataset.ar, t.dataset.en); }); iraqP = -1; iraqSync(); });
+  // the visitor can point at or tap any governorate, on the map or in the list, at any time
+  const gOf = (e) => { const t = e.target.closest("[data-g]"); return t ? +t.dataset.g : -1; };
+  const enter = (e) => { const i = gOf(e); if (i >= 0) { hot = i; paintIraq(); } };
+  const leave = () => { hot = -1; paintIraq(); };
+  [govG, list].forEach((n) => {
+    n.addEventListener("pointerover", (e) => { if (e.pointerType === "mouse") enter(e); });
+    n.addEventListener("pointerout", (e) => { if (e.pointerType === "mouse" && !n.contains(e.relatedTarget)) leave(); });
+    n.addEventListener("focusin", enter); n.addEventListener("focusout", leave);
+    n.addEventListener("click", (e) => { const i = gOf(e); if (i < 0) return; pinned = pinned === i ? -1 : i; paintIraq(); });
+    n.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".siraq__gov")) { e.preventDefault(); e.target.click(); } });
+  });
+  document.addEventListener("qilada:lang", () => { govs.forEach((p) => p.setAttribute("aria-label", T(p.dataset.ar, p.dataset.en))); paintIraq(); });
 
   /* ================= 4. the swans: they come together as the page comes down, and draw a heart ================= */
   const stage = $("#swanStage"), sec = $("#s-swans"), metOut = $("#swanMet");
@@ -225,14 +238,18 @@ window.qiladaPage = (Q) => {
     },
   };
   function swanSync() {
-    const r = stage.getBoundingClientRect();
-    // apart when the stage's top enters at the bottom; together once the whole heart is on screen (its bottom at 85% of the height),
-    // so the words above and the finished heart are read at the same moment, with no extra scrolling
-    swans.set(reduce.matches ? 1 : (innerHeight - r.top) / (innerHeight * .42));
+    const r = sec.getBoundingClientRect(), span = r.height - innerHeight;
+    // the section is pinned: the words and the swans stay on screen, and the two meet within the first half of the pin
+    swans.set(reduce.matches ? 1 : span > 0 ? clamp(-r.top / span) / .5 : 1);
   }
 
   /* ================= 6. the signature draws once ================= */
-  once($("#sign"), () => $("#sign").classList.add("is-signed"), .8);
+  once($("#sign"), () => {
+    const pen = $(".ssign__pen"), slash = $(".ssign__slash");
+    if (reduce.matches) { pen.style.strokeDashoffset = "0"; slash.style.strokeDashoffset = "0"; return; }
+    pen.animate([{ strokeDashoffset: Q.isEn() ? -1 : 1 }, { strokeDashoffset: 0 }], { duration: 1500 * tempo(), delay: 150, easing: "cubic-bezier(.5, .05, .45, 1)", fill: "forwards" });
+    slash.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 380 * tempo(), delay: 1600 * tempo(), easing: "cubic-bezier(.7, 0, .3, 1)", fill: "forwards" });
+  }, .25);
 
   /* ================= one frame loop for everything that follows the scroll ================= */
   let ticking = false;

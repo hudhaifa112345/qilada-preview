@@ -7,6 +7,7 @@
    3 from Baghdad to all of Iraq (wine, pinned) → 4 the swans meet as you scroll (beige) → 5 the Qilada pledge (wine) →
    6 a letter signed by Ammar (beige) → footer (wine).
    ============================================================ */
+html.is-story { scrollbar-color: rgba(233, 207, 159, .55) var(--q-red-deep); }
 .q-sr { position: absolute !important; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .story-page { --silver: #C9C6C0; --silver-hi: #F3F1EC; --night: #1F0002; --wine: var(--q-red-deep);
   --hair: #E9CF9F; --hair-ink: #C9A66B; --sy: clamp(5.5rem, 3.4rem + 7vw, 10.5rem); }
@@ -138,6 +139,8 @@
 /* the drawing is on top and gives way from the reading start, the hairline edge travelling with it */
 .sdraw__sketch { clip-path: inset(0 calc(var(--wipe) * 100%) 0 0); }
 [dir="ltr"] .sdraw__sketch { clip-path: inset(0 0 0 calc(var(--wipe) * 100%)); }
+.sdraw__photo { clip-path: inset(0 0 0 calc((1 - var(--wipe)) * 100%)); }
+[dir="ltr"] .sdraw__photo { clip-path: inset(0 calc((1 - var(--wipe)) * 100%) 0 0); }
 .sdraw__edge { position: absolute; inset-block: 0; inline-size: 1px; background: var(--hair); box-shadow: 0 0 0 .5px rgba(233, 207, 159, .3); inset-inline-start: calc((1 - var(--wipe)) * 100%); opacity: calc(var(--wipe) * (1 - var(--wipe)) * 4); }
 [dir="rtl"] .sdraw__edge { inset-inline-start: calc(var(--wipe) * 100%); }
 .sdraw figcaption { display: flex; align-items: center; justify-content: center; gap: .8rem; margin-block-start: .5rem; font: .9375rem/1.5 var(--q-font-ui); color: rgba(246, 231, 202, .78); }
@@ -177,8 +180,11 @@
 .sfirst__try { padding-block-start: 1.25rem; border-block-start: 1px solid var(--hair-ink); color: var(--red); }
 .sfirst__try bdi { font-family: var(--q-font-display); }
 @media (min-width: 900px) {
-  .sfirst__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(3rem, 1rem + 5vw, 6.5rem); }
-  .sfirst__text { text-align: start; margin: 0; }
+  .sfirst__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "frame text" "label ."; align-items: center; column-gap: clamp(3rem, 1rem + 5vw, 6.5rem); row-gap: 1.75rem; }
+  .sexhibit { display: contents; }
+  .sexhibit__frame { grid-area: frame; justify-self: center; }
+  .slabel { grid-area: label; justify-self: center; }
+  .sfirst__text { grid-area: text; align-self: center; text-align: start; margin: 0; }
 }
 
 /* ================= 3. ALL OF IRAQ: from Baghdad outward (pinned while it plays) ================= */
@@ -193,6 +199,21 @@
 .siraq__body { display: grid; inline-size: min(100%, 66rem); min-block-size: 0; block-size: 100%; }
 .siraq__stage { position: relative; block-size: 100%; min-block-size: 0; }
 .siraq__map { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
+/* the real map: thin governorate borders, a stronger outline of the country (a thicker copy behind, half covered by the fills) */
+.siraq__edge path { fill: none; stroke: var(--hair); stroke-width: 2.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; opacity: .85; }
+.siraq__gov { fill: var(--wine); stroke: rgba(233, 207, 159, .32); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; cursor: pointer;
+  transition: fill calc(600ms * var(--q-tempo)) ease, stroke calc(300ms * var(--q-tempo)) ease; }
+.siraq__gov.is-on { fill: color-mix(in srgb, var(--hair) 14%, var(--wine)); }
+.siraq__gov.is-capital.is-on { fill: color-mix(in srgb, var(--hair) 30%, var(--wine)); }
+.siraq__gov.is-hot { fill: color-mix(in srgb, var(--hair) 42%, var(--wine)); stroke: var(--hair); }
+.siraq__gov:focus-visible { outline: none; stroke: var(--q-cream-light); }
+.siraq__label text { fill: var(--q-cream-light); font: 400 22px/1 var(--q-font-display); text-anchor: middle; paint-order: stroke; stroke: var(--wine); stroke-width: 5px; stroke-linejoin: round; pointer-events: none;
+  transition: opacity 250ms ease; }
+[lang="en"] .siraq__label text { font-family: var(--q-font-display-en); font-weight: 300; font-size: 19px; letter-spacing: .06em; }
+.siraq__row { display: flex; align-items: baseline; gap: .6rem; inline-size: 100%; padding: .5rem 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.siraq__row:focus-visible { outline: 1px solid var(--hair); outline-offset: 2px; }
+.siraq__list li.is-hot { color: var(--q-cream-light); }
+.siraq__list li.is-hot b { color: var(--q-cream-light); }
 .siraq__land { fill: none; stroke: var(--hair); stroke-width: 1.6; stroke-linejoin: round; opacity: .7; }
 /* the reach: a soft wash and fine contour lines spreading from Baghdad over the whole land, kept inside the border */
 .siraq__wash { fill: rgba(233, 207, 159, .09); }
@@ -227,7 +248,7 @@
   .siraq__stage { grid-area: map; }
   .siraq__cap { grid-area: cap; text-align: start; margin-block-start: 1.5rem; }
   .siraq__list { grid-area: list; display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; margin: 0; padding: 0; list-style: none; border-block-start: 1px solid rgba(233, 207, 159, .35); }
-  .siraq__list li { display: flex; align-items: baseline; gap: .6rem; padding-block: .5rem; border-block-end: 1px solid rgba(233, 207, 159, .14); font: .9375rem/1.3 var(--q-font-ui);
+  .siraq__list li { display: block; padding-block: 0; border-block-end: 1px solid rgba(233, 207, 159, .14); font: .9375rem/1.3 var(--q-font-ui);
     color: rgba(246, 231, 202, .32); transition: color 500ms ease; }
   .siraq__list li b { min-inline-size: 1.4rem; font: 300 .6875rem/1 var(--q-font-display-en); letter-spacing: .12em; color: rgba(233, 207, 159, .45); transition: color 500ms ease; }
   .siraq__list li.is-on { color: var(--q-cream-light); }
@@ -242,7 +263,10 @@
 /* ================= 4. THE SWANS: they meet as the page comes down ================= */
 .sswans__p { margin: 0; max-inline-size: 33rem; font-size: var(--t-lead); line-height: 2; color: var(--q-ink); text-wrap: pretty; }
 [lang="en"] .sswans__p { line-height: 1.6; }
-.sswans__stage { position: relative; inline-size: 100%; max-inline-size: min(36rem, 62svh); margin-inline: auto; }
+.story-page .sswans { padding-block: 0; block-size: 230vh; }
+.sswans__pin { position: sticky; inset-block-start: 0; min-block-size: 100svh; display: grid; align-content: center; padding: calc(var(--q-header-h) + 1.25rem) 0 1.5rem; }
+.sswans .schap { margin-block-end: clamp(1.25rem, .8rem + 1.5vw, 2.25rem); }
+.sswans__stage { position: relative; inline-size: 100%; max-inline-size: min(34rem, 50svh); margin-inline: auto; }
 .sswans__art { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 1777 / 1120; overflow: visible; }
 .sswans__swan path { fill: var(--red); fill-opacity: 0; stroke: var(--red); stroke-width: 1.4; vector-effect: non-scaling-stroke; transition: fill-opacity 1200ms ease, stroke-opacity 900ms ease; }
 .sswans.is-met .sswans__swan .m-neck, .sswans.is-met .sswans__swan .m-eye { fill-opacity: 1; }
@@ -250,7 +274,7 @@
 .sswans__glow path { fill: rgba(131, 2, 6, .06); opacity: 0; transform-box: fill-box; transform-origin: center; }
 .sswans.is-met .sswans__glow path { animation: s-beat 2.4s var(--q-ease-out) 1; }
 @keyframes s-beat { 0% { opacity: 0; transform: scale(.92); } 35% { opacity: 1; transform: scale(1.03); } 100% { opacity: 0; transform: scale(1.18); } }
-.sswans__met { min-block-size: 1.6em; margin: 2rem 0 0; text-align: center; font: 400 clamp(1.25rem, 1.05rem + .9vw, 1.6rem)/1.5 var(--q-font-display); color: var(--red);
+.sswans__met { min-block-size: 1.6em; margin: 1.25rem 0 0; text-align: center; font: 400 clamp(1.25rem, 1.05rem + .9vw, 1.6rem)/1.5 var(--q-font-display); color: var(--red);
   opacity: 0; transform: translateY(10px); transition: opacity 900ms ease 300ms, transform 1100ms var(--q-ease-expo) 300ms; }
 [lang="en"] .sswans__met { font-family: var(--q-font-display-en); font-weight: 300; }
 .sswans.is-met .sswans__met { opacity: 1; transform: none; }
@@ -270,7 +294,11 @@
 .spact__card .spact__craft { margin-block-start: auto; inline-size: 100%; max-inline-size: none; padding-block-start: 1rem; border-block-start: 1px solid rgba(233, 207, 159, .25);
   font: .875rem/1.8 var(--q-font-ui); color: var(--hair); }
 [lang="en"] .spact__card .spact__craft { font-family: var(--q-font-display-en); font-size: .75rem; letter-spacing: .06em; line-height: 1.6; }
-@media (min-width: 860px) { .spact__list { grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, .4rem + 1.4vw, 2rem); } }
+@media (min-width: 860px) {
+  .spact__list { grid-template-columns: repeat(3, 1fr); column-gap: clamp(1rem, .4rem + 1.4vw, 2rem); row-gap: 0; }
+  .spact__card { display: grid; grid-row: span 5; grid-template-rows: subgrid; justify-items: center; align-items: start; row-gap: 1rem; }
+  .spact__card .spact__craft { margin-block-start: 0; align-self: start; }
+}
 
 /* ================= 6. YOUR CHAPTER: a letter, signed ================= */
 .syours__grid { display: grid; gap: 3rem; max-inline-size: 66rem; margin-inline: auto; }

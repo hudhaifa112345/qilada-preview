@@ -18,9 +18,9 @@ window.qiladaPage = (Q) => {
   /* ---------- an unknown piece: say so, and show the way to the others ---------- */
   if (!p) {
     $("#piece .pwrap").replaceChildren(el("div", { class: "pmissing" }, [
-      tr(el("h1", { class: "pinfo__t" }), "ما لكينا هالقطعة", "We could not find this piece"),
-      tr(el("p"), "يمكن الرابط قديم. شوف كل قطعنا من هنا.", "The link may be old. See all our pieces here."),
-      el("a", { class: "q-btn", href: "collection.html" }, [tr(el("span"), "شوف كل القطع", "See every piece")])]));
+      tr(el("h1", { class: "pinfo__t" }), "لم نجد هذه القطعة", "We could not find this piece"),
+      tr(el("p"), "ربما صار الرابط قديماً؛ قطعنا كلّها من هنا.", "The link may be old. See all our pieces here."),
+      el("a", { class: "q-btn", href: "collection.html" }, [tr(el("span"), "القطع كلّها", "See every piece")])]));
     renderRelated(null);
     return;
   }
@@ -96,12 +96,12 @@ window.qiladaPage = (Q) => {
     [["الخامة", "Metal"], ["فضة عيار 925", "925 sterling silver"]],
     [["الطلاء", "Plating"], [p.plate[0].replace("طلاء ", ""), p.plate[1].replace(" plating", "")]],
     ...(/^لون/.test(detail[0]) ? [] : [[["التفاصيل", "Details"], detail]]),   // "golden colour" already says what the plating says
-    [["العلبة", "Box"], ["علبة هدية ويا كيس وكارت، والنقش عليها إذا تريد", "A gift box with a bag and a card, engraved if you like"]],
-    [["الأغنية", "Song"], ["رمز QR داخل البوكس، يفتح الأغنية اللي تختارها", "A QR code inside the box that opens the song you choose"]],
+    [["العلبة", "Box"], ["علبة هدية مع كيس وبطاقة، والنقش عليها إن شئت", "A gift box with a bag and a card, engraved if you like"]],
+    [["الأغنية", "Song"], ["رمز QR داخل العلبة، يفتح الأغنية التي تختارها", "A QR code inside the box that opens the song you choose"]],
   ]));
   $("#pShip").replaceChildren(...ROWS([
     [["التجهيز", "Ready in"], ["يوم أو يومين بعد العربون", "One or two days after the deposit"]],
-    [["التوصيل", "Delivery"], ["مجاني لكل المحافظات", "Free to every governorate"]],
+    [["التوصيل", "Delivery"], ["مجاني إلى كل المحافظات", "Free to every governorate"]],
     [["الدفع", "Payment"], [`عربون ${fmt(Q.bag.DEPOSIT)} د.ع لكل قطعة، والباقي عند الاستلام`, `A ${fmt(Q.bag.DEPOSIT)} IQD deposit for each piece, the rest on delivery`]],
   ]));
 

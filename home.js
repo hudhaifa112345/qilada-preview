@@ -93,6 +93,7 @@ window.qiladaPage = (Q) => {
     const v = clean(input.value), shown = v || sample();
     if (input.value !== v) { const end = input.selectionEnd; input.value = v; try { input.setSelectionRange(Math.min(end, v.length), Math.min(end, v.length)); } catch {} }
     lidName.textContent = shown;
+    lidName.classList.toggle("q-ext", /[\u0686\u06AF\u067E\u06A4\u0698]/.test(shown));
     lidName.lang = /[؀-ۿ]/.test(shown) ? "ar" : "en";
     fit();
     count.textContent = `${v.length}/${MAX}`;
@@ -122,9 +123,9 @@ window.qiladaPage = (Q) => {
   // the action: keep the name, then go and choose the piece
   $("#boxGo").addEventListener("click", (e) => {
     const v = clean(input.value);
-    if (!v) { e.preventDefault(); input.focus(); Q.say(Q.T("اكتب الاسم أول", "Write the name first")); return; }
+    if (!v) { e.preventDefault(); input.focus(); Q.say(Q.T("اكتب الاسم أولاً", "Write the name first")); return; }
     clearTimeout(saveT); save();
-    Q.say(Q.T(`انحفظ الاسم: ${v}`, `Name kept: ${v}`));
+    Q.say(Q.T(`حُفظ الاسم: ${v}`, `Name kept: ${v}`));
   });
   const saved = Q.store.get("q-engrave");
   if (typeof saved === "string" && saved) input.value = clean(saved);

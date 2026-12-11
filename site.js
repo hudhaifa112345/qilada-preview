@@ -56,19 +56,19 @@
   ];
   /* the collections: one list for every page (home strip, collection page, menu). lAr/lEn: the short line; iAr/iEn: the collection page's opening line */
   const CATS = [
-    { k: "necklaces", img: "cat-necklaces", ar: "قلادات", en: "Necklaces", lAr: "قلوب، فراشات، شموس وأسامي.", lEn: "Hearts, butterflies, suns and names.",
-      iAr: "قلادات فضة عيار 925 بأشكال ناعمة، تنلبس كل يوم وتنفع هدية.", iEn: "925 silver necklaces in soft shapes, to wear every day or to give." },
-    { k: "rings", img: "cat-rings", ar: "خواتم", en: "Rings", lAr: "للخطوبة والزواج، أو هدية لغالي.", lEn: "For the engagement, the wedding, or a gift.",
-      iAr: "خواتم فضة للخطوبة والزواج، أو هدية لشخص غالي عليك.", iEn: "Silver rings for the engagement and the wedding, or a gift for someone dear." },
-    { k: "earrings", img: "cat-earrings", ar: "أقراط", en: "Earrings", lAr: "صغيرة وخفيفة، تنلبس كل يوم.", lEn: "Small and light, for every day.",
-      iAr: "أقراط فضة صغيرة وخفيفة، تنلبس من الصبح لليل.", iEn: "Small, light silver earrings, to wear from morning to night." },
-    { k: "bracelets", img: "cat-bracelets", ar: "أساور", en: "Bracelets", lAr: "أساور ناعمة بيها زركون.", lEn: "Fine bracelets with zircon.",
-      iAr: "أساور فضة ناعمة، بيها زركون يلمع.", iEn: "Fine silver bracelets, with zircon that catches the light." },
-    { k: "gifts", img: "cat-gifts", ar: "هدايا جاهزة", en: "Gift sets", lAr: "قطعة ويا علبتها وكارت.", lEn: "A piece, its box and a card.",
-      iAr: "قطعة ويا علبتها وكارت، جاهزة تنهدى.", iEn: "A piece with its box and a card, ready to give." },
+    { k: "necklaces", img: "cat-necklaces", ar: "قلادات", en: "Necklaces", lAr: "قلوب، وفراشات، وشموس، وأسماء.", lEn: "Hearts, butterflies, suns and names.",
+      iAr: "قلادات فضة عيار 925 بأشكال ناعمة، تُلبس كل يوم، وتليق هديةً.", iEn: "925 silver necklaces in soft shapes, to wear every day or to give." },
+    { k: "rings", img: "cat-rings", ar: "خواتم", en: "Rings", lAr: "للخطوبة والزواج، أو هديةً لعزيز.", lEn: "For the engagement, the wedding, or a gift.",
+      iAr: "خواتم فضة للخطوبة والزواج، أو هديةً لشخصٍ عزيز عليك.", iEn: "Silver rings for the engagement and the wedding, or a gift for someone dear." },
+    { k: "earrings", img: "cat-earrings", ar: "أقراط", en: "Earrings", lAr: "صغيرة وخفيفة، تُلبس كل يوم.", lEn: "Small and light, for every day.",
+      iAr: "أقراط فضة صغيرة وخفيفة، تُلبس من الصباح حتى المساء.", iEn: "Small, light silver earrings, to wear from morning to night." },
+    { k: "bracelets", img: "cat-bracelets", ar: "أساور", en: "Bracelets", lAr: "أساور ناعمة مرصّعة بالزركون.", lEn: "Fine bracelets with zircon.",
+      iAr: "أساور فضة ناعمة، يلمع فيها الزركون.", iEn: "Fine silver bracelets, with zircon that catches the light." },
+    { k: "gifts", img: "cat-gifts", ar: "هدايا جاهزة", en: "Gift sets", lAr: "قطعة مع علبتها وبطاقتها.", lEn: "A piece, its box and a card.",
+      iAr: "قطعة مع علبتها وبطاقتها، جاهزة للإهداء.", iEn: "A piece with its box and a card, ready to give." },
   ];
   // how many pieces, said the way people say it; a collection still empty in the sample says "soon", never "0"
-  const countText = (n) => (n ? [n === 1 ? "قطعة وحدة" : n === 2 ? "قطعتين" : n <= 10 ? `${n} قطع` : `${n} قطعة`, `${n} piece${n > 1 ? "s" : ""}`] : ["قريباً", "Soon"]);
+  const countText = (n) => (n ? [n === 1 ? "قطعة واحدة" : n === 2 ? "قطعتين" : n <= 10 ? `${n} قطع` : `${n} قطعة`, `${n} piece${n > 1 ? "s" : ""}`] : ["قريباً", "Soon"]);
   const ORDER_URL = "bag.html";   // the bag page: the delivery details are asked for there, once, for every piece
   const DEPOSIT = 10000;   // for every piece (Huthaifa, 2026-12-11): 3 pieces = 30,000
   const fmt = (n) => n.toLocaleString("en-US");
@@ -146,14 +146,14 @@
     const b = (d, icon, ar, en) => { const x = el("button", { class: "q-icon-btn", type: "button", "aria-label": T(ar, en) }, [ico(icon, "q-ico q-ico--s")]);
       x.addEventListener("click", () => setQty(k, Math.max(1, (cart.get(k) || 0) + d), d)); return x; };
     // the stepper never takes a piece out: at one piece − is faded and shut; only «شيلها» removes it
-    const minus = b(-1, "i-minus", "أنقص", "Decrease"), plus = b(1, "i-plus", "زيد", "Increase");
-    if (q <= 1) { minus.disabled = true; minus.title = T("أقل شي قطعة وحدة. حتى تشيلها اضغط «شيلها»", "One piece is the least. To take it out, press Remove"); }
+    const minus = b(-1, "i-minus", "أنقص", "Decrease"), plus = b(1, "i-plus", "زِد", "Increase");
+    if (q <= 1) { minus.disabled = true; minus.title = T("أقلّ عددٍ قطعة واحدة؛ ولإزالتها اختر «إزالة»", "One piece is the least. To take it out, press Remove"); }
     if (q >= 9) plus.disabled = true;
     return el("div", { class: "q-stepper", role: "group", "aria-label": T("العدد", "Quantity") }, [minus, out, plus]);
   }
   function lineItem(k, q) {
     const p = byK(k);
-    const rm = el("button", { class: "q-remove", type: "button" }, [T("شيلها", "Remove")]);
+    const rm = el("button", { class: "q-remove", type: "button" }, [T("إزالة", "Remove")]);
     rm.addEventListener("click", () => { rm.closest(".q-line-item").classList.add("is-leaving"); setTimeout(() => setQty(k, 0), 260 * tempo()); });
     return el("div", { class: "q-line-item", "data-k": k }, [
       el("div", { class: "q-card__media" }, [el("img", { class: "is-pack", src: `img/p-${k}.webp`, alt: name(p) })]),
@@ -167,7 +167,7 @@
   }
   function emptyState(icon, ar, en) {
     return el("div", { class: "q-empty" }, [ico(icon), el("p", {}, [T(ar, en)]),
-      el("a", { class: "q-btn q-btn--ghost", href: "#pieces", "data-close-link": "" }, [el("span", {}, [T("شوف القطع", "See the pieces")])])]);
+      el("a", { class: "q-btn q-btn--ghost", href: "#pieces", "data-close-link": "" }, [el("span", {}, [T("تصفّح القطع", "See the pieces")])])]);
   }
   /* each piece's own touch: the name or phrase engraved on its box, and the song for its QR code.
      Typed on the piece's page or in the bag, kept with the bag on this device only (never sent anywhere by the site) */
@@ -181,7 +181,7 @@
     const body = $("#bagBody"), foot = $("#bagFoot");
     if (!n) {
       editing = false; body.classList.remove("is-editing");
-      body.replaceChildren(emptyState("i-bag", "سلتك فارغة. القطعة اللي تحبها تنتظرك بالمجموعات.", "Your bag is empty. The piece you love is waiting in the collections."));
+      body.replaceChildren(emptyState("i-bag", "سلتك فارغة. القطعة التي تحبها تنتظرك في المجموعات.", "Your bag is empty. The piece you love is waiting in the collections."));
       foot.replaceChildren(); foot.hidden = true; return;
     }
     foot.hidden = false; body.classList.toggle("is-editing", editing);
@@ -192,8 +192,8 @@
       el("div", { class: "q-bag-head" }, [el("span", {}, [isEn() ? `${n} ${n > 1 ? "pieces" : "piece"}` : `${n} ${n > 1 ? "قطع" : "قطعة"}`]), edit]),
       ...[...cart].map(([k, q]) => lineItem(k, q)),
       el("div", { class: "q-bag-sum" }, [
-        el("div", { class: "q-row is-muted" }, [el("span", {}, [T("التوصيل", "Delivery")]), el("span", {}, [T("مجاني لكل المحافظات", "Free, every governorate")])])]),
-      el("p", { class: "q-bag-note" }, [ico("i-gift", "q-ico q-ico--s"), el("span", {}, [T("النقش والأغنية لكل قطعة، ومعلومات التوصيل، تكتبهم بصفحة السلة.", "Each piece's engraving and song, and the delivery details, go in on the bag page.")])]));
+        el("div", { class: "q-row is-muted" }, [el("span", {}, [T("التوصيل", "Delivery")]), el("span", {}, [T("مجاني إلى كل المحافظات", "Free, every governorate")])])]),
+      el("p", { class: "q-bag-note" }, [ico("i-gift", "q-ico q-ico--s"), el("span", {}, [T("تُكتب في صفحة السلة: النقش والأغنية لكل قطعة، ومعلومات التوصيل.", "Each piece's engraving and song, and the delivery details, go in on the bag page.")])]));
     foot.replaceChildren(
       el("div", { class: "q-row q-bag-total" }, [el("span", {}, [T("المجموع", "Total")]), priceNode(total())]),
       el("div", { class: "q-row is-muted" }, [el("span", {}, [T(`العربون (${fmt(DEPOSIT)} لكل قطعة)`, `Deposit (${fmt(DEPOSIT)} a piece)`)]), priceNode(DEPOSIT * n)]),
@@ -249,7 +249,7 @@
     const k = b.dataset.add;
     await flyToBag(b, k);
     setQty(k, (cart.get(k) || 0) + 1); bump(count);
-    say(T(`انضافت للسلة: ${byK(k).ar}`, `Added to your bag: ${byK(k).en}`));
+    say(T(`أُضيفت إلى السلة: ${byK(k).ar}`, `Added to your bag: ${byK(k).en}`));
   });
 
   /* ---------- wishlist ---------- */
@@ -258,9 +258,9 @@
     const n = wishSet.size;
     $("#wishCount").textContent = n || ""; $("#wishN").textContent = n ? `(${n})` : ""; $("#wishMenuN").textContent = n || "";
     const body = $("#wishBody");
-    if (!n) { body.replaceChildren(emptyState("i-heart", "ما حفظت شي بعد. اضغط القلب على أي قطعة حتى تنحفظ هنا.", "Nothing saved yet. Tap the heart on any piece to keep it here.")); return; }
+    if (!n) { body.replaceChildren(emptyState("i-heart", "لم تحفظ شيئاً بعد؛ القلب على أي قطعة يحفظها هنا.", "Nothing saved yet. Tap the heart on any piece to keep it here.")); return; }
     body.replaceChildren(...[...wishSet].map((k) => { const p = byK(k);
-      const rm = el("button", { class: "q-remove", type: "button" }, [T("شيلها", "Remove")]);
+      const rm = el("button", { class: "q-remove", type: "button" }, [T("إزالة", "Remove")]);
       rm.addEventListener("click", () => { wishSet.delete(k); store.set("q-wish", [...wishSet]); syncHearts(); renderWish(); });
       return el("div", { class: "q-line-item" }, [
         el("div", { class: "q-card__media" }, [el("img", { class: "is-pack", src: `img/p-${k}.webp`, alt: name(p) })]),
@@ -271,7 +271,7 @@
     const w = e.target.closest(".q-wish"); if (!w) return;
     const k = w.dataset.k, on = !wishSet.has(k); on ? wishSet.add(k) : wishSet.delete(k);
     store.set("q-wish", [...wishSet]); syncHearts(); renderWish(); bump($("#wishCount"));
-    say(on ? T("انحفظت بالمفضلة", "Saved to your wishlist") : T("انشالت من المفضلة", "Removed from your wishlist"));
+    say(on ? T("حُفظت في المفضلة", "Saved to your wishlist") : T("أُزيلت من المفضلة", "Removed from your wishlist"));
   });
 
   /* ---------- touch: show on a tap what the mouse shows on hover ---------- */
@@ -313,7 +313,7 @@
       el("div", {}, [priceNode(p.price), el("button", { class: "q-link q-card__add", type: "button", "data-add": p.k }, [T("أضف للسلة", "Add to bag")])])])));
     if (!terms.length) qCount.textContent = T("كل القطع", "Every piece");
     else if (hits.length) qCount.textContent = isEn() ? `${hits.length} piece${hits.length > 1 ? "s" : ""} for “${raw}”` : `${hits.length} ${hits.length > 2 && hits.length < 11 ? "قطع" : "قطعة"} لـ «${raw}»`;
-    else qCount.textContent = T(`ما لكينا شي لـ «${raw}». جرّب: قلادة، خاتم، أو لؤلؤ.`, `Nothing for “${raw}”. Try necklace, ring or pearl.`);
+    else qCount.textContent = T(`لم نجد شيئاً لـ «${raw}». جرّب: قلادة، خاتم، أو لؤلؤ.`, `Nothing for “${raw}”. Try necklace, ring or pearl.`);
     if (!reduce.matches) [...qRes.children].forEach((c, i) => c.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }],
       { duration: 320 * tempo(), delay: i * 35 * tempo(), easing: "cubic-bezier(0.16,1,0.3,1)", fill: "backwards" }));
   }

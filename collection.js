@@ -15,7 +15,7 @@ window.qiladaPage = (Q) => {
   // every piece, as its own entry in the tabs; its picture is the house bag from the home page
   const ALL = { k: "all", img: "hero-sm", ar: "كل القطع", en: "Every piece",
     lAr: "كل قطعنا، من فضة عيار 925.", lEn: "All our pieces, in 925 silver.",
-    iAr: "كل قطعنا من فضة عيار 925، وكل قطعة توصلك بعلبتها.", iEn: "All our pieces are 925 silver, and each comes in its box." };
+    iAr: "كل قطعنا من فضة عيار 925، وتصلك كل قطعة في علبتها.", iEn: "All our pieces are 925 silver, and each comes in its box." };
   const LIST = [ALL, ...Q.CATS];
   const byKey = (k) => LIST.find((c) => c.k === k) || ALL;
   const piecesOf = (c) => (c.k === "all" ? Q.PRODUCTS : Q.PRODUCTS.filter((p) => p.cat === c.k));
@@ -69,10 +69,10 @@ window.qiladaPage = (Q) => {
     return [
       el("figure", { class: "cempty__photo" }, [el("img", { src: `img/home/${c.img}.webp`, alt: `مجموعة ${c.ar}`, "data-en-alt": `The ${c.en} collection`, width: "800", height: "1000", loading: "lazy", decoding: "async" })]),
       el("div", { class: "cempty__text" }, [
-        tr(el("h2", { class: "cempty__t" }), `${c.ar} تنضاف قريباً`, `${c.en}, coming soon`),
-        tr(el("p"), "قطع هاي المجموعة تنضاف ويا الموقع الكامل. اسألنا عنها بالواتساب، ونرسلك صورها وأسعارها.", "The pieces of this collection arrive with the full site. Ask us about them on WhatsApp, and we will send you their pictures and prices."),
-        el("a", { class: "q-btn", href: "https://wa.me/9647749900735", target: "_blank", rel: "noopener noreferrer" }, [Q.ico("i-whatsapp", "q-ico q-ico--s"), tr(el("span"), "اسأل بالواتساب", "Ask on WhatsApp")]),
-        el("div", { class: "cempty__go" }, others.map((x) => tr(el("a", { href: url(x.k), "data-c": x.k }), `شوف ${x.ar}`, `See ${x.en.toLowerCase()}`)))])];
+        tr(el("h2", { class: "cempty__t" }), `${c.ar} تُضاف قريباً`, `${c.en}, coming soon`),
+        tr(el("p"), "تُضاف قطع هذه المجموعة مع اكتمال الموقع. اسألنا عنها عبر واتساب، ونرسل إليك صورها وأسعارها.", "The pieces of this collection arrive with the full site. Ask us about them on WhatsApp, and we will send you their pictures and prices."),
+        el("a", { class: "q-btn", href: "https://wa.me/9647749900735", target: "_blank", rel: "noopener noreferrer" }, [Q.ico("i-whatsapp", "q-ico q-ico--s"), tr(el("span"), "اسألنا عبر واتساب", "Ask on WhatsApp")]),
+        el("div", { class: "cempty__go" }, others.map((x) => tr(el("a", { href: url(x.k), "data-c": x.k }), `${x.ar}`, `See ${x.en.toLowerCase()}`)))])];
   }
 
   function show(k, { animate = true, push = false } = {}) {
@@ -82,7 +82,7 @@ window.qiladaPage = (Q) => {
     const [nAr, nEn] = Q.countText(list.length);
 
     tr(title, c.ar, c.en); tr(intro, c.iAr, c.iEn); tr(count, nAr, nEn);
-    tr(nLine, list.length ? nAr : "تنضاف قريباً", list.length ? nEn : "Coming soon");
+    tr(nLine, list.length ? nAr : "تُضاف قريباً", list.length ? nEn : "Coming soon");
     const mark = (n, on) => (on ? n.setAttribute("aria-current", "page") : n.removeAttribute("aria-current"));
     $$(".ctab", tabs).forEach((a) => mark(a, a.dataset.c === c.k));
     // where you are: Home · Collections · Necklaces (on "every piece", Collections is the last step)

@@ -423,3 +423,6 @@ body { caret-color: var(--q-accent); }
 .q-fly img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: contain; padding: 10px; mix-blend-mode: multiply; }
 /* the ring that opens around the bag icon as the piece lands */
 .q-fly-ring { position: fixed; z-index: 1000; border-radius: 50%; border: 1px solid #E9CF9F; pointer-events: none; }
+
+/* Ohoud has no چ گ پ ڤ ژ: a name with one of them is set whole in Najwa, so its letters stay joined */
+.q-ext, .q-ext * { font-family: var(--q-font-body) !important; }
