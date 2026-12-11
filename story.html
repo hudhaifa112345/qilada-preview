@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>قصتنا — قلادة</title>
-<link rel="stylesheet" href="site.f7a0f860.css">
+<link rel="stylesheet" href="site.7d4beb1d.css">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="قصة قلادة: من غرفة صغيرة ودفتر رسومات ببغداد، إلى قطع فضة 925 توصل لكل محافظات العراق. قصة تبدي باسم شخص تحبه.">
 <meta name="theme-color" content="#5E0105">
@@ -222,7 +222,10 @@
         <p class="sgift__kick" aria-hidden="true"><span data-en="A gift card">بطاقة إهداء</span></p>
         <label class="sgift__to" for="sname-in" data-en="To">إلى</label>
         <input class="sgift__in" id="sname-in" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="اسم من تحب" data-en-placeholder="Someone you love">
-        <div class="sgift__quick" id="snameQuick" role="group" aria-label="أسماء جاهزة" data-en-label="Ready names"></div>
+        <div class="sgift__swap">
+          <div class="sgift__quick" id="snameQuick" role="group" aria-label="أسماء جاهزة" data-en-label="Ready names"></div>
+          <p class="sgift__line" aria-hidden="true" data-en="One name is enough for the story to begin.">اسمٌ واحد يكفي… لتبدأ الحكاية.</p>
+        </div>
         <div class="sgift__foot">
           <button class="sgift__skip" type="button" id="snameSkip" data-en="Go on without a name">كمّل بلا اسم</button>
           <button class="sgift__go" type="submit"><span data-en="Begin the story">ابدي القصة</span><svg class="q-ico q-ico--s q-ico--dir" aria-hidden="true"><use href="#i-arrow"/></svg></button>
@@ -245,15 +248,14 @@
         <p data-reveal="rise" data-reveal-delay="100" data-en="For six months, Qilada was nothing more than a small notebook on my desk: drawings of pieces, names, and one idea repeated on every page; that a piece should become a memory, not merely an ornament.">لستة أشهرٍ لم تكن «قلادة» سوى دفترٍ صغيرٍ على طاولتي: رسوماتُ قطعٍ، وأسماءٌ، وفكرةٌ واحدةٌ تتكرّر في كل صفحة؛ أن تتحوّل القطعة إلى ذكرى، لا مجرّد زينة.</p>
         <p data-reveal="rise" data-reveal-delay="200" data-en="In the summer of 2025, I put my trust in God and began. I designed, photographed and posted, and prepared every order by hand; I wrapped each box myself and wrote each card in my own hand… because whoever gives a piece bearing the name of someone they love deserves to have it arrive as it should.">في صيف 2025، توكّلتُ على الله وبدأت. كنتُ أصمّم، وأصوّر، وأنشر، وأهيّئ كلَّ طلبٍ بيدي؛ ألفُّ العلبة بنفسي، وأكتبُ البطاقة بخطّي… لأنّ من يهدي قطعةً باسم من يحبّ، يستحقُّ أن تصلَهُ كما تليق.</p>
       </div>
-      <div class="sroom__pics">
-        <figure class="spic spic--a" data-reveal="rise">
-          <div class="spic__frame"><img src="img/story/room-hands.webp" alt="يد تحط قلادة فضة بعلبة قلادة الكريمية، ويمها علبة ثانية مطبوع عليها اسم" data-en-alt="A hand lowering a silver necklace into Qilada's cream box, beside a second box printed with a name" width="640" height="800" loading="lazy" decoding="async"></div>
-          <figcaption><b>i</b><span data-en="Every order, prepared by hand">كل طلب يتهيّأ باليد</span></figcaption>
-        </figure>
-        <figure class="spic spic--b" data-reveal="rise" data-reveal-delay="150">
-          <div class="spic__frame"><img src="img/story/room-card.webp" alt="يد تمسك بطاقة قلادة الحمراء مكتوب عليها إهداء" data-en-alt="A hand holding Qilada's red card with a dedication" width="640" height="800" loading="lazy" decoding="async"></div>
-          <figcaption><b>ii</b><span data-en="And a card with every piece">وبطاقة مع كل قطعة</span></figcaption>
-        </figure>
+      <figure class="sdraw" id="sdraw">
+        <div class="sdraw__frame">
+          <img class="sdraw__photo" src="img/story/room-hands.webp" alt="يد تنزّل قلادة فضة بعلبة قلادة الكريمية، ويمها علبة ثانية مطبوع عليها اسم" data-en-alt="A hand lowering a silver necklace into Qilada's cream box, beside a second box printed with a name" width="640" height="800" loading="lazy" decoding="async">
+          <img class="sdraw__sketch" src="img/story/room-sketch.webp" alt="" width="640" height="800" loading="lazy" decoding="async">
+          <i class="sdraw__edge" aria-hidden="true"></i>
+        </div>
+        <figcaption><span data-en="A drawing in the notebook">رسمةٌ في الدفتر</span><i aria-hidden="true"></i><span data-en="a piece in its box">قطعةٌ في علبتها</span></figcaption>
+      </figure>
       </div>
     </div>
   </section>
@@ -296,11 +298,15 @@
       </header>
       <div class="siraq__body">
         <div class="siraq__stage">
-          <svg class="siraq__map" id="iraqMap" viewBox="-250 15 1120 1110" role="img" aria-labelledby="iraqCap">
+          <svg class="siraq__map" id="iraqMap" viewBox="-240 20 1110 1100" role="img" aria-labelledby="iraqCap">
+            <defs><clipPath id="iraqClip"><path id="iraqClipPath" d=""/></clipPath></defs>
+            <g clip-path="url(#iraqClip)">
+              <circle class="siraq__wash" id="iraqWash" r="0"/>
+              <g id="iraqWaves"></g>
+            </g>
             <path class="siraq__land" id="iraqLand" d=""/>
-            <g id="iraqRings"></g>
-            <g id="iraqLines"></g>
-            <g id="iraqDots"></g>
+            <g id="iraqNames"></g>
+            <path class="siraq__home" id="iraqHome" d=""/>
           </svg>
           <div class="siraq__count" aria-hidden="true"><p><b id="iraqN">0</b><small>/ 19</small></p><span id="iraqCity"></span></div>
         </div>
@@ -453,7 +459,7 @@
 </dialog>
 <div class="q-toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="story.js?v=2d72187b"></script>
+<script src="story.js?v=8d3ce0c1"></script>
 <script src="site.js?v=22583746"></script>
 </body>
 </html>
