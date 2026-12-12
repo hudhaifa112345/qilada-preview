@@ -19,11 +19,12 @@ a { color: inherit; }
 
 :root {
   --pad: clamp(1.25rem, .6rem + 3vw, 3rem);           /* one pair of side margins */
+  --wrap: 72rem;                                       /* one content width for every section */
   --sec-y: clamp(4.5rem, 3.2rem + 5vw, 8rem);
   --beige: var(--q-cream); --red: var(--q-red); --gold: #B48A45; --gold-soft: #E9CF9F;
   /* one ladder of sizes for the whole site, each step clearly apart from the next:
      the house name (hero) > a section title > a block title (collection, step, table) > the lead line > body > small print */
-  --t-h2: clamp(2rem, 1.45rem + 2.3vw, 3rem);           /* 32 → 48  section titles */
+  --t-h2: clamp(2.5rem, 1.6rem + 3.4vw, 4.25rem);       /* 40 → 68  section titles */
   --t-h3: clamp(1.3125rem, 1.2rem + .45vw, 1.5rem);     /* 21 → 24  a collection, a step, the ledger */
   --t-lead: clamp(1.0625rem, 1rem + .3vw, 1.1875rem);   /* 17 → 19  the line under a title */
   --t-small: .875rem;                                    /* 14  counts, signatures, notes */
@@ -51,8 +52,7 @@ html.lenis, html.lenis body { height: auto; }
   --q-focus: var(--q-cream-light); background: transparent; color: var(--q-cream-light); border-color: transparent !important; }
 .q-header.is-on-dark .logo-light { opacity: 1; }
 /* once the page moves, the bar gets its own deep-red ground: its links never sit on the hero's words or photo */
-.q-header.is-on-dark.is-scrolled { background: rgba(70, 0, 3, .95); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-  border-block-end: 1px solid rgba(233, 207, 159, .2) !important; }
+.q-header.is-on-dark.is-scrolled { background: rgb(70, 0, 3); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .q-header.is-on-dark.is-scrolled { background: rgb(70, 0, 3); } }
 .q-header.is-on-dark .logo-dark { opacity: 0; }
 .q-header.is-on-dark .q-lang button[aria-pressed="false"] { color: var(--q-cream-light); }
@@ -63,21 +63,21 @@ html.lenis, html.lenis body { height: auto; }
 .sec { position: relative; padding: var(--sec-y) var(--pad); }
 .sec--beige { background: var(--beige); color: var(--q-ink); }
 .sec--red { background: var(--red); color: var(--q-cream-light); }
-.sec__head { max-inline-size: 36rem; margin: 0 auto clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem); text-align: center; display: grid; justify-items: center; gap: .75rem; }
-.sec__head::after { content: ""; order: 3; inline-size: 7.5rem; block-size: 12px; margin-block-start: .35rem; background: url("patterns/divider.svg") center / contain no-repeat; }
-.sec__t { margin: 0; font: 400 var(--t-h2)/1.35 var(--q-font-display); color: inherit; text-wrap: balance; }
+.sec__head { max-inline-size: var(--wrap); margin: 0 auto clamp(2.5rem, 1.8rem + 2.6vw, 4rem); text-align: start; display: grid; justify-items: start; gap: 1rem; }
+@media (min-width: 900px) { .sec__head { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; column-gap: 4rem; } }
+.sec__t { margin: 0; font: 400 var(--t-h2)/1.2 var(--q-font-display); color: inherit; text-wrap: balance; }
 .sec--beige .sec__t { color: var(--red); }
 [lang="en"] .sec__t { font-family: var(--q-font-display-en); font-weight: 300; line-height: 1.12; }
-.sec__sub { margin: 0; max-inline-size: 32rem; font-size: var(--t-lead); line-height: 1.85; color: var(--muted); text-wrap: pretty; }
+.sec__sub { margin: 0; max-inline-size: 30rem; font-size: var(--t-lead); line-height: 1.85; color: inherit; text-wrap: pretty; }
 [lang="en"] .sec__sub { line-height: 1.5; }
-.sec__more { display: flex; justify-content: center; margin-block-start: clamp(2.25rem, 1.8rem + 2vw, 3.25rem); }
+.sec__more { display: flex; justify-content: start; max-inline-size: var(--wrap); margin-inline: auto; margin-block-start: clamp(2.25rem, 1.8rem + 2vw, 3.25rem); }
 .frame-photo { position: relative; overflow: hidden; aspect-ratio: 4 / 5; }
 .frame-photo img { inline-size: 100%; block-size: 100%; object-fit: cover; }
 
 /* ================= 4. FROM THE HOUSE: white cards, one size ================= */
 /* the collection chips: a quiet row of words, the chosen one underlined in red; it scrolls sideways on a phone */
-.pfilter { display: flex; gap: .4rem 1.6rem; justify-content: center; flex-wrap: wrap; max-inline-size: 60rem; margin: 0 auto clamp(1.5rem, 1rem + 1.5vw, 2.25rem); padding-inline: var(--pad); }
-.pfilter__chip { flex: none; position: relative; padding: .55rem 0; border: 0; background: none; color: var(--q-ink-soft); font: .9375rem/1.4 var(--q-font-ui); cursor: pointer; white-space: nowrap;
+.pfilter { display: flex; gap: .4rem 1.6rem; justify-content: start; flex-wrap: wrap; max-inline-size: var(--wrap); margin: 0 auto clamp(1.5rem, 1rem + 1.5vw, 2.25rem); padding-inline: var(--pad); }
+.pfilter__chip { flex: none; position: relative; padding: .55rem 0; border: 0; background: none; color: var(--q-ink-soft); font: 1.0625rem/1.4 var(--q-font-ui); cursor: pointer; white-space: nowrap;
   transition: color var(--q-dur-hover, 200ms) ease; -webkit-tap-highlight-color: transparent; }
 .pfilter__chip::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: .2rem; block-size: 1px; background: var(--red); transform: scaleX(0); transition: transform calc(380ms * var(--q-tempo)) var(--q-ease-out); }
 .pfilter__chip[aria-pressed="true"] { color: var(--red); }
@@ -88,14 +88,14 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 699px) { .pfilter { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; gap: 1.25rem; } .pfilter::-webkit-scrollbar { display: none; } }
 .pieces__empty { max-inline-size: 30rem; margin: .5rem auto 0; padding: 2.5rem 1.5rem; text-align: center; color: var(--q-ink-soft); line-height: 1.8; border-block: 1px solid color-mix(in srgb, var(--red) 25%, transparent); }
 .pieces__empty a { color: var(--red); text-underline-offset: .3em; }
-.pieces { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; max-inline-size: 60rem; margin-inline: auto; }
-.pieces .q-card { background: #fff; padding: 0 0 1rem; gap: .85rem; color: var(--q-ink); }
-.pieces .q-card__media { background: #fff; }
-.pieces .q-card__media .is-pack { mix-blend-mode: normal; }
-.pieces .q-card__body { padding-inline: .6rem; gap: .2rem; }
+.pieces { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem .75rem; max-inline-size: var(--wrap); margin-inline: auto; }
+.pieces .q-card { background: none; padding: 0; gap: 1rem; color: var(--q-ink); }
+.pieces .q-card__media { background: #EBDcc0; }
+.pieces .q-card__media .is-pack { mix-blend-mode: multiply; }
+.pieces .q-card__body { padding-inline: 0; gap: .2rem; text-align: start; }
 .pieces .q-card__name { font-size: .9375rem; }
 .pieces .q-card__name a { color: inherit; text-decoration: none; }
-.pieces .q-card__meta { font-size: .75rem; }
+.pieces .q-card__meta { font-size: .9375rem; }
 .pieces .q-card .q-price { margin: .2rem 0 0; }
 /* "add to bag": a whole, clear button (the partial underline read as broken) */
 .pieces .q-card__add { display: flex; justify-content: center; text-align: center; justify-self: stretch; margin-block-start: .6rem; min-block-size: 2.5rem; padding: 0 .5rem; border: 1px solid var(--red); color: var(--red); background: transparent;
@@ -105,7 +105,7 @@ html.lenis, html.lenis body { height: auto; }
 @media (hover: hover) and (pointer: fine) { .pieces .q-card__add:hover { background: var(--red); color: var(--q-cream-light); } }
 [lang="en"] .pieces .q-card__add { font-family: var(--q-font-display-en); letter-spacing: .08em; font-size: .75rem; text-transform: uppercase; }
 .pieces .q-card__note { color: var(--red); }
-@media (min-width: 700px) { .pieces { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; } .pieces .q-card__name { font-size: 1.0625rem; } }
+@media (min-width: 700px) { .pieces { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem 1.25rem; } .pieces .q-card__name { font-size: 1.1875rem; } }
 
 /* ================= where you are: Home · Collection · Piece ================= */
 .crumbs ol { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem .6rem; margin: 0; padding: 0; list-style: none; font: var(--t-small)/1.6 var(--q-font-ui); color: var(--crumb-sep, var(--gold-soft)); }
@@ -168,8 +168,8 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 /* sideways rows: arrows + progress bar under the row (home strip, other collections, related pieces) */
-.slider__ui { display: flex; align-items: center; gap: 1rem; padding: 1.75rem var(--pad) 0; max-inline-size: 30rem; margin-inline: auto; }
-.slider__btn { flex: none; display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; border: 1px solid var(--red); background: transparent; color: var(--red); cursor: pointer;
+.slider__ui { display: flex; align-items: center; gap: .5rem; padding: 1.75rem var(--pad) 0; max-inline-size: calc(var(--wrap) + 2 * var(--pad)); margin-inline: auto; }
+.slider__btn { flex: none; display: grid; place-items: center; inline-size: 3rem; block-size: 3rem; border: 0; border-radius: 50%; background: #E6D3B3; color: var(--red); cursor: pointer;
   transition: background-color var(--q-dur-hover) ease, color var(--q-dur-hover) ease, transform var(--q-dur-press) var(--q-ease-out), opacity var(--q-dur-hover) ease; }
 .slider__btn:active { transform: scale(.94); }
 .slider__btn[disabled] { opacity: .3; cursor: default; }
@@ -178,7 +178,12 @@ html.lenis, html.lenis body { height: auto; }
 .slider__btn .is-next { transform: none; }
 [dir="ltr"] .slider__btn .q-ico { transform: none; }
 [dir="ltr"] .slider__btn .is-next { transform: scaleX(-1); }
-.slider__bar { flex: 1; block-size: 1px; background: color-mix(in srgb, var(--red) 25%, transparent); }
+.slider__bar { display: none; }
 .slider__bar i { display: block; block-size: 2px; margin-block-start: -.5px; background: var(--red); transform-origin: right; transform: scaleX(.1); transition: transform 200ms linear; }
 [dir="ltr"] .slider__bar i { transform-origin: left; }
 .slider__ui[hidden] { display: none; }
+
+/* the footer closes with the house's name, set across the whole width (drawn as type, read once already in the header) */
+.ft { overflow: clip; }
+.ft::after { content: "قلادة"; display: block; margin: 2.5rem auto -.32em; max-inline-size: var(--wrap); text-align: center; font: 400 clamp(7rem, 2rem + 24vw, 22rem)/1 var(--q-font-display); color: var(--q-red); pointer-events: none; }
+[lang="en"] .ft::after { content: "QILADA"; font-family: var(--q-font-display-en); font-weight: 300; letter-spacing: .08em; font-size: clamp(4rem, 1rem + 15vw, 15rem); }
